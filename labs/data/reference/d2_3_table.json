@@ -1,0 +1,30 @@
+[
+ {
+  "rule": "name ≥ 70",
+  "accepted": 331,
+  "false": 101,
+  "false_rate": 0.305,
+  "missed": 25
+ },
+ {
+  "rule": "name ≥ 85",
+  "accepted": 146,
+  "false": 12,
+  "false_rate": 0.082,
+  "missed": 121
+ },
+ {
+  "rule": "name ≥ 95",
+  "accepted": 126,
+  "false": 5,
+  "false_rate": 0.04,
+  "missed": 134
+ },
+ {
+  "rule": "names alike and phone agrees",
+  "accepted": 173,
+  "false": 0,
+  "false_rate": 0.0,
+  "missed": 82
+ }
+]
