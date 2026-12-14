@@ -35,23 +35,23 @@ Slides: https://sdaiaacademy.github.io/ds-202/slides/day1.md
   - Take a question apart into unit, population, period and groups
   - List the fields a question needs, with a source for each
   - Name the fields left out and the gaps no source fills
-  - [Lab 1.1: The question before the files (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D1_1_list_variables_question.ipynb)
+  - [Lab 1.1: The question before the files (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_1_list_variables_question.ipynb)
 - **Session 2: Files, APIs and databases**
   - Load files as text whatever their encoding
   - Page through an API and reconcile with its total
   - Query a register in SQL and build a source inventory
   - Prove a paged retrieval complete; retry with a limit, then alert
-  - [Lab 1.2: Three ways in (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D1_2_load_logs_page.ipynb)
+  - [Lab 1.2: Three ways in (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_2_load_logs_page.ipynb)
 - **Session 3: Provenance and sharing basis**
   - Write a provenance record with its six fields and a classification level
   - State the sharing basis and its purpose
   - Pass and apply a reviewer checklist
-  - [Lab 1.3: Two provenance records (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D1_3_write_provenance_records.ipynb)
+  - [Lab 1.3: Two provenance records (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_3_write_provenance_records.ipynb)
 - **Session 4: Coverage and sampling frames**
   - Compare a register with an outside frame by district
   - Account for rows that match on one side only
   - Flag under-covered districts and word the caveat
-  - [Lab 1.4: Who is not in the register (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D1_4_compare_registrations_open.ipynb)
+  - [Lab 1.4: Who is not in the register (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_4_compare_registrations_open.ipynb)
 
 ### Day 2: Join and clean
 
@@ -61,23 +61,23 @@ Slides: https://sdaiaacademy.github.io/ds-202/slides/day2.md
   - Decode a file line by line and count each encoding
   - Repair names that were decoded twice
   - Normalise Arabic letters and digits into a key and log every repair
-  - [Lab 2.1: One file, three encodings (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D2_1_repair_mixed_encodings.ipynb)
+  - [Lab 2.1: One file, three encodings (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_repair_mixed_encodings.ipynb)
 - **Session 2: Keys and cardinality**
   - Repair mistyped keys by stated rules
   - Test many-to-one before joining
   - Reconcile rows in with rows out plus rows set aside
-  - [Lab 2.2: A join that loses nothing (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D2_2_join_logs_registrations.ipynb)
+  - [Lab 2.2: A join that loses nothing (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_join_logs_registrations.ipynb)
 - **Session 3: Matching without a clean key**
   - Block and score candidate pairs
   - Measure false matches and missed matches on labelled pairs
   - Choose a threshold and state its cost
   - Build a master record field by field from records that disagree
-  - [Lab 2.3: 300 records without a key (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D2_3_match_300_records.ipynb)
+  - [Lab 2.3: 300 records without a key (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_3_match_300_records.ipynb)
 - **Session 4: Types, units and dates**
   - Decide a date layout per source from evidence
   - Bring weights in two units to one, and catch mislabelled ones
   - Write a change log with a count per rule
-  - [Lab 2.4: One calendar, one unit (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D2_4_standardise_three_date.ipynb)
+  - [Lab 2.4: One calendar, one unit (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_standardise_three_date.ipynb)
 
 ### Day 3: Missing data and measurement
 
@@ -87,24 +87,24 @@ Slides: https://sdaiaacademy.github.io/ds-202/slides/day3.md
   - Tabulate missingness against observed fields
   - Tell the three mechanisms apart with evidence
   - Give the direction of bias each one causes
-  - [Lab 3.1: Six gaps, six mechanisms (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D3_1_classify_six_missingness.ipynb)
+  - [Lab 3.1: Six gaps, six mechanisms (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_1_classify_six_missingness.ipynb)
 - **Session 2: Imputation and its cost**
   - Compute a complete-case estimate and say what it assumes
   - Impute a single value and a value within groups
   - Compare the estimates overall and by district
   - Weight a survey for nonresponse after a follow-up of nonrespondents
-  - [Lab 3.2: Three estimates of one number (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D3_2_estimate_parcels_per.ipynb)
+  - [Lab 3.2: Three estimates of one number (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_2_estimate_parcels_per.ipynb)
 - **Session 3: Sensitivity ranges**
   - Compute the logical bounds of an estimate
   - Build a plausible range by shifting the imputed values
   - Recommend one estimate with its range and its reason
-  - [Lab 3.3: How far could it move? (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D3_3_bound_estimate_under.ipynb)
+  - [Lab 3.3: How far could it move? (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_3_bound_estimate_under.ipynb)
 - **Session 4: Measurement error and proxies**
   - Measure reporting error against an audit
   - Simulate random and one-directional error
   - Say what a proxy measures and what it does not
   - Link a series across a changed question, or report the break
-  - [Lab 3.4: When the answer itself is wrong (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D3_4_simulate_self_report.ipynb)
+  - [Lab 3.4: When the answer itself is wrong (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_4_simulate_self_report.ipynb)
 
 ### Day 4: Validate and protect
 
@@ -114,22 +114,22 @@ Slides: https://sdaiaacademy.github.io/ds-202/slides/day4.md
   - Translate a data dictionary into column rules
   - Name the quality dimension of each rule
   - Run the suite on a build and read its failures
-  - [Lab 4.1: Rules for the joined table (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D4_1_write_type_range.ipynb)
+  - [Lab 4.1: Rules for the joined table (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_1_write_type_range.ipynb)
 - **Session 2: Cross-field and cross-source checks**
   - Write rules across two fields
   - Write a rule across two sources
   - Produce a failure report a data owner can act on
-  - [Lab 4.2: Three rules across fields and sources (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D4_2_add_three_consistency.ipynb)
+  - [Lab 4.2: Three rules across fields and sources (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_2_add_three_consistency.ipynb)
 - **Session 3: Minimise and pseudonymise**
   - Re-link a plain hash with a list and by enumeration
   - Replace identifiers with a keyed hash
   - Measure uniqueness on quasi-identifiers and reduce it by generalising
-  - [Lab 4.3: A pseudonym that holds (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D4_3_replace_national_id.ipynb)
+  - [Lab 4.3: A pseudonym that holds (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_replace_national_id.ipynb)
 - **Session 4: A data-quality report**
   - Rebuild a dataset from raw sources with one command
   - Draft a data-quality report from the build outputs
   - Classify outputs and choose a capstone question
-  - [Lab 4.4: The quality report (25 min)](https://sdaiaacademy.github.io/ds-202/labs/D4_4_draft_quality_report.ipynb)
+  - [Lab 4.4: The quality report (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_4_draft_quality_report.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -208,4 +208,4 @@ A rebuildable dataset for one of three synthetic questions, in a public reposito
 
 SDAIA Academy · Data Science Track · Data Acquisition, Preparation and Quality
 
-Course version 2027.2.0 · engine 1.0.0 · built 2026-12-09 · commit b70f436
+Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit df9ed5d

@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.0",
+  "engine": "1.0.2",
   "build": {
-    "at": "2026-12-09T19:05:09Z",
+    "at": "2026-12-14T17:17:06Z",
     "version": "2027.2.0",
-    "commit": "b70f436"
+    "commit": "df9ed5d"
   },
   "lang": "en",
   "dir": "ltr",

@@ -144,7 +144,7 @@ Lab 2.1 · 25 min
 
 Decode the register extract line by line, repair the names that were decoded twice, normalise Arabic letters and digits into matching keys, and write the repair log that shows what the digits were hiding.
 
-[D2_1_repair_mixed_encodings.ipynb](https://sdaiaacademy.github.io/ds-202/labs/D2_1_repair_mixed_encodings.ipynb)
+[D2_1_repair_mixed_encodings.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_repair_mixed_encodings.ipynb)
 
 - [ ] Decode the extract line by line and count (6 min)
 - [ ] Repair the names that were decoded twice (6 min)
@@ -247,7 +247,7 @@ Lab 2.2 · 25 min
 
 Repair the household ids of the logs, test the join against the register for one-to-many breaks, join, and write a join log in which rows in equal rows out plus rows set aside, each with a reason.
 
-[D2_2_join_logs_registrations.ipynb](https://sdaiaacademy.github.io/ds-202/labs/D2_2_join_logs_registrations.ipynb)
+[D2_2_join_logs_registrations.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_join_logs_registrations.ipynb)
 
 - [ ] Repair the keys and name what cannot be repaired (8 min)
 - [ ] Test the cardinality before joining (5 min)
@@ -366,7 +366,7 @@ Lab 2.3 · 25 min
 
 Match 300 walk-in records to the register of two branches by normalised name, measure false and missed matches on staff-labelled pairs at three thresholds, add the phone as a second field, and choose the rule to run.
 
-[D2_3_match_300_records.ipynb](https://sdaiaacademy.github.io/ds-202/labs/D2_3_match_300_records.ipynb)
+[D2_3_match_300_records.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_3_match_300_records.ipynb)
 
 - [ ] Normalise and block (5 min)
 - [ ] Score the candidate pairs (6 min)
@@ -472,7 +472,7 @@ Lab 2.4 · 25 min
 
 Find the date layout of each branch from its own rows, parse every date with it, bring pounds, grams and mislabelled weights to kilograms, and write the change log.
 
-[D2_4_standardise_three_date.ipynb](https://sdaiaacademy.github.io/ds-202/labs/D2_4_standardise_three_date.ipynb)
+[D2_4_standardise_three_date.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_standardise_three_date.ipynb)
 
 - [ ] Find the date layout of each branch (7 min)
 - [ ] Parse every date with the layout of its branch (5 min)

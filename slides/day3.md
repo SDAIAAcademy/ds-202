@@ -142,7 +142,7 @@ Lab 3.1 · 25 min
 
 Tabulate where household sizes are missing, read the audit of home visits, inspect three more gaps in the logs and the API, then classify the six patterns by mechanism and give the direction of bias for each.
 
-[D3_1_classify_six_missingness.ipynb](https://sdaiaacademy.github.io/ds-202/labs/D3_1_classify_six_missingness.ipynb)
+[D3_1_classify_six_missingness.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_1_classify_six_missingness.ipynb)
 
 - [ ] Where household sizes are missing (7 min)
 - [ ] What the audit shows (5 min)
@@ -270,7 +270,7 @@ Lab 3.2 · 25 min
 
 Estimate parcels per eligible household with complete cases, with the median size and with the median of similar households, and compare the three overall and by district.
 
-[D3_2_estimate_parcels_per.ipynb](https://sdaiaacademy.github.io/ds-202/labs/D3_2_estimate_parcels_per.ipynb)
+[D3_2_estimate_parcels_per.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_2_estimate_parcels_per.ipynb)
 
 - [ ] The complete-case estimate (5 min)
 - [ ] Impute the median (5 min)
@@ -372,7 +372,7 @@ Lab 3.3 · 25 min
 
 Bound the estimate under best-case and worst-case assumptions about the households with no size, narrow it to a plausible range by shifting the imputed sizes, see which districts change side of the standard, and recommend an estimate.
 
-[D3_3_bound_estimate_under.ipynb](https://sdaiaacademy.github.io/ds-202/labs/D3_3_bound_estimate_under.ipynb)
+[D3_3_bound_estimate_under.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_3_bound_estimate_under.ipynb)
 
 - [ ] The logical bounds (7 min)
 - [ ] A plausible range: shift the imputed sizes (8 min)
@@ -508,7 +508,7 @@ Lab 3.4 · 25 min
 
 Measure the reporting error of household size in the audit, simulate random error and over-reporting near the eligibility line, and measure the shift of the headline under each.
 
-[D3_4_simulate_self_report.ipynb](https://sdaiaacademy.github.io/ds-202/labs/D3_4_simulate_self_report.ipynb)
+[D3_4_simulate_self_report.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_4_simulate_self_report.ipynb)
 
 - [ ] Measure the reporting error in the audit (6 min)
 - [ ] Simulate random error (7 min)
