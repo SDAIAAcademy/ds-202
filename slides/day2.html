@@ -45,10 +45,10 @@
   <div class="kicker">Reading a growing table</div>
   <h2>What happens to the pages when records arrive during the read?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral frag"><h4>Page numbers</h4><p class="small mb0">"Rows 401 to 600" of a table that grows. A new record shifts the rows after it: rows repeat across pages, or are skipped.</p></div>
+    <div class="card c-coral frag"><h4>Page numbers</h4><p class="small mb0">"Rows 401 to 600" of a table that grows. A new record shifts the rows after it: the next page repeats a row; a deletion skips one.</p></div>
     <div class="card c-teal frag"><h4>A marker in the answer</h4><p class="small mb0">The answer says "continue after this record": a <dfn data-term="cursor|cursors">cursor</dfn>. New arrivals do not move what is left to read.</p></div>
   </div>
-  <aside class="notes"><p>About a minute. Ask what a new record does to "page 3" while you read. Press: page numbers repeat or skip rows. Press: the alternative, and its name. The donations API of Lab 1.2 pages by number on a live source, and its 12 repeats are the kind of fault page numbers allow.</p></aside>
+  <aside class="notes"><p>About a minute. Ask what a new record does to "page 3" while you read. Press: a new record repeats a row; a deletion skips one. Press: the alternative, and its name. The donations API of Lab 1.2 pages by number on a live source, and its 12 repeats are the kind of fault page numbers allow.</p></aside>
 </section>
 
 <section class="slide" id="cursor-proof" data-lo="LO3">
@@ -214,7 +214,7 @@
       <li class="frag">Map <span dir="rtl">٠</span> to <span dir="rtl">٩</span> to 0 to 9 in every key and amount before you compare or convert</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask why 31 more distinct IDs appear before the rule. Press: the branch that typed Arabic-Indic digits. Press: the same digits in system C. Press: the rule. The register figure comes from the reference build (G.registry_text and the build script): after the rule, distinct IDs equal the 39,820 households of the SQL count of Day 1, which is the reconciliation that tells you the rule is complete. The rule maps both the Arabic-Indic digits and the Eastern (Persian) forms. In Lab 2.2 it is one str.maketrans table, applied to the phone key and to system C's amounts.</p></aside>
+  <aside class="notes"><p>Press: the branch that typed Arabic-Indic digits. Then ask where else such digits can hide. Press: the same digits in system C. Press: the rule. The register figure comes from the reference build (G.registry_text and the build script): after the rule, distinct IDs equal the 39,820 households of the SQL count of Day 1, which is the reconciliation that tells you the rule is complete. The rule maps both the Arabic-Indic digits and the Eastern (Persian) forms. In Lab 2.2 it is one str.maketrans table, applied to the phone key and to system C's amounts.</p></aside>
 </section>
 
 <section class="slide" id="leading-zeros" data-lo="LO3 LO4">
@@ -231,7 +231,7 @@ forms.merge(slips, on="form_no",
       <li class="frag">An identifier made of digits is still text: form numbers, phones, national IDs</li>
     </ul>
   </div>
-  <aside class="notes"><p>Step 3 of Lab 2.2. Read the two calls: ask why 930. Press: two numbering systems collide. Press: what the join does with the collisions. Press: the rule for every identifier. From the Lab 2.2 run. The validate= option makes a join fail when the keys do not match one to one (depth in FN-104); here the duplicate keys are made by the reader, not by the source, which is why the test belongs after every read. Phones lose their leading 0 in the same way and must be compared as text, with digits mapped first.</p></aside>
+  <aside class="notes"><p>Step 3 of Lab 2.2. Read the two calls. Press: two numbering systems collide. Then ask what the join to the delivery slips will do with 930 keys. Press: 1,964 rows for 1,262 forms. Press: the rule for every identifier. From the Lab 2.2 run. The validate= option makes a join fail when the keys do not match one to one (depth in FN-104); here the duplicate keys are made by the reader, not by the source, which is why the test belongs after every read. Phones lose their leading 0 in the same way and must be compared as text, with digits mapped first.</p></aside>
 </section>
 
 <section class="slide" id="parse-log" data-lo="LO4">
@@ -432,7 +432,7 @@ forms.merge(slips, on="form_no",
     <tr class="frag" data-frag="b"><td>size</td><td>42.2%</td><td><b>89.0%</b></td></tr>
   </table>
   <div class="callout note mt frag" data-frag="c"><b>The network's rules:</b> phone and district by recency, size by rank. Over all 900 households: 79.9%, 94.3% and 95.7% right. One phone in five is still wrong, because no source holds the new number.</div>
-  <aside class="notes"><p>Step 3 of Lab 2.4. Ask which rule each field should get before the presses. Press: phone and district, where recency wins: values that change. Press: size, where rank wins: one source measures it better. Press: the rules, and what they still get wrong. From the Lab 2.4 run. A visit is the best source of a size and a poor source of a district: a household seen in March may have moved by September. That is why the rule is chosen per field and never per source. The stretch of the lab treats a phone last confirmed before 2025 as unknown and sends it to the branch.</p></aside>
+  <aside class="notes"><p>Step 3 of Lab 2.4. Ask whether the scores will bear out the network's rules, field by field. Press: phone and district, where recency wins: values that change. Press: size, where rank wins: one source measures it better. Press: the rules, and what they still get wrong. From the Lab 2.4 run. A visit is the best source of a size and a poor source of a district: a household seen in March may have moved by September. That is why the rule is chosen per field and never per source. The stretch of the lab treats a phone last confirmed before 2025 as unknown and sends it to the branch.</p></aside>
 </section>
 
 <section class="slide" id="survivorship-log" data-lo="LO3">

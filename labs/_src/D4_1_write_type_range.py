@@ -10,8 +10,8 @@
 #
 # **AI-off** for the first attempt at each rule; an **AI-tutor**, hinting only, may explain rule syntax.
 #
-# **Reference state.** `G.joined_q3()`: 73,264 handouts of the quarter, identifiers already replaced by codes made with a secret key
-# (pseudonyms). `data/docs/data_dictionary.csv`.
+# **Reference state.** `G.joined_q3()`: 73,264 handouts of the quarter, identifiers already replaced by codes made with a secret
+# key. `data/docs/data_dictionary.csv`.
 #
 # **Tasks**
 # - [ ] 1 · Types and completeness from the dictionary (7')

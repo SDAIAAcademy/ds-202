@@ -44,12 +44,12 @@
   <table class="t small">
     <tr><th>Dimension</th><th>The question</th><th>A rule for the joined table</th></tr>
     <tr><td><b>Type</b></td><td>Is it the kind of value the column holds?</td><td><code>handout_date</code> is written YYYY-MM-DD</td></tr>
-    <tr class="frag"><td><b>Completeness</b></td><td>Is a required value there?</td><td><code>household_key</code> is never blank</td></tr>
-    <tr class="frag"><td><b>Validity</b></td><td>Is it a value the dictionary allows?</td><td><code>parcels</code> between 1 and 3</td></tr>
-    <tr class="frag"><td><b>Uniqueness</b></td><td>Does a key identify one row?</td><td><code>log_id</code> never repeats</td></tr>
-    <tr class="frag"><td><b>Consistency</b></td><td>Do fields and sources agree?</td><td>weight is 9 to 15 kg per parcel</td></tr>
+    <tr><td><b>Completeness</b></td><td>Is a required value there?</td><td class="frag"><code>household_key</code> is never blank</td></tr>
+    <tr><td><b>Validity</b></td><td>Is it a value the dictionary allows?</td><td class="frag"><code>parcels</code> between 1 and 3</td></tr>
+    <tr><td><b>Uniqueness</b></td><td>Does a key identify one row?</td><td class="frag"><code>log_id</code> never repeats</td></tr>
+    <tr><td><b>Consistency</b></td><td>Do fields and sources agree?</td><td class="frag">weight is 9 to 15 kg per parcel</td></tr>
   </table>
-  <aside class="notes"><p>Read the recap line: both ideas are used all day. Press, four times: one dimension each; ask for a rule before each press. Frameworks name the dimensions differently; what matters is that every rule says which one it tests. Session 1 covers the first four, which need one column each. Consistency needs two columns or two sources and is Session 2. Timeliness, which many frameworks add, belongs to the provenance record of Day 1 (the refresh date), not to a row rule.</p></aside>
+  <aside class="notes"><p>Read the recap line: both ideas are used all day. Read the five dimensions and their questions. Press, four times: the rule of each; ask for a rule before each press. Frameworks name the dimensions differently; what matters is that every rule says which one it tests. Session 1 covers the first four, which need one column each. Consistency needs two columns or two sources and is Session 2. Timeliness, which many frameworks add, belongs to the provenance record of Day 1 (the refresh date), not to a row rule.</p></aside>
 </section>
 
 <section class="slide" id="dictionary-to-rules" data-lo="LO4">
@@ -104,7 +104,7 @@ schema.validate(df, lazy=True)</code></pre>
     </ul>
     <div class="callout warn frag"><b>What goes wrong.</b> A suite written from the cleaned data, so that it passes, describes this file and protects nothing.</div>
   </div>
-  <aside class="notes"><p>Ask why a passing suite proves little. Press: two faults that always pass. Press: the remedy. Press: stop or warn. Press: the suite written to pass. Stop or warn is the stretch of Lab 4.1. A repeated key or an unknown district corrupts every count: stop. An odd weight leaves the parcel count intact: warn, and count it in the log. The decision is the network's, and it is written down before the failure happens.</p></aside>
+  <aside class="notes"><p>Ask for one fault that would pass every build. Press: two faults that always pass. Press: the remedy. Press: stop or warn. Press: the suite written to pass. Stop or warn is the stretch of Lab 4.1. A repeated key or an unknown district corrupts every count: stop. An odd weight leaves the parcel count intact: warn, and count it in the log. The decision is the network's, and it is written down before the failure happens.</p></aside>
 </section>
 
 <section class="slide" id="valid-not-true" data-lo="LO4">
@@ -220,7 +220,7 @@ def before_registration(df):
     <li class="frag">Compare in one unit, per week, one row per branch</li>
     <li class="frag">It catches a whole class of faults that leave every row plausible</li>
   </ul>
-  <aside class="notes"><p>Step 3 of Lab 4.2. Ask what B05 handed out that week. Press: twice what it received. Press: where each side comes from. Press: how to compare. Press: why it matters. Every other branch handed out less than it received that week. The rule is coarse: stock carried over from earlier weeks could make an honest branch fail, so in production it would compare over a longer window or include opening stock. Say so: a cross-source rule encodes an assumption about the world, and the assumption belongs in the rule's description.</p></aside>
+  <aside class="notes"><p>Step 3 of Lab 4.2. Ask how far over B05 could be before anyone noticed. Press: twice what it received. Press: where each side comes from. Press: how to compare. Press: why it matters. Every other branch handed out less than it received that week. The rule is coarse: stock carried over from earlier weeks could make an honest branch fail, so in production it would compare over a longer window or include opening stock. Say so: a cross-source rule encodes an assumption about the world, and the assumption belongs in the rule's description.</p></aside>
 </section>
 
 <section class="slide" id="failure-report" data-lo="LO4">
@@ -309,7 +309,7 @@ def before_registration(df):
 
 <section class="slide" id="cdc-feed" data-lo="LO6">
   <div class="kicker">The register, every night</div>
-  <h2><dfn data-term="change data capture|CDC">Change data capture</dfn>: copy the changes, deletes included, in order</h2>
+  <h2><dfn data-term="change data capture|CDC">Change data capture</dfn> (CDC): copy the changes, deletes included, in order</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>seq</th><th>op</th><th>row</th></tr>
@@ -342,7 +342,7 @@ def before_registration(df):
       <li class="frag">Use a change feed with deletes, a delete flag at the source, or a periodic full reload compared by key</li>
     </ul>
   </div>
-  <aside class="notes"><p>Step 4 of Lab 4.3. Ask why the 36 stay. Press: no row to send. Press: what keeping them costs. Press: three remedies. "Updated since" extracts are the most common incremental load, because any table with an updated_at column offers one. They are fine for inserts and updates. Write the limit into the provenance record when it is the only route, and schedule the full reload. The load log of the lab records both tables: the method, the rows, and the watermark or the last arrival.</p></aside>
+  <aside class="notes"><p>Step 4 of Lab 4.3. Press: no row to send. Then ask what the 36 cost if they stay. Press: consent and counts. Press: three remedies. "Updated since" extracts are the most common incremental load, because any table with an updated_at column offers one. They are fine for inserts and updates. Write the limit into the provenance record when it is the only route, and schedule the full reload. The load log of the lab records both tables: the method, the rows, and the watermark or the last arrival.</p></aside>
 </section>
 
 <section class="slide" id="check-load" data-lo="LO6">
@@ -388,7 +388,7 @@ def before_registration(df):
 <section class="slide" id="keyed-hash" data-lo="LO6">
   <div class="kicker">Personal data in the build</div>
   <h2>Minimise, replace identifiers, generalise what travels</h2>
-  <div class="callout recap"><b>Recap.</b> A <dfn data-term="pseudonym|pseudonyms|pseudonymised|pseudonymisation">pseudonym</dfn> replaces an identifier with a code; a <dfn data-term="keyed hash|keyed hashes">keyed hash</dfn> makes that code from the identifier and a secret key: only the key's holder can link them.</div>
+  <div class="callout recap"><b>Recap.</b> A <dfn data-term="pseudonym|pseudonyms|pseudonymised|pseudonymisation">pseudonym</dfn> replaces an identifier with a code; a <dfn data-term="keyed hash|keyed hashes">keyed hash</dfn> makes the code with a secret key, so only its holder can link them.</div>
   <div class="cols cols-3">
     <div class="card c-teal frag"><h4>Minimise</h4><p class="small mb0">Name, phone and ID number serve matching, then leave. The dataset keeps a household key.</p></div>
     <div class="card c-purple frag"><h4>Replace</h4><p class="small mb0">HMAC (hash-based message authentication code), its key outside the repository. A plain hash falls to a list of known ID numbers.</p></div>
@@ -408,7 +408,7 @@ def before_registration(df):
     <tr><td>3 · Sources</td><td>owner, refresh date, classification</td><td>the provenance records</td></tr>
     <tr><td>4 · Row counts per step</td><td>what went in, what was set aside and why</td><td>the join log</td></tr>
     <tr><td>5 · Rules</td><td>how many ran, which failed</td><td>the rule results</td></tr>
-    <tr class="frag"><td>6 · Limits</td><td>what the dataset cannot support</td><td>you</td></tr>
+    <tr><td>6 · Limits</td><td>what the dataset cannot support</td><td class="frag">you</td></tr>
   </table>
   <aside class="notes"><p>Read parts 1 to 5 and where each comes from, then ask where the sixth comes from. Press: you. The first five parts are assembled by a program. The sixth is the analyst's work and the part the programmes director reads most closely. The structure follows the idea of a datasheet for a dataset, cut to one page for one question. Sources: Gebru and others, Datasheets for Datasets.</p></aside>
 </section>
@@ -444,7 +444,7 @@ def before_registration(df):
     <li class="frag">D29 and D30 have no row in the open table of 2022: coverage of need cannot be stated there</li>
     <li class="frag">Sizes are reported by households and not verified</li>
   </ul>
-  <aside class="notes"><p>Press, five times: one limit each; ask which day found it before each press. Each limit is a sentence with a number and a consequence. Compare with "the data has some quality issues", which is true of every dataset and tells the reader nothing. Ask participants which limit changes what the programmes director does on Monday; most say the three undecided districts, and that one goes first.</p></aside>
+  <aside class="notes"><p>Press, five times: one limit each; after each press, ask which day found it. Each limit is a sentence with a number and a consequence. Compare with "the data has some quality issues", which is true of every dataset and tells the reader nothing. Ask participants which limit changes what the programmes director does on Monday; most say the three undecided districts, and that one goes first.</p></aside>
 </section>
 
 <section class="slide" id="what-may-leave" data-lo="LO2">
@@ -452,15 +452,15 @@ def before_registration(df):
   <h2>Before a file is committed or attached, a program looks at it</h2>
   <table class="t small">
     <tr><th>Build output</th><th>Grain</th><th>Decision</th></tr>
-    <tr><td>join_log.csv, rule_results.csv, the report</td><td>counts and totals</td><td>may leave</td></tr>
-    <tr class="frag"><td>households.csv, handouts_q3.csv</td><td>household, pseudonymised</td><td>only under an agreement, generalised</td></tr>
-    <tr class="hl frag"><td>set_aside.csv</td><td>log row, keys as typed</td><td>stays inside</td></tr>
+    <tr><td>join_log.csv, rule_results.csv, the report</td><td>counts and totals</td><td class="frag">may leave</td></tr>
+    <tr><td>households.csv, handouts_q3.csv</td><td>household, pseudonymised</td><td class="frag">only under an agreement, generalised</td></tr>
+    <tr class="hl"><td>set_aside.csv</td><td>log row, keys as typed</td><td class="frag">stays inside</td></tr>
   </table>
   <ul class="bullets small mt-s">
     <li class="frag">Set-aside rows keep each key as typed, so the branch can repair it: useful inside, unfit to travel</li>
     <li class="frag">A scan for identifier patterns in every output is one more rule of the build</li>
   </ul>
-  <aside class="notes"><p>Step 3 of Lab 4.4. Ask, row by row, whether each output may leave. Press: the household tables. Press: the set-aside rows. Press: why. Press: the scan that enforces it. The lab's scan searches each column for a household id, a ten-digit number starting with 1 and a mobile number, and finds them in one file only. In a capstone repository the set-aside rows appear as log id, branch and reason; the key as typed stays out. The classification of each output follows the provenance record of its sources (LO2).</p></aside>
+  <aside class="notes"><p>Step 3 of Lab 4.4. Ask, row by row, whether each output may leave. Press, three times: one decision each. Press: why the set-aside rows stay. Press: the scan that enforces it. The lab's scan searches each column for a household id, a ten-digit number starting with 1 and a mobile number, and finds them in one file only. In a capstone repository the set-aside rows appear as log id, branch and reason; the key as typed stays out. The classification of each output follows the provenance record of its sources (LO2).</p></aside>
 </section>
 
 <section class="slide" id="capstone-questions" data-lo="LO6">

@@ -33,7 +33,7 @@
     </ul>
     <div class="card c-teal frag"><h4>Where reasons come from</h4><p class="small mb0">The people who produced the data, the source note, data from outside. Rarely the column itself.</p></div>
   </div>
-  <aside class="notes"><p>Press: three remedies, each right under one reason. Before the last press ask where they would look for the reason. Press: where reasons come from. 6,461 households have no recorded size. The catalog entry speaks of 18% of household sizes missing: 18.0% of all 39,820 households, 18.1% of the target population. Ask the room for reasons a size might be blank before showing the three mechanisms; they usually produce all three in their own words.</p></aside>
+  <aside class="notes"><p>Press: three remedies, each right under one reason. Before the last press ask where they would look for the reason. Press: where reasons come from. 6,461 households have no recorded size. Outcome LO5 speaks of 18% of household sizes missing: 18.0% of all 39,820 households, 18.1% of the target population. Ask the room for reasons a size might be blank before showing the three mechanisms; they usually produce all three in their own words.</p></aside>
 </section>
 
 <section class="slide" id="three-mechanisms" data-lo="LO1">
@@ -42,7 +42,7 @@
   <div class="callout recap"><b>Recap.</b> An estimate is <dfn data-term="bias|biased">biased</dfn> when its error leans one way, not by chance.</div>
   <table class="t small">
     <tr><th>The blank depends on</th><th>Dropping the rows</th><th>Rubin's name (1976)</th></tr>
-    <tr><td>nothing</td><td class="frag" data-frag="d">loses precision, adds no bias</td><td class="frag" data-frag="n"><dfn data-term="MCAR|missing completely at random">MCAR</dfn>, missing completely at random</td></tr>
+    <tr><td>nothing</td><td class="frag" data-frag="d">loses precision (wider intervals), adds no bias</td><td class="frag" data-frag="n"><dfn data-term="MCAR|missing completely at random">MCAR</dfn>, missing completely at random</td></tr>
     <tr><td>fields you can see: a branch, a date</td><td class="frag" data-frag="d">biased, unless you work within those fields</td><td class="frag" data-frag="n"><dfn data-term="MAR|missing at random">MAR</dfn>, missing at random</td></tr>
     <tr><td>the missing value itself</td><td class="frag" data-frag="d">biased, by an amount the recorded data cannot show</td><td class="frag" data-frag="n"><dfn data-term="MNAR|missing not at random">MNAR</dfn>, missing not at random</td></tr>
   </table>
@@ -169,16 +169,16 @@
   <div class="kicker">There is no neutral option</div>
   <h2>Every way of handling a blank is an assumption about the households behind it</h2>
   <div class="cols cols-3">
-    <div class="card c-coral frag"><h4>Drop the rows</h4><p class="small mb0">Keep the <dfn data-term="complete case|complete cases|complete-case">complete cases</dfn>, rows with every value. Assumes the dropped households are like the kept ones.</p></div>
-    <div class="card c-purple frag"><h4>One value for all</h4><p class="small mb0">Fill with the median: an <dfn data-term="imputation|impute|imputed|imputing">imputation</dfn>. Assumes every blank household is typical.</p></div>
-    <div class="card c-teal frag"><h4>A value from similar households</h4><p class="small mb0">Impute from a group. Assumes that within the group, blank and recorded households are alike.</p></div>
+    <div class="card c-coral"><h4>Drop the rows</h4><p class="small">Keep the <dfn data-term="complete case|complete cases|complete-case">complete cases</dfn>, rows with every value.</p><p class="small mb0 frag">Assumes the dropped households are like the kept ones.</p></div>
+    <div class="card c-purple"><h4>One value for all</h4><p class="small">Fill with the median: an <dfn data-term="imputation|impute|imputed|imputing">imputation</dfn>.</p><p class="small mb0 frag">Assumes every blank household is typical.</p></div>
+    <div class="card c-teal"><h4>A value from similar households</h4><p class="small">Impute from a group.</p><p class="small mb0 frag">Assumes that within the group, blank and recorded households are alike.</p></div>
   </div>
-  <aside class="notes"><p>Press, three times: one way and its assumption each; after each press, ask the room to name the assumption before you read it. Filling in a blank with a value is an imputation. Lab 3.2 computes the headline all three ways, on the same 35,665 households. "I did not impute, I only dropped the rows" is the sentence to defuse. Dropping is the strongest assumption of the three here, because Lab 3.1 showed the dropped households are larger. Sources: van Buuren, Flexible Imputation of Missing Data, sections on listwise deletion and single imputation.</p></aside>
+  <aside class="notes"><p>Read the three ways. Press, three times: the assumption of each; ask the room for it before each press. Filling in a blank with a value is an imputation. Lab 3.2 computes the headline all three ways, on the same 35,665 households. "I did not impute, I only dropped the rows" is the sentence to defuse. Dropping is the strongest assumption of the three here, because Lab 3.1 showed the dropped households are larger. Sources: van Buuren, Flexible Imputation of Missing Data, sections on listwise deletion and single imputation.</p></aside>
 </section>
 
 <section class="slide" id="complete-case" data-lo="LO5">
   <div class="kicker">Dropping the rows</div>
-  <h2>Complete cases: 1.985, from the households that were easy to record</h2>
+  <h2>Complete cases: the households that were easy to record</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>29,204 households take part; 6,461 do not</li>
@@ -201,7 +201,7 @@
     </ul>
     <div class="card c-purple frag"><h4>And the spread shrinks</h4><p class="small mb0">6,461 households at one size: a spike that was never there.</p></div>
   </div>
-  <aside class="notes"><p>Step 2 of Lab 3.2. Ask what is wrong with an estimate where nobody is dropped. Press: one household, worked. Press: its parcels. Press: the spike. The worked household is the same one as on Day 1, eligibility slide. Single-value imputation is acceptable for a field that feeds nothing downstream; it is poor exactly when a rule or a comparison depends on the field.</p></aside>
+  <aside class="notes"><p>Step 2 of Lab 3.2. Ask what five members does to the eligibility of a large household. Press: one household, worked. Press: its parcels. Press: the spike. The worked household is the same one as on Day 1, eligibility slide. Single-value imputation is acceptable for a field that feeds nothing downstream; it is poor exactly when a rule or a comparison depends on the field.</p></aside>
 </section>
 
 <section class="slide" id="within-groups" data-lo="LO5">
@@ -277,7 +277,7 @@
 
 <section class="slide" id="plausible-range" data-lo="LO5">
   <div class="kicker">A narrower range</div>
-  <h2>Shift the imputed sizes: the estimate stays between 2.02 and 2.07</h2>
+  <h2>Shift the imputed sizes: how far does the estimate move?</h2>
   <table class="t small">
     <tr><th>Scenario for the blank households</th><th>Estimate</th></tr>
     <tr class="frag" data-frag="a"><td>imputed size − 1</td><td>2.073</td></tr>
@@ -286,13 +286,13 @@
     <tr class="frag" data-frag="a"><td>imputed size + 2</td><td>2.020</td></tr>
     <tr class="frag"><td>phone and online blanks are at least 7</td><td>2.040</td></tr>
   </table>
-  <p class="small mt-s frag">Only the guesses vary, by amounts the audit makes believable: a <dfn data-term="sensitivity analysis|sensitivity range|sensitivity">sensitivity analysis</dfn>.</p>
-  <aside class="notes"><p>Step 2 of Lab 3.3. Start from the within-groups row. Press: the shifted sizes. Press: a scenario by channel. Press: what varies, and the name of the method. From the Lab 3.3 run. The estimate falls as imputed sizes grow: more blank households become eligible, and among them are households that collected little. The whole plausible range sits at or above 2: for the network as a whole, the conclusion does not depend on the assumption. For districts it can.</p></aside>
+  <p class="small mt-s frag">The estimate stays between 2.02 and 2.07. Only the guesses vary, by amounts the audit makes believable: a <dfn data-term="sensitivity analysis|sensitivity range|sensitivity">sensitivity analysis</dfn>.</p>
+  <aside class="notes"><p>Step 2 of Lab 3.3. Start from the within-groups row. Press: the shifted sizes. Press: a scenario by channel. Press: the range, what varies, and the name of the method. From the Lab 3.3 run. The estimate falls as imputed sizes grow: more blank households become eligible, and among them are households that collected little. The whole plausible range sits at or above 2: for the network as a whole, the conclusion does not depend on the assumption. For districts it can.</p></aside>
 </section>
 
 <section class="slide" id="district-verdicts" data-lo="LO5">
   <div class="kicker">District by district</div>
-  <h2>Seven districts are below the standard under every scenario; three depend on it</h2>
+  <h2>Which districts stay below the standard under every scenario?</h2>
   <div class="cols cols-3">
     <div class="card c-coral frag"><h4>Below · 7</h4><p class="small mb0">D07, D15, D22, D26 at 1.3 to 1.5. D11 and D19 near 1.75. D23 at 1.96 to 1.99.</p></div>
     <div class="card c-purple frag"><h4>Depends · 3</h4><p class="small mb0">D09, D17, D24: between 1.98 and 2.02. Reported as "cannot be classified with these data".</p></div>
@@ -386,7 +386,7 @@
       <li class="frag">5 over-report. Look at <b>who</b> they are before looking at how many</li>
     </ul>
   </div>
-  <aside class="notes"><p>Step 1 of Lab 3.4. Press: the under-reporters. Press: the over-reporters. From the Lab 3.4 run on the 289 audited households with a recorded size. Before the presses ask the room whether they would sign off the column on the mean error. Most would, and that is the trap of the next slide.</p></aside>
+  <aside class="notes"><p>Step 1 of Lab 3.4. Before the presses ask the room whether they would sign off the column on the mean error. Most would, and that is the trap of the next slide. Press: the under-reporters. Press: the over-reporters. From the Lab 3.4 run on the 289 audited households with a recorded size.</p></aside>
 </section>
 
 <section class="slide" id="error-at-threshold" data-lo="LO1">

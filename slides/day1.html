@@ -23,7 +23,7 @@
     <li class="frag">A <dfn data-term="join|joins|joined">join</dfn> combines rows of two tables that match on a key; an <dfn>inner join</dfn> keeps only rows matched on both sides</li>
   </ul>
   <p class="xsmall muted mt">More in FN-101, FN-104 and FN-106.</p>
-  <aside class="notes"><p>Two minutes: a refresher, not teaching. Press, three times: the API, the encoding, the join. Before each press ask someone to say the next idea in their own words, then show the line. Where each is used: personal data on the next slide and all week (the register is personal data, and Day 4 pseudonymises it); the API in Session 2 and all of Day 2, Session 1; encodings in Session 2 (fourteen log files, two encodings); joins from Session 2, and the inner join in Session 4, where it loses two districts. If several people cannot say a line back, the line is still all the room needs today; joins are practised in the pre-work notebook, and depth is in FN-101 (encodings), FN-104 (joins) and FN-106 (the law).</p></aside>
+  <aside class="notes"><p>Two minutes: a refresher, not teaching. Press, three times: the API, the encoding, the join. Before each press name the next idea, ask someone to say it in their own words, then show the line. Where each is used: personal data on the next slide and all week (the register is personal data, and Day 4 pseudonymises it); the API in Session 2 and all of Day 2, Session 1; encodings in Session 2 (fourteen log files, two encodings); joins from Session 2, and the inner join in Session 4, where it loses two districts. If several people cannot say a line back, the line is still all the room needs today; joins are practised in the pre-work notebook, and depth is in FN-101 (encodings), FN-104 (joins) and FN-106 (the law).</p></aside>
 </section>
 
 <section class="slide" id="the-request" data-lo="LO6">
@@ -273,7 +273,7 @@ FROM registrations;</code></pre>
       <li class="frag" data-frag="b">Were we allowed to use it for this?</li>
       <li class="frag" data-frag="b">What is it known not to cover?</li>
     </ul>
-    <div class="card c-teal frag" data-frag="c"><h4>Written beside the code</h4><p class="small mb0">One short record per source that answers them: its <dfn data-term="provenance record|provenance">provenance record</dfn>, changed in the same commit as the extract.</p></div>
+    <div class="card c-teal frag" data-frag="c"><h4>Written beside the code</h4><p class="small mb0">One short record per source that answers them: its <dfn data-term="provenance record|provenance">provenance record</dfn>, saved and changed together with the extract.</p></div>
   </div>
   <aside class="notes"><p>Return to the answers from the opening question of the day, then ask what that person will want to know. Press: which extract, and who can explain it. Press: whether we were allowed, and what it does not cover. Press: where the answers live, and their name. Provenance here is deliberately modest: a file with one record per source, not a lineage system. The idea of a short standard document that travels with a dataset is the one behind "Datasheets for Datasets". Sources: Gebru and others, Datasheets for Datasets.</p></aside>
 </section>
@@ -326,9 +326,9 @@ FROM registrations;</code></pre>
   <div class="kicker">Open data has provenance too</div>
   <h2>The open table has three dates, and only one is the refresh date</h2>
   <div class="cols cols-3">
-    <div class="card c-coral frag"><h4>2022</h4><p class="small mb0">The year the rows describe. It belongs in <b>coverage</b>.</p></div>
-    <div class="card c-purple frag"><h4>15 March 2023</h4><p class="small mb0">The day it was published. It identifies the release, in <b>origin</b>.</p></div>
-    <div class="card c-teal frag"><h4>2 October 2026</h4><p class="small mb0">The day our copy was downloaded: the <b>refresh date</b>.</p></div>
+    <div class="card c-coral"><h4>2022</h4><p class="small mb0 frag">The year the rows describe. It belongs in <b>coverage</b>.</p></div>
+    <div class="card c-purple"><h4>15 March 2023</h4><p class="small mb0 frag">The day it was published. It identifies the release, in <b>origin</b>.</p></div>
+    <div class="card c-teal"><h4>2 October 2026</h4><p class="small mb0 frag">The day our copy was downloaded: the <b>refresh date</b>.</p></div>
   </div>
   <div class="callout tip mt frag"><b>The gap is a limit.</b> A table about 2022 used in 2026 describes a city that has grown since, unevenly.</div>
   <aside class="notes"><p>Ask which date is the refresh date before the presses. Press: the year described. Press: the publication date. Press: the download date, the refresh date. Press: the gap between them as a limit. The publisher, the open data portal of the city municipality, is fictional. A licence that allows free reuse with attribution is its sharing basis. The Open Data Policy lists licensing and being up to date among its principles; a user of open data still has to record which release was used. Sources: Open Data Policy (National Data Management Office).</p></aside>
@@ -360,7 +360,7 @@ FROM registrations;</code></pre>
     <ul class="bullets">
       <li>A partner charity offers 2,100 households, with phones, to find unregistered ones</li>
       <li class="frag">The register's approval does not cover it: another source, another purpose</li>
-      <li class="frag">The law lists when personal data may come from someone other than the person; the case that applies is the <dfn data-term="lawful basis|legal basis">lawful basis</dfn></li>
+      <li class="frag">Every use of personal data needs a <dfn data-term="lawful basis|legal basis">lawful basis</dfn>, a ground the law accepts; for data from another party, the law lists the cases</li>
     </ul>
     <div class="card c-purple frag"><h4>Before the file arrives</h4><p class="small mb0">The basis and who confirmed it · a sharing agreement · the purpose · the fields, no more · retention.</p></div>
   </div>
@@ -405,16 +405,16 @@ FROM registrations;</code></pre>
   <h2>The question is about households in need; the register lists households that came</h2>
   <div class="flow">
     <div class="step c-coral"><b>In need</b>every low-income household of the city. Nobody has this list.</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-purple frag" data-frag="b"><b>The <dfn data-term="sampling frame|frame">frame</dfn></b>the best count a study can reach: a 2022 survey estimate, by district</div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-purple frag" data-frag="b"><b>The <dfn data-term="sampling frame|frame">frame</dfn></b>the list a sample is drawn from; here only a count: a 2022 survey estimate, by district</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-teal frag" data-frag="c"><b>The register</b>households that registered, by district</div>
   </div>
   <div class="callout note mt frag" data-frag="d"><b>Coverage</b> is the register divided by the frame: how much of the population of interest the data can speak for.</div>
-  <aside class="notes"><p>Read the first box: nobody has the list of households in need. Press: the frame, the nearest thing to a list of households in need; the full name is sampling frame. Press: the register. Press: coverage as a ratio of the two. The gap between the frame and the population is coverage error. Here even the frame is an estimate. The headline will describe eligible registered households; this session measures how far that is from households in need, district by district.</p></aside>
+  <aside class="notes"><p>Read the first box: nobody has the list of households in need. Press: the frame. In survey work a sampling frame is the list a sample is drawn from; no list of households in need exists here, only this count, so it stands in for one. Press: the register. Press: coverage as a ratio of the two. The gap between the frame and the population is coverage error. Here even the frame is an estimate. The headline will describe eligible registered households; this session measures how far that is from households in need, district by district.</p></aside>
 </section>
 
 <section class="slide" id="outer-join" data-lo="LO3">
   <div class="kicker">Joining an outside list</div>
-  <h2>A join against an outside list has three outcomes; an inner join shows one</h2>
+  <h2>When the register meets an outside list, what happens to each district?</h2>
   <div class="cols cols-3">
     <div class="card c-teal frag"><h4>In both · 28</h4><p class="small mb0">Districts with a registered count and a frame.</p></div>
     <div class="card c-coral frag"><h4>Register only · 2</h4><p class="small mb0">D29 and D30: 2,523 registered households, no row in the frame.</p></div>
@@ -455,7 +455,7 @@ FROM registrations;</code></pre>
 
 <section class="slide" id="missing-units" data-lo="LO1">
   <div class="kicker">A first kind of missing data</div>
-  <h2>Under-coverage is whole households missing, and not at random</h2>
+  <h2>Under-coverage is whole households missing, and not by chance</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Missing <b>values</b>: the household is there, a field is blank (Day 3)</li>
@@ -477,7 +477,7 @@ FROM registrations;</code></pre>
     <li class="frag">The frame is a 2022 survey estimate; coverage ratios are approximate</li>
   </ul>
   <div class="callout warn mt frag"><b>And two that must not.</b> "Low coverage means low need." "Coverage above 100% shows fabricated households."</div>
-  <aside class="notes"><p>Step 4 of Lab 1.4. Ask the room to draft the first sentence before the presses. Press, three times: the sentence for the four low districts, for the two without a frame, and for the frame itself. Press: the two sentences that must not appear. The catalog entry asks that coverage gaps do not hide under-served districts: this note is how. It is written once, on Day 1, and reused in the quality report of Lab 4.4.</p></aside>
+  <aside class="notes"><p>Step 4 of Lab 1.4. Ask the room to draft the first sentence before the presses. Press, three times: the sentence for the four low districts, for the two without a frame, and for the frame itself. Press: the two sentences that must not appear. The note is written once, on Day 1, and reused in the quality report of Lab 4.4.</p></aside>
 </section>
 
 <section class="slide" id="check-coverage" data-lo="LO1">
