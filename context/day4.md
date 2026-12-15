@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Name the quality dimension of each rule
 - Run the suite on a build and read its failures
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#repair-and-rule] A repair fixes this file. A rule protects every file after it
 
 *Two different things*
@@ -61,11 +63,13 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - The next extract arrives with faults nobody has seen yet
 - A **rule** states what must hold. A program checks it on every rebuild and says which rows break it
 
-- **The evidence of LO4.** A rule suite that passes on the clean build and fails, readably, on a corrupted batch.
+- **What you will show.** A set of rules, a rule suite, that passes on the clean build and fails, readably, on a corrupted batch.
 
-#### [day4#dimensions] Each dimension becomes a kind of rule
+#### [day4#dimensions] Each quality dimension, one question asked of the data, becomes a kind of rule
 
-*Quality dimensions*
+*Kinds of rule*
+
+> **Recap.** The data dictionary gives each column's meaning, type and allowed values; the grain is what one row stands for.
 
 | Dimension | The question | A rule for the joined table |
 | --- | --- | --- |
@@ -75,11 +79,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | **Uniqueness** | Does a key identify one row? | `log_id` never repeats |
 | **Consistency** | Do fields and sources agree? | weight is 9 to 15 kg per parcel |
 
-Frameworks name the dimensions differently; what matters is that every rule says which one it tests.
-
 #### [day4#dictionary-to-rules] The data dictionary, written so that a program can check it
 
-*Lab 4.1, steps 1 to 3*
+*Rules from the dictionary*
 
 ```python
 # file: Lab 4.1 · Pandera
@@ -103,7 +105,7 @@ schema.validate(df, lazy=True)
 
 #### [day4#readable-failure] A failure that reads like a sentence
 
-*Lab 4.1, step 4*
+*Failures people can act on*
 
 | Rule | Column | Rows | Examples |
 | --- | --- | --- | --- |
@@ -120,7 +122,7 @@ schema.validate(df, lazy=True)
 *Testing the test*
 
 - The suite passes on all 73,264 rows of the clean build. That proves little
-- A typing mistake in a pattern, or a range that is too wide, passes every build for ever
+- A mistyped pattern, or a range too wide, passes every build for ever
 - Break a copy on purpose, one fault per rule, and watch each rule fail
 - Decide in advance, per rule: does a failure **stop** the build, or **warn**?
 
@@ -132,7 +134,7 @@ schema.validate(df, lazy=True)
 
 **0** rows of the clean build fail "household_size between 1 and 20"
 
-- Lab 3.4: the audit found recorded sizes that differ from verified ones
+- Day 3: the audit found recorded sizes that differ from verified ones
 - Every one of those sizes is a whole number between 1 and 20
 - A rule tests what a value **may be**. Whether it **is** so needs a second measurement
 
@@ -171,9 +173,11 @@ Write type, range, uniqueness and completeness rules for the joined table from i
 - Write a rule across two sources
 - Produce a failure report a data owner can act on
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#october-batch] A new batch arrives, and seven column rules fail
 
-*Lab 4.2, step 1*
+*The first week of October*
 
 | Rule that fails | Rows |
 | --- | --- |
@@ -185,24 +189,24 @@ Write type, range, uniqueness and completeness rules for the joined table from i
 | type: handout_date | 15 |
 | validity: household_size | 12 |
 
-- The first week of October: 4,180 rows, built as the quarter was
+- 4,180 rows, built as the quarter was
 - Each line names what somebody can fix
 - Look again at the first line: 278 handouts above 50 kg. Is that all that is wrong with those rows?
 
-#### [day4#pounds-inside-range] B05 sent pounds. Most of its rows pass the range rule
+#### [day4#pounds-inside-range] What else is wrong at B05?
 
 *What a column rule cannot see*
 
 **278 · 377** rows of B05 caught by "5 to 50 kg", and rows of B05 that are wrong
 
-- A parcel weighs about 12 kg: about 26 in pounds
+- B05 sent pounds: a parcel of about 12 kg is about 26 pounds
 - One parcel in pounds: 26, **inside** 5 to 50. Passes
 - Two or three parcels in pounds: 53 or 79. Fails
 - The value is fine on its own. It is wrong **for its number of parcels**
 
 #### [day4#cross-field] Two rules across fields
 
-*Lab 4.2, step 2*
+*Consistency*
 
 ```python
 # file: Lab 4.2
@@ -223,7 +227,7 @@ def before_registration(df):
 
 #### [day4#cross-source] A branch cannot hand out more food than it received
 
-*Lab 4.2, step 3*
+*Rules across sources*
 
 | Item | Value |
 | --- | --- |
@@ -236,7 +240,7 @@ def before_registration(df):
 
 #### [day4#failure-report] A failure report says whose rows, and what to look at
 
-*Lab 4.2, step 4*
+*Reporting failures*
 
 | Rule | Rows | Whose | What to look at |
 | --- | --- | --- | --- |
@@ -281,19 +285,21 @@ Run the column rules on a corrupted October batch, add two cross-field rules and
 - Overwrite a partition so that a re-run changes nothing
 - Apply a change feed in order from a watermark, deletes included
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#weekly-deliveries] Load only what is new, and make a second run change nothing
 
 *From October, every week*
 
 - Branches now send their logs every week; the register is copied every night
-- Loading only what is new is fast, and easy to get wrong
+- Loading only what is new, an incremental load, is fast, and easy to get wrong
 - A file arrives twice, a week comes back corrected, a scheduler re-runs a load after a time-out
 
-- **Idempotent.** A load is idempotent when running it twice gives the same table as running it once: the only safe kind for a scheduler that retries.
+- **Safe to re-run.** A load is idempotent when running it twice gives the same table as once: the only safe kind for a scheduler that retries.
 
 #### [day4#append-twice] An append load adds whatever it is given, and no error appears anywhere
 
-*Lab 4.3, step 1*
+*Appending*
 
 **6,947 · 7,238 · 8,976** rows of October: right; appended once; appended again after a re-run
 
@@ -301,9 +307,9 @@ Run the column rules on a corrupted October batch, add two cross-field rules and
 - After the re-run: 3,907 rows carry a log id that appears more than once
 - Every October count is too high, by an amount the scheduler decides
 
-#### [day4#partition-overwrite] Overwrite by partition: delete the branch and week, then insert the file
+#### [day4#partition-overwrite] Delete the branch and week, then insert the file
 
-*Lab 4.3, step 2*
+*Replacing, not adding*
 
 ```python
 # file: Lab 4.3 · overwrite
@@ -314,11 +320,11 @@ def overwrite_partition(table, path):
     return pd.concat([keep, read(path)])
 ```
 
-- A second arrival of a partition replaces the first; it never adds to it
-- Loaded once, twice, or with one day re-run: the same fingerprint, 6,947 rows in 56 partitions
-- B11's corrected week has 147 rows; a merge on log id would keep the 3 rows the branch removed
+- The unit the source delivers, here a branch and week, is a partition: a second arrival replaces the first
+- Loaded once, twice, or with one day re-run: the same table, 6,947 rows in 56 partitions
+- B11's corrected week has 147 rows; updating rows by log id would keep the 3 rows the branch removed
 
-#### [day4#cdc-feed] Change data capture: copy the changes, deletes included, in order
+#### [day4#cdc-feed] Change data capture (CDC): copy the changes, deletes included, in order
 
 *The register, every night*
 
@@ -330,14 +336,14 @@ def overwrite_partition(table, path):
 | 1004 | insert | a new household |
 | … | … | … |
 
-- October: 476 events, 140 inserts, 300 updates, 36 deletes
-- Apply in `seq` order; the **watermark** is the last seq applied, and anything at or below it is skipped
+- The change feed numbers every insert, update and delete. October: 476 events, 140 inserts, 300 updates, 36 deletes
+- Apply in `seq` order; the last seq applied is the watermark, and anything at or below it is skipped
 - The second file repeated 40 events, as an "at least once" feed may: skipped
 - The copy equals the register of 31 October: 3,104 households
 
 #### [day4#updated-since-misses] A copy of the rows "updated since" cannot see a deleted row
 
-*Lab 4.3, step 4*
+*Copying what changed*
 
 **36 of 36** households deleted at the source in October that stay in the copy
 
@@ -380,6 +386,8 @@ Load weekly branch files by appending and by overwriting each branch-week partit
 - Draft a data-quality report from the build outputs
 - Classify outputs and choose a capstone question
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#one-command] One command: raw files in, the dataset and its evidence out
 
 *Rebuildable*
@@ -387,18 +395,20 @@ Load weekly branch files by appending and by overwriting each branch-week partit
 1. **1 · Read** the raw sources, exactly as they arrived
 2. **2 · Clean and join** each step counts its rows; rows without a household are set aside
 3. **3 · Check** every rule runs on the result
-4. **4 · Write** tables with pseudonyms, the join log, the rule results, the report
+4. **4 · Write** tables without names, the join log, the rule results, the report
 
 - `uv run python build_dataset.py`: under a minute on a laptop for 40,000 registrations and 210,000 log rows
 - Nothing is edited by hand between raw files and outputs
-- A rebuild is compared with the last one: the same rows, the same content
+- Each rebuild is compared with the last: same rows, same content
 
-#### [day4#keyed-hash] Minimise, replace identifiers with a keyed pseudonym, generalise what travels
+#### [day4#keyed-hash] Minimise, replace identifiers, generalise what travels
 
-*Applying FN-106 in the build*
+*Personal data in the build*
+
+> **Recap.** A pseudonym replaces an identifier with a code; a keyed hash makes the code with a secret key, so only its holder can link them.
 
 - **Minimise.** Name, phone and ID number serve matching, then leave. The dataset keeps a household key.
-- **Keyed hash.** HMAC with a key kept outside the repository. A plain hash falls to a list of known ID numbers.
+- **Replace.** HMAC (hash-based message authentication code), its key outside the repository. A plain hash falls to a list of known ID numbers.
 - **Generalise.** Exact date, district and size single out most households; the year and a size band, almost none.
 
 Pseudonymised data is still personal data: a household table travels only under an agreement.
@@ -418,7 +428,7 @@ Pseudonymised data is still personal data: a household table travels only under 
 
 #### [day4#no-typed-number] No number in the report is typed by hand
 
-*Lab 4.4, step 2*
+*Numbers from the build*
 
 ```python
 # file: Lab 4.4
@@ -448,11 +458,11 @@ def headline(facts):
 
 #### [day4#what-may-leave] Before a file is committed or attached, a program looks at it
 
-*Lab 4.4, step 3*
+*What may leave*
 
 | Build output | Grain | Decision |
 | --- | --- | --- |
-| join_log.csv, rule_results.csv, the report | aggregate | may leave |
+| join_log.csv, rule_results.csv, the report | counts and totals | may leave |
 | households.csv, handouts_q3.csv | household, pseudonymised | only under an agreement, generalised |
 | set_aside.csv | log row, keys as typed | stays inside |
 
@@ -511,4 +521,3 @@ Run the reference build with one command, draft the quality report from its outp
 - Choose question A, B or C and build from the raw files of the second city
 - One command; a provenance file; a rule suite; a README with row counts, rule results and the range of your estimate
 - Eight minutes of defence, four of questions, and one input file corrupted by the assessor
-- Keep every raw personal field out of the repository

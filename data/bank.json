@@ -6,7 +6,7 @@
     "code": "DS-202",
     "title": "Data Acquisition, Preparation and Quality",
     "lang": "en",
-    "version": "2027.3.1"
+    "version": "2027.4.0"
   },
   "questions": [
     {
@@ -286,7 +286,7 @@
         "924 missing incomes, most of them made by the loader",
         "53 missing incomes, and 871 conversion errors",
         "No missing incomes: the loader fills what it cannot read",
-        "871 incomes missing at random, and 53 for a reason"
+        "871 incomes blank by chance, and 53 for a reason"
       ],
       "correct": [
         0
@@ -295,7 +295,7 @@
       "misconceptions": [
         "",
         "Believes coerced values are flagged; they look exactly like blank answers",
-        "Confuses coercion with imputation; nothing is filled in",
+        "Confuses a failed conversion with a filled-in value; nothing is filled in",
         "Takes a loader fault for chance; the blanks follow how each system writes money"
       ],
       "lo": [

@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,6 +32,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Provenance and sharing basis**: A record per source: origin, owner, coverage, sharing basis or licence, refresh date and limits
 - **Session 4 · Coverage and sampling frames**: A register lists who registered, not who is in need; an outside frame shows the gap
 
+#### [day1#course-map] The course at a glance
+
+*Data Acquisition, Preparation and Quality*
+
 ### Session 1: Start from the question, not the files
 
 #### [day1#s1] Start from the question, not the files
@@ -41,6 +45,19 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Take a question apart into unit, population, period and groups
 - List the fields a question needs, with a source for each
 - Name the fields left out and the gaps no source fills
+
+Course map: Day 1 of 4, session 1 of 4
+
+#### [day1#course-assumes] What this course assumes
+
+*Refresher*
+
+- Personal data identifies a person, alone or with other data; the Personal Data Protection Law (PDPL) governs its use
+- An API (application programming interface) lets one program request data from another system
+- An encoding such as UTF-8 or Windows-1256 maps letters to bytes; the wrong one fails or garbles text
+- A join combines rows of two tables that match on a key; an inner join keeps only rows matched on both sides
+
+More in FN-101, FN-104 and FN-106.
 
 #### [day1#the-request] A charity food bank network asks one question of four sources
 
@@ -53,16 +70,16 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Donations API.** Every delivery of food to a branch. The donations systems engineer.
 - **Open district table.** Population and households, 2022. The municipality.
 
-#### [day1#four-parts] A question fixes four things, and each one removes a way to be wrong
+#### [day1#four-parts] A question fixes four things; each removes a way to be wrong
 
 *Before any file*
 
 | Part | In this question | If you leave it open |
 | --- | --- | --- |
-| **Unit** | a household | you count handouts, and a household served twice counts twice |
+| **Unit** | a household | you count handouts: a household served twice counts twice |
 | **Population** | active, eligible, registered before 1 July 2026 | September registrations get one month and look under-served |
 | **Period** | 1 July to 30 September 2026 | each branch reports its own "last quarter" |
-| **Groups** | the district of the household | you group by branch, and a branch is not a district |
+| **Groups** | the district of the household | you group by branch, which is not a district |
 
 #### [day1#eligibility-rule] Eligibility is income per member, so household size decides who is counted
 
@@ -73,7 +90,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - The same income with 7 members: 857 per member, eligible
 - A household with no recorded size cannot be classified at all
 
-- **Why this matters on Day 3.** Size is blank for 18% of the population: the denominator depends on a field that is often missing.
+- **On Day 3.** Size is blank for 18% of the population: the denominator rests on a field often missing.
 
 #### [day1#variables-first] From the answer to variables, from variables to fields, and only then to files
 
@@ -86,9 +103,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **What goes wrong.** Starting from the files: every column looks useful, all are taken, and the question bends to fit them.
 
-#### [day1#nine-fields] The answer needs 9 of the 34 fields
+#### [day1#nine-fields] Which of the 34 fields does the answer need?
 
-*Lab 1.1, step 2*
+*Fields, not files*
 
 | Role | Field | Source |
 | --- | --- | --- |
@@ -98,13 +115,13 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | eligibility | household_size, monthly_income_sar | register |
 | groups | district_id | register |
 
-**9 of 34** fields in the four sources that the headline needs
+**9 of 34** fields that the headline needs
 
-Two more, from the open table, are justified by the coverage check of Session 4.
+Two more, from the open table, are justified in Session 4.
 
 #### [day1#not-taken] What the purpose does not need is not taken
 
-*Minimisation, at the first step*
+*Fields left behind*
 
 | Field | Why it stays behind |
 | --- | --- |
@@ -114,17 +131,17 @@ Two more, from the open table, are justified by the coverage check of Session 4.
 | collected_by | does not change a count of parcels |
 | note | free text can hold anything |
 
-> **The law, in one line.** The Personal Data Protection Law limits personal data to the minimum the purpose needs. Apply it before the extract is requested.
+> **Recap.** The PDPL limits personal data to the minimum the purpose needs: data minimisation, applied before the extract is requested.
 
 #### [day1#gaps] Three things the question needs are in no source
 
-*Lab 1.1, step 4*
+*What no source holds*
 
 - **Households that never registered.** The register lists who came. Session 4 measures how many did not.
 - **Verified household sizes.** Sizes are reported by the household. An audit verified 600 of them.
-- **A frame for D29 and D30.** Two districts established after the open table was made.
+- **Figures for D29 and D30.** Two districts established after the open table was made.
 
-> **Write gaps down on Day 1.** A gap named before the analysis is a limit. A gap found by a reader afterwards is an error.
+> **Write gaps down today.** Named before the analysis, a gap is a limit; found by a reader afterwards, it is an error.
 
 #### [day1#check-question] Which field do you ask for?
 
@@ -161,21 +178,23 @@ Take the question of the programmes director apart, list the variables it needs 
 - Page through an API and reconcile with its total
 - Query a register in SQL and build a source inventory
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#three-doors] Files, an API and a database fail in three different ways
 
 *How data arrive*
 
-- **Files.** Nothing describes them: encoding, layout and units are known only to the sender. A file can come twice or not at all.
+- **Files.** Nothing describes them: only the sender knows encoding, layout and units. A file can come twice or not at all.
 - **An API.** Data come in pages, the service can be busy, and records change while you read. It usually states a total.
-- **A database.** Types and keys are declared, but only the ones somebody declared. Your query decides what you see.
+- **A database.** Types and keys are declared, but only some. Your query decides what you see.
 
 #### [day1#text-first] Load every column as text first; decide types later, in steps you can count
 
-*Recap of FN-101, one step further*
+*Text before types*
 
 - B01 reads as UTF-8. **B03 fails** at its first Arabic name: it is in Windows-1256
-- B08 opens, but begins with `EF BB BF`: a byte order mark a spreadsheet wrote
-- As text, nothing is lost: 14 files, **210,000 rows**, every repair still ahead and countable
+- B08 opens, but begins with `EF BB BF`, three bytes a spreadsheet wrote: a byte order mark
+- As text, nothing is lost: 14 files, **210,000 rows**, every repair still ahead
 
 > **What goes wrong.** The mark becomes part of the first column name, and `log_id` is "not found" in one file of fourteen.
 
@@ -192,21 +211,21 @@ while url:
     total, url = page["total"], page["next"]
 ```
 
-- The address of the next page comes from the answer; do not compute it
-- 503 means "busy, ask again"; how often, and then what, is Day 2
-- Keep the `total` the service reports: it is its claim about itself
+- One page per request: paging. Take the next address from the answer; never compute it
+- 503 means "busy, ask again"; Day 2 says how often
+- Keep the `total` the service reports: its claim about itself
 
 #### [day1#api-total] The API sent 12 records more than its own total
 
-*Measured in Lab 1.2*
+*Your count against theirs*
 
 **5,137 · 5,125** records received, and the total the API reports
 
 - Donations kept arriving while the 26 pages were read
-- Four pages begin with records the page before ended with: 12 ids arrive twice; distinct ids are exactly 5,125
-- The inventory records the distinct count **and** the 12 that were dropped
+- Four pages repeat the last records of the page before: 12 ids twice; distinct ids, exactly 5,125
+- Explaining every gap between your count and the source's is to reconcile: record 5,125 and the 12 dropped
 
-#### [day1#register-sql] 40,000 rows describe 39,820 households
+#### [day1#register-sql] How many households do 40,000 register rows describe?
 
 *The register, in SQL*
 
@@ -219,9 +238,9 @@ SELECT count(*),
 FROM registrations;
 ```
 
-**180** household ids that are in the register twice
+**39,820** households: 180 ids are in the register twice
 
-- **Not an error, yet.** A household that registers again at another branch gets a second row. It becomes an error in the first join that assumes one row per id.
+- **Not an error, yet.** A household that registers again at another branch gets a second row: an error only for a join that assumes one row per id.
 
 #### [day1#inventory] Three sources reconcile; the largest has nothing to reconcile against
 
@@ -271,6 +290,8 @@ Load the 14 branch log files whatever their encoding, page through the donations
 - State the sharing basis, licence or lawful basis, and its purpose
 - Pass and apply a reviewer checklist
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#why-provenance] Somebody will ask where a number came from, and you will not be in the room
 
 *A year from now*
@@ -280,7 +301,7 @@ Load the 14 branch log files whatever their encoding, page through the donations
 - Were we allowed to use it for this?
 - What is it known not to cover?
 
-- **A provenance record.** One short record per source, kept in the repository beside the code, changed in the same commit as the extract it describes.
+- **Written beside the code.** One short record per source that answers them: its provenance record, saved and changed together with the extract.
 
 #### [day1#six-fields] Six fields, and what a reviewer needs to read in each
 
@@ -295,19 +316,19 @@ Load the 14 branch log files whatever their encoding, page through the donations
 | **refresh date** | the day your copy was taken |
 | **limits** | what the data cannot be trusted for |
 
-The labs add a seventh key, the classification level of the source.
+> **Recap.** The labs add a seventh key, the source's classification level: Top Secret, Secret, Restricted or Public, by the harm disclosure could cause.
 
 #### [day1#sharing-basis] Holding an extract is not permission to use it for the next question
 
 *On what basis*
 
 - The register extract came under approval DS-2026-041, for **service coverage analysis, Q3 2026**
-- The approval names a purpose, the people who may see the data, and that identified records go no further
+- The approval names a purpose, who may see the data, and that identified records go no further
 - A new question next year is a new request to the data protection officer
 
 - **In the Data Sharing Policy.** Among its principles: sharing serves a legitimate purpose, and access is authorised on a need-to-know and least-privilege basis.
 
-#### [day1#classification] Three of the four sources are Restricted; one is Public
+#### [day1#classification] Which level does each source take?
 
 *The seventh key*
 
@@ -316,9 +337,9 @@ The labs add a seventh key, the classification level of the source.
 | register | Restricted | personal data of beneficiaries |
 | branch logs | Restricted | household ids and names of collectors |
 | donations API | Restricted | internal operations, no donor names |
-| open district table | Public | published under an open licence |
+| open district table | Public | published for anyone to reuse |
 
-The national policy has four levels: Top Secret, Secret, Restricted and Public. Anything joined to a Restricted source is at least Restricted.
+Anything joined to a Restricted source is at least Restricted.
 
 #### [day1#three-dates] The open table has three dates, and only one is the refresh date
 
@@ -328,35 +349,35 @@ The national policy has four levels: Top Secret, Secret, Restricted and Public. 
 - **15 March 2023.** The day it was published. It identifies the release, in **origin**.
 - **2 October 2026.** The day our copy was downloaded: the **refresh date**.
 
-> **And the gap between them is a limit.** A table about 2022 used in 2026 describes a city that has since grown, unevenly.
+> **The gap is a limit.** A table about 2022 used in 2026 describes a city that has grown since, unevenly.
 
 #### [day1#licence] Record the licence of external data, and meet its conditions
 
-*Open is a licence, and a licence has conditions*
+*Data from outside*
 
 | Record | For the open district table |
 | --- | --- |
-| licence and version | open licence with attribution, as stated on the portal |
+| licence and version | an open licence: anyone may reuse it, with attribution |
 | attribution text | publisher, title, release |
 | conditions | say that values were changed; no endorsement implied |
 
 - A table found online with no licence is not open: the publisher keeps its rights
 - Share-alike or non-commercial terms travel with every derived table
-- A licence covers the data; it does not make personal data in it free to use
+- A licence does not make personal data in the table free to use
 
-#### [day1#lawful-basis] Personal data from another organisation needs a lawful basis of its own
+#### [day1#lawful-basis] May the network take a partner's list of households?
 
-*Applying FN-106 to an outside source*
+*Personal data from outside*
 
-- A partner charity offers its list of 2,100 households, with phones, to find households missing from the register
+- A partner charity offers 2,100 households, with phones, to find unregistered ones
 - The register's approval does not cover it: another source, another purpose
-- The law lists the cases in which personal data may come from someone other than the person
+- Every use of personal data needs a lawful basis, a ground the law accepts; for data from another party, the law lists the cases
 
 - **Before the file arrives.** The basis and who confirmed it · a sharing agreement · the purpose · the fields, no more · retention.
 
 #### [day1#weak-record] A record written in a hurry fails eight checks
 
-*Lab 1.3, step 3*
+*Testing a record*
 
 - **The draft.** origin: "files" · owner: "operations" · coverage: "this year" · sharing basis: "internal" · refresh date: "October" · limits: "messy" · classification: "Internal"
 - **Repaired from the source note.** One row per handout, 1 January to 30 September 2026, all 14 branches. Copy of 2026-10-03. Four limits, among them: a week can be uploaded twice or be missing, and no file says so.
@@ -396,19 +417,21 @@ Write the provenance records of the register and of the open district table from
 - Account for rows that match on one side only
 - Flag under-covered districts and word the caveat
 
+Course map: Day 1 of 4, session 4 of 4
+
 #### [day1#frame-vs-register] The question is about households in need; the register lists households that came
 
 *Three populations*
 
 1. **In need** every low-income household of the city. Nobody has this list.
-2. **The frame** a 2022 survey estimate of low-income households, by district
+2. **The frame** the list a sample is drawn from; here only a count: a 2022 survey estimate, by district
 3. **The register** households that registered, by district
 
-> **Coverage** is the register divided by the frame. It says how much of the population of interest the data can speak for.
+> **Coverage** is the register divided by the frame: how much of the population of interest the data can speak for.
 
-#### [day1#outer-join] A join against an outside list has three outcomes; an inner join shows one
+#### [day1#outer-join] When the register meets an outside list, what happens to each district?
 
-*Lab 1.4, step 2*
+*Joining an outside list*
 
 - **In both · 28.** Districts with a registered count and a frame.
 - **Register only · 2.** D29 and D30: 2,523 registered households, no row in the frame.
@@ -418,7 +441,7 @@ With an inner join the table has 28 tidy rows, and 2,523 households leave the an
 
 #### [day1#coverage-numbers] In four districts the register reaches about a third of the households in need
 
-*Measured in Lab 1.4*
+*Coverage by district*
 
 | Item | Value |
 | --- | --- |
@@ -429,31 +452,31 @@ With an inner join the table has 28 tidy rows, and 2,523 households leave the an
 | 23 other districts | 0.71 to 0.90 |
 | District D03 | 1.18 |
 
-#### [day1#over-100] Coverage of 118% says the frame is old, not that the register is wrong
+#### [day1#over-100] What does a coverage of 118% say about D03?
 
 *A ratio above 1*
 
 - D03: 1,113 registered households against an estimate of 940
 - The frame describes 2022; the district has grown since
-- The estimate is from a survey, with no published margin of error
-- "Low income" in the survey is not the eligibility rule of the network
+- A survey estimate, with no published margin of error
+- The survey's "low income" is not the network's eligibility rule
 
 > **What goes wrong.** Reading the ratio as a fact about the register: "178 fabricated households". The denominator is the uncertain part.
 
-#### [day1#missing-units] Under-coverage is whole households missing, and not at random
+#### [day1#missing-units] Under-coverage is whole households missing, and not by chance
 
 *A first kind of missing data*
 
 - Missing **values**: the household is there, a field is blank (Day 3)
 - Missing **units**: the household is not in the data at all
 - Households far from a branch register less; they are also the ones served least
-- The headline is therefore too kind to exactly the districts it is meant to find
+- So the headline is too kind to exactly the districts it should find
 
-- **No repair, only a report.** No imputation of a field brings back a household that was never listed. The coverage table goes beside the headline.
+- **No repair, only a report.** No value filled into a field brings back a household that was never listed. The coverage table goes beside the headline.
 
 #### [day1#coverage-note] Three sentences go under the headline
 
-*Lab 1.4, step 4*
+*The coverage note*
 
 - The figure describes registered households only; in D07, D15, D22 and D26 fewer than half of the estimated low-income households are registered
 - For D29 and D30 the share of households in need that are registered is unknown: the frame has no row

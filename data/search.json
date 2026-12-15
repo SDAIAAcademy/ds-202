@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T15:00:48Z",
-    "version": "2027.3.1",
-    "commit": "b674f02"
+    "at": "2026-12-15T23:55:05Z",
+    "version": "2027.4.0",
+    "commit": "da7448a"
   },
   "lang": "en",
   "dir": "ltr",
@@ -29,17 +29,35 @@
     },
     {
       "deck": "day1",
-      "id": "s1",
+      "id": "course-map",
       "n": 3,
+      "session": 0,
+      "title": "The course at a glance",
+      "text": "Data Acquisition, Preparation and Quality The course at a glance Day 1 You are here Find and document the sources Start from the question, not the files Lab 1.1 Files, APIs and databases Lab 1.2 Provenance and sharing basis Lab 1.3 Coverage and sampling frames Lab 1.4 Day 2 Extract, parse and reconcile Paging, retries and complete extracts Lab 2.1 Parsing traps in forms and CSV files Lab 2.2 Matching without a clean key Lab 2.3 Golden records and survivorship rules Lab 2.4 Day 3 Missing data and measurement Why data go missing Lab 3.1 Imputation and its cost Lab 3.2 Sensitivity ranges Lab 3.3 Measurement error and proxies Lab 3.4 Day 4 Validate, load and report Quality dimensions as rules Lab 4.1 Cross-field and cross-source checks Lab 4.2 Incremental loads and change capture Lab 4.3 A data-quality report Lab 4.4 Capstone Project presentations",
+      "href": "../slides/day1.html#course-map"
+    },
+    {
+      "deck": "day1",
+      "id": "s1",
+      "n": 4,
       "session": 1,
       "title": "Start from the question, not the files",
-      "text": "Session 1 Start from the question, not the files Take a question apart into unit, population, period and groups List the fields a question needs, with a source for each Name the fields left out and the gaps no source fills 01",
+      "text": "Session 1 Start from the question, not the files Take a question apart into unit, population, period and groups List the fields a question needs, with a source for each Name the fields left out and the gaps no source fills 01 Day 1 Find and document the sources You are here Day 2 Extract, parse and reconcile Day 3 Missing data and measurement Day 4 Validate, load and report Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
       "deck": "day1",
+      "id": "course-assumes",
+      "n": 5,
+      "session": 1,
+      "title": "What this course assumes",
+      "text": "Refresher What this course assumes Personal data identifies a person, alone or with other data; the Personal Data Protection Law (PDPL) governs its use An API (application programming interface) lets one program request data from another system An encoding such as UTF-8 or Windows-1256 maps letters to bytes; the wrong one fails or garbles text A join combines rows of two tables that match on a key; an inner join keeps only rows matched on both sides More in FN-101, FN-104 and FN-106.",
+      "href": "../slides/day1.html#course-assumes"
+    },
+    {
+      "deck": "day1",
       "id": "the-request",
-      "n": 4,
+      "n": 6,
       "session": 1,
       "title": "A charity food bank network asks one question of four sources",
       "text": "The case A charity food bank network asks one question of four sources \"In the third quarter of 2026, how many parcels did an eligible household receive per month in each district, and which districts are below our standard of two?\" The register 40,000 registrations with personal data. The registration supervisor. Branch logs 210,000 handout rows in 14 files. The branch operations lead. Donations API Every delivery of food to a branch. The donations systems engineer. Open district table Population and households, 2022. The municipality.",
@@ -48,25 +66,25 @@
     {
       "deck": "day1",
       "id": "four-parts",
-      "n": 5,
+      "n": 7,
       "session": 1,
-      "title": "A question fixes four things, and each one removes a way to be wrong",
-      "text": "Before any file A question fixes four things, and each one removes a way to be wrong Part In this question If you leave it open Unit a household you count handouts, and a household served twice counts twice Population active, eligible, registered before 1 July 2026 September registrations get one month and look under-served Period 1 July to 30 September 2026 each branch reports its own \"last quarter\" Groups the district of the household you group by branch, and a branch is not a district",
+      "title": "A question fixes four things; each removes a way to be wrong",
+      "text": "Before any file A question fixes four things; each removes a way to be wrong Part In this question If you leave it open Unit a household you count handouts: a household served twice counts twice Population active, eligible, registered before 1 July 2026 September registrations get one month and look under-served Period 1 July to 30 September 2026 each branch reports its own \"last quarter\" Groups the district of the household you group by branch, which is not a district",
       "href": "../slides/day1.html#four-parts"
     },
     {
       "deck": "day1",
       "id": "eligibility-rule",
-      "n": 6,
+      "n": 8,
       "session": 1,
       "title": "Eligibility is income per member, so household size decides who is counted",
-      "text": "The rule of the network Eligibility is income per member, so household size decides who is counted Eligible: an active household whose monthly income per member is at most 1,000 SAR Income 6,000 SAR with 5 members: 1,200 per member, not eligible The same income with 7 members: 857 per member, eligible A household with no recorded size cannot be classified at all Why this matters on Day 3 Size is blank for 18% of the population: the denominator depends on a field that is often missing.",
+      "text": "The rule of the network Eligibility is income per member, so household size decides who is counted Eligible: an active household whose monthly income per member is at most 1,000 SAR Income 6,000 SAR with 5 members: 1,200 per member, not eligible The same income with 7 members: 857 per member, eligible A household with no recorded size cannot be classified at all On Day 3 Size is blank for 18% of the population: the denominator rests on a field often missing.",
       "href": "../slides/day1.html#eligibility-rule"
     },
     {
       "deck": "day1",
       "id": "variables-first",
-      "n": 7,
+      "n": 9,
       "session": 1,
       "title": "From the answer to variables, from variables to fields, and only then to files",
       "text": "Work backwards From the answer to variables, from variables to fields, and only then to files 1 · The answer parcels per eligible household per month, by district → 2 · Variables parcels, date, eligibility, district, a link between the two → 3 · Fields one source field for each variable → 4 · Files request only those fields What goes wrong. Starting from the files: every column looks useful, all are taken, and the question bends to fit them.",
@@ -75,34 +93,34 @@
     {
       "deck": "day1",
       "id": "nine-fields",
-      "n": 8,
+      "n": 10,
       "session": 1,
-      "title": "The answer needs 9 of the 34 fields",
-      "text": "Lab 1.1, step 2 The answer needs 9 of the 34 fields Role Field Source numerator parcels, handout_date branch logs link household_id logs and register population status, registered_on register eligibility household_size, monthly_income_sar register groups district_id register 9 of 34 fields in the four sources that the headline needs Two more, from the open table, are justified by the coverage check of Session 4.",
+      "title": "Which of the 34 fields does the answer need?",
+      "text": "Fields, not files Which of the 34 fields does the answer need? Role Field Source numerator parcels, handout_date branch logs link household_id logs and register population status, registered_on register eligibility household_size, monthly_income_sar register groups district_id register 9 of 34 fields that the headline needs Two more, from the open table, are justified in Session 4.",
       "href": "../slides/day1.html#nine-fields"
     },
     {
       "deck": "day1",
       "id": "not-taken",
-      "n": 9,
+      "n": 11,
       "session": 1,
       "title": "What the purpose does not need is not taken",
-      "text": "Minimisation, at the first step What the purpose does not need is not taken Field Why it stays behind national_id household_id already links the sources head_name no step of the answer uses a name phone nobody is contacted collected_by does not change a count of parcels note free text can hold anything The law, in one line. The Personal Data Protection Law limits personal data to the minimum the purpose needs. Apply it before the extract is requested.",
+      "text": "Fields left behind What the purpose does not need is not taken Field Why it stays behind national_id household_id already links the sources head_name no step of the answer uses a name phone nobody is contacted collected_by does not change a count of parcels note free text can hold anything Recap. The PDPL limits personal data to the minimum the purpose needs: data minimisation, applied before the extract is requested.",
       "href": "../slides/day1.html#not-taken"
     },
     {
       "deck": "day1",
       "id": "gaps",
-      "n": 10,
+      "n": 12,
       "session": 1,
       "title": "Three things the question needs are in no source",
-      "text": "Lab 1.1, step 4 Three things the question needs are in no source Households that never registered The register lists who came. Session 4 measures how many did not. Verified household sizes Sizes are reported by the household. An audit verified 600 of them. A frame for D29 and D30 Two districts established after the open table was made. Write gaps down on Day 1. A gap named before the analysis is a limit. A gap found by a reader afterwards is an error.",
+      "text": "What no source holds Three things the question needs are in no source Households that never registered The register lists who came. Session 4 measures how many did not. Verified household sizes Sizes are reported by the household. An audit verified 600 of them. Figures for D29 and D30 Two districts established after the open table was made. Write gaps down today. Named before the analysis, a gap is a limit; found by a reader afterwards, it is an error.",
       "href": "../slides/day1.html#gaps"
     },
     {
       "deck": "day1",
       "id": "check-question",
-      "n": 11,
+      "n": 13,
       "session": 1,
       "title": "Which field do you ask for?",
       "text": "Checkpoint Which field do you ask for? The registration supervisor offers any register field for your extract. The headline is parcels per eligible household per month, by district. Which field do you ask for? household_size, because eligibility is income per member national_id, to be sure of linking the right household phone, in case a household must be called to confirm every field, since unused columns can be dropped later",
@@ -111,7 +129,7 @@
     {
       "deck": "day1",
       "id": "lab-1-1",
-      "n": 12,
+      "n": 14,
       "session": 1,
       "title": "The question before the files",
       "text": "Lab 1.1 · 25 min The question before the files Take the question of the programmes director apart, list the variables it needs with one source field for each, write down the fields you will not take and the gaps no source fills. Open in Colab Take the question apart 5 min The fields the question needs 10 min The fields you will not take 5 min What no source provides 5 min ✱ Stretch: A second question, and what it adds",
@@ -120,61 +138,61 @@
     {
       "deck": "day1",
       "id": "s2",
-      "n": 13,
+      "n": 15,
       "session": 2,
       "title": "Files, APIs and databases",
-      "text": "Session 2 Files, APIs and databases Load files as text whatever their encoding Page through an API and reconcile with its total Query a register in SQL and build a source inventory 02",
+      "text": "Session 2 Files, APIs and databases Load files as text whatever their encoding Page through an API and reconcile with its total Query a register in SQL and build a source inventory 02 Day 1 Find and document the sources You are here Day 2 Extract, parse and reconcile Day 3 Missing data and measurement Day 4 Validate, load and report Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
       "deck": "day1",
       "id": "three-doors",
-      "n": 14,
+      "n": 16,
       "session": 2,
       "title": "Files, an API and a database fail in three different ways",
-      "text": "How data arrive Files, an API and a database fail in three different ways Files Nothing describes them: encoding, layout and units are known only to the sender. A file can come twice or not at all. An API Data come in pages, the service can be busy, and records change while you read. It usually states a total. A database Types and keys are declared, but only the ones somebody declared. Your query decides what you see.",
+      "text": "How data arrive Files, an API and a database fail in three different ways Files Nothing describes them: only the sender knows encoding, layout and units. A file can come twice or not at all. An API Data come in pages, the service can be busy, and records change while you read. It usually states a total. A database Types and keys are declared, but only some. Your query decides what you see.",
       "href": "../slides/day1.html#three-doors"
     },
     {
       "deck": "day1",
       "id": "text-first",
-      "n": 15,
+      "n": 17,
       "session": 2,
       "title": "Load every column as text first; decide types later, in steps you can count",
-      "text": "Recap of FN-101, one step further Load every column as text first; decide types later, in steps you can count B01 reads as UTF-8. B03 fails at its first Arabic name: it is in Windows-1256 B08 opens, but begins with EF BB BF: a byte order mark a spreadsheet wrote As text, nothing is lost: 14 files, 210,000 rows, every repair still ahead and countable What goes wrong. The mark becomes part of the first column name, and log_id is \"not found\" in one file of fourteen.",
+      "text": "Text before types Load every column as text first; decide types later, in steps you can count B01 reads as UTF-8. B03 fails at its first Arabic name: it is in Windows-1256 B08 opens, but begins with EF BB BF, three bytes a spreadsheet wrote: a byte order mark As text, nothing is lost: 14 files, 210,000 rows, every repair still ahead What goes wrong. The mark becomes part of the first column name, and log_id is \"not found\" in one file of fourteen.",
       "href": "../slides/day1.html#text-first"
     },
     {
       "deck": "day1",
       "id": "paging",
-      "n": 16,
+      "n": 18,
       "session": 2,
       "title": "Follow next until it is null, and expect a busy answer",
-      "text": "Reading an API Follow next until it is null, and expect a busy answer records, url = [], \"/v1/donations?page=1&per_page=200\" while url: page = G.get_json(base + url) # retries a 503 records += page[\"data\"] total, url = page[\"total\"], page[\"next\"] The address of the next page comes from the answer; do not compute it 503 means \"busy, ask again\"; how often, and then what, is Day 2 Keep the total the service reports: it is its claim about itself",
+      "text": "Reading an API Follow next until it is null, and expect a busy answer records, url = [], \"/v1/donations?page=1&per_page=200\" while url: page = G.get_json(base + url) # retries a 503 records += page[\"data\"] total, url = page[\"total\"], page[\"next\"] One page per request: paging. Take the next address from the answer; never compute it 503 means \"busy, ask again\"; Day 2 says how often Keep the total the service reports: its claim about itself",
       "href": "../slides/day1.html#paging"
     },
     {
       "deck": "day1",
       "id": "api-total",
-      "n": 17,
+      "n": 19,
       "session": 2,
       "title": "The API sent 12 records more than its own total",
-      "text": "Measured in Lab 1.2 The API sent 12 records more than its own total 5,137 · 5,125 records received, and the total the API reports Donations kept arriving while the 26 pages were read Four pages begin with records the page before ended with: 12 ids arrive twice; distinct ids are exactly 5,125 The inventory records the distinct count and the 12 that were dropped",
+      "text": "Your count against theirs The API sent 12 records more than its own total 5,137 · 5,125 records received, and the total the API reports Donations kept arriving while the 26 pages were read Four pages repeat the last records of the page before: 12 ids twice; distinct ids, exactly 5,125 Explaining every gap between your count and the source's is to reconcile: record 5,125 and the 12 dropped",
       "href": "../slides/day1.html#api-total"
     },
     {
       "deck": "day1",
       "id": "register-sql",
-      "n": 18,
+      "n": 20,
       "session": 2,
-      "title": "40,000 rows describe 39,820 households",
-      "text": "The register, in SQL 40,000 rows describe 39,820 households SELECT count(*), count(DISTINCT household_id), min(registered_on), max(registered_on) FROM registrations; 180 household ids that are in the register twice Not an error, yet A household that registers again at another branch gets a second row. It becomes an error in the first join that assumes one row per id.",
+      "title": "How many households do 40,000 register rows describe?",
+      "text": "The register, in SQL How many households do 40,000 register rows describe? SELECT count(*), count(DISTINCT household_id), min(registered_on), max(registered_on) FROM registrations; 39,820 households: 180 ids are in the register twice Not an error, yet A household that registers again at another branch gets a second row: an error only for a join that assumes one row per id.",
       "href": "../slides/day1.html#register-sql"
     },
     {
       "deck": "day1",
       "id": "inventory",
-      "n": 19,
+      "n": 21,
       "session": 2,
       "title": "Three sources reconcile; the largest has nothing to reconcile against",
       "text": "The source inventory Three sources reconcile; the largest has nothing to reconcile against Source Arrives as Rows The source says Agrees register database extract 40,000 40,000 registrations yes branch logs 14 files 210,000 nothing unknown donations API, 26 pages 5,125 total = 5,125 yes open district table one file 28 28 districts of 2022 yes What goes wrong. A week uploaded twice and a week never uploaded both pass this table. The logs hold one of each.",
@@ -183,7 +201,7 @@
     {
       "deck": "day1",
       "id": "check-total",
-      "n": 20,
+      "n": 22,
       "session": 2,
       "title": "Your count and the count of the source disagree",
       "text": "Checkpoint Your count and the count of the source disagree You paged through an API and hold 5,137 records. The API reports a total of 5,125. What goes into the source inventory? 5,137: it is what actually arrived 5,125: the API knows its own data 5,125 distinct ids, and a line that 12 repeats were dropped Either: twelve records cannot change the analysis",
@@ -192,7 +210,7 @@
     {
       "deck": "day1",
       "id": "lab-1-2",
-      "n": 21,
+      "n": 23,
       "session": 2,
       "title": "Three ways in",
       "text": "Lab 1.2 · 25 min Three ways in Load the 14 branch log files whatever their encoding, page through the donations API until it ends and reconcile with its total, query the register in SQL, and write a source inventory. Open in Colab Load the 14 log files, whatever their encoding 7 min Page through the donations API and reconcile with its total 8 min Query the register in SQL 6 min The source inventory 4 min ✱ Stretch: Does a smaller page size change what arrives?",
@@ -201,88 +219,88 @@
     {
       "deck": "day1",
       "id": "s3",
-      "n": 22,
+      "n": 24,
       "session": 3,
       "title": "Provenance and sharing basis",
-      "text": "Session 3 Provenance and sharing basis Write a provenance record with its six fields and a classification level State the sharing basis, licence or lawful basis, and its purpose Pass and apply a reviewer checklist 03",
+      "text": "Session 3 Provenance and sharing basis Write a provenance record with its six fields and a classification level State the sharing basis, licence or lawful basis, and its purpose Pass and apply a reviewer checklist 03 Day 1 Find and document the sources You are here Day 2 Extract, parse and reconcile Day 3 Missing data and measurement Day 4 Validate, load and report Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
       "deck": "day1",
       "id": "why-provenance",
-      "n": 23,
+      "n": 25,
       "session": 3,
       "title": "Somebody will ask where a number came from, and you will not be in the room",
-      "text": "A year from now Somebody will ask where a number came from, and you will not be in the room Which extract was this, and from which day? Who can say what a column means? Were we allowed to use it for this? What is it known not to cover? A provenance record One short record per source, kept in the repository beside the code, changed in the same commit as the extract it describes.",
+      "text": "A year from now Somebody will ask where a number came from, and you will not be in the room Which extract was this, and from which day? Who can say what a column means? Were we allowed to use it for this? What is it known not to cover? Written beside the code One short record per source that answers them: its provenance record, saved and changed together with the extract.",
       "href": "../slides/day1.html#why-provenance"
     },
     {
       "deck": "day1",
       "id": "six-fields",
-      "n": 24,
+      "n": 26,
       "session": 3,
       "title": "Six fields, and what a reviewer needs to read in each",
-      "text": "The record Six fields, and what a reviewer needs to read in each Field A reviewer needs origin the system, and how the extract was made owner the person to ask, by role coverage which units, which period, and who is not in it sharing basis the consent, agreement or approval, and its purpose refresh date the day your copy was taken limits what the data cannot be trusted for The labs add a seventh key, the classification level of the source.",
+      "text": "The record Six fields, and what a reviewer needs to read in each Field A reviewer needs origin the system, and how the extract was made owner the person to ask, by role coverage which units, which period, and who is not in it sharing basis the consent, agreement or approval, and its purpose refresh date the day your copy was taken limits what the data cannot be trusted for Recap. The labs add a seventh key, the source's classification level: Top Secret, Secret, Restricted or Public, by the harm disclosure could cause.",
       "href": "../slides/day1.html#six-fields"
     },
     {
       "deck": "day1",
       "id": "sharing-basis",
-      "n": 25,
+      "n": 27,
       "session": 3,
       "title": "Holding an extract is not permission to use it for the next question",
-      "text": "On what basis Holding an extract is not permission to use it for the next question The register extract came under approval DS-2026-041, for service coverage analysis, Q3 2026 The approval names a purpose, the people who may see the data, and that identified records go no further A new question next year is a new request to the data protection officer In the Data Sharing Policy Among its principles: sharing serves a legitimate purpose, and access is authorised on a need-to-know and least-privilege basis.",
+      "text": "On what basis Holding an extract is not permission to use it for the next question The register extract came under approval DS-2026-041, for service coverage analysis, Q3 2026 The approval names a purpose, who may see the data, and that identified records go no further A new question next year is a new request to the data protection officer In the Data Sharing Policy Among its principles: sharing serves a legitimate purpose, and access is authorised on a need-to-know and least-privilege basis.",
       "href": "../slides/day1.html#sharing-basis"
     },
     {
       "deck": "day1",
       "id": "classification",
-      "n": 26,
+      "n": 28,
       "session": 3,
-      "title": "Three of the four sources are Restricted; one is Public",
-      "text": "The seventh key Three of the four sources are Restricted; one is Public Source Level Because register Restricted personal data of beneficiaries branch logs Restricted household ids and names of collectors donations API Restricted internal operations, no donor names open district table Public published under an open licence The national policy has four levels: Top Secret, Secret, Restricted and Public. Anything joined to a Restricted source is at least Restricted.",
+      "title": "Which level does each source take?",
+      "text": "The seventh key Which level does each source take? Source Level Because register Restricted personal data of beneficiaries branch logs Restricted household ids and names of collectors donations API Restricted internal operations, no donor names open district table Public published for anyone to reuse Anything joined to a Restricted source is at least Restricted.",
       "href": "../slides/day1.html#classification"
     },
     {
       "deck": "day1",
       "id": "three-dates",
-      "n": 27,
+      "n": 29,
       "session": 3,
       "title": "The open table has three dates, and only one is the refresh date",
-      "text": "Open data has provenance too The open table has three dates, and only one is the refresh date 2022 The year the rows describe. It belongs in coverage. 15 March 2023 The day it was published. It identifies the release, in origin. 2 October 2026 The day our copy was downloaded: the refresh date. And the gap between them is a limit. A table about 2022 used in 2026 describes a city that has since grown, unevenly.",
+      "text": "Open data has provenance too The open table has three dates, and only one is the refresh date 2022 The year the rows describe. It belongs in coverage. 15 March 2023 The day it was published. It identifies the release, in origin. 2 October 2026 The day our copy was downloaded: the refresh date. The gap is a limit. A table about 2022 used in 2026 describes a city that has grown since, unevenly.",
       "href": "../slides/day1.html#three-dates"
     },
     {
       "deck": "day1",
       "id": "licence",
-      "n": 28,
+      "n": 30,
       "session": 3,
       "title": "Record the licence of external data, and meet its conditions",
-      "text": "Open is a licence, and a licence has conditions Record the licence of external data, and meet its conditions Record For the open district table licence and version open licence with attribution, as stated on the portal attribution text publisher, title, release conditions say that values were changed; no endorsement implied A table found online with no licence is not open: the publisher keeps its rights Share-alike or non-commercial terms travel with every derived table A licence covers the data; it does not make personal data in it free to use",
+      "text": "Data from outside Record the licence of external data, and meet its conditions Record For the open district table licence and version an open licence: anyone may reuse it, with attribution attribution text publisher, title, release conditions say that values were changed; no endorsement implied A table found online with no licence is not open: the publisher keeps its rights Share-alike or non-commercial terms travel with every derived table A licence does not make personal data in the table free to use",
       "href": "../slides/day1.html#licence"
     },
     {
       "deck": "day1",
       "id": "lawful-basis",
-      "n": 29,
+      "n": 31,
       "session": 3,
-      "title": "Personal data from another organisation needs a lawful basis of its own",
-      "text": "Applying FN-106 to an outside source Personal data from another organisation needs a lawful basis of its own A partner charity offers its list of 2,100 households, with phones, to find households missing from the register The register's approval does not cover it: another source, another purpose The law lists the cases in which personal data may come from someone other than the person Before the file arrives The basis and who confirmed it · a sharing agreement · the purpose · the fields, no more · retention.",
+      "title": "May the network take a partner's list of households?",
+      "text": "Personal data from outside May the network take a partner's list of households? A partner charity offers 2,100 households, with phones, to find unregistered ones The register's approval does not cover it: another source, another purpose Every use of personal data needs a lawful basis, a ground the law accepts; for data from another party, the law lists the cases Before the file arrives The basis and who confirmed it · a sharing agreement · the purpose · the fields, no more · retention.",
       "href": "../slides/day1.html#lawful-basis"
     },
     {
       "deck": "day1",
       "id": "weak-record",
-      "n": 30,
+      "n": 32,
       "session": 3,
       "title": "A record written in a hurry fails eight checks",
-      "text": "Lab 1.3, step 3 A record written in a hurry fails eight checks The draft origin: \"files\" · owner: \"operations\" · coverage: \"this year\" · sharing basis: \"internal\" · refresh date: \"October\" · limits: \"messy\" · classification: \"Internal\" Repaired from the source note One row per handout, 1 January to 30 September 2026, all 14 branches. Copy of 2026-10-03. Four limits, among them: a week can be uploaded twice or be missing, and no file says so.",
+      "text": "Testing a record A record written in a hurry fails eight checks The draft origin: \"files\" · owner: \"operations\" · coverage: \"this year\" · sharing basis: \"internal\" · refresh date: \"October\" · limits: \"messy\" · classification: \"Internal\" Repaired from the source note One row per handout, 1 January to 30 September 2026, all 14 branches. Copy of 2026-10-03. Four limits, among them: a week can be uploaded twice or be missing, and no file says so.",
       "href": "../slides/day1.html#weak-record"
     },
     {
       "deck": "day1",
       "id": "check-provenance",
-      "n": 31,
+      "n": 33,
       "session": 3,
       "title": "Which coverage line passes a reviewer?",
       "text": "Checkpoint Which coverage line passes a reviewer? You are writing the coverage field of the register record. Which line lets a stranger decide what the data can answer? All households registered with the network Registrations 2021-01-03 to 2026-09-28; households that never registered are absent 40,000 rows, 11 columns, 4.4 MB Extract taken on 2026-10-04 from the register",
@@ -291,7 +309,7 @@
     {
       "deck": "day1",
       "id": "lab-1-3",
-      "n": 32,
+      "n": 34,
       "session": 3,
       "title": "Two provenance records",
       "text": "Lab 1.3 · 25 min Two provenance records Write the provenance records of the register and of the open district table from their source notes, repair a weak record with the reviewer checklist, and assemble the provenance file of the project. Open in Colab The record of the register 9 min The record of the open district table 7 min Run the checklist and repair a weak record 5 min Assemble provenance.json 4 min ✱ Stretch: A record for the audit file",
@@ -300,70 +318,70 @@
     {
       "deck": "day1",
       "id": "s4",
-      "n": 33,
+      "n": 35,
       "session": 4,
       "title": "Coverage and sampling frames",
-      "text": "Session 4 Coverage and sampling frames Compare a register with an outside frame by district Account for rows that match on one side only Flag under-covered districts and word the caveat 04",
+      "text": "Session 4 Coverage and sampling frames Compare a register with an outside frame by district Account for rows that match on one side only Flag under-covered districts and word the caveat 04 Day 1 Find and document the sources You are here Day 2 Extract, parse and reconcile Day 3 Missing data and measurement Day 4 Validate, load and report Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
       "deck": "day1",
       "id": "frame-vs-register",
-      "n": 34,
+      "n": 36,
       "session": 4,
       "title": "The question is about households in need; the register lists households that came",
-      "text": "Three populations The question is about households in need; the register lists households that came In need every low-income household of the city. Nobody has this list. → The frame a 2022 survey estimate of low-income households, by district → The register households that registered, by district Coverage is the register divided by the frame. It says how much of the population of interest the data can speak for.",
+      "text": "Three populations The question is about households in need; the register lists households that came In need every low-income household of the city. Nobody has this list. → The frame the list a sample is drawn from; here only a count: a 2022 survey estimate, by district → The register households that registered, by district Coverage is the register divided by the frame: how much of the population of interest the data can speak for.",
       "href": "../slides/day1.html#frame-vs-register"
     },
     {
       "deck": "day1",
       "id": "outer-join",
-      "n": 35,
+      "n": 37,
       "session": 4,
-      "title": "A join against an outside list has three outcomes; an inner join shows one",
-      "text": "Lab 1.4, step 2 A join against an outside list has three outcomes; an inner join shows one In both · 28 Districts with a registered count and a frame. Register only · 2 D29 and D30: 2,523 registered households, no row in the frame. Frame only · 0 No district of the frame is without registrations. With an inner join the table has 28 tidy rows, and 2,523 households leave the analysis without a message.",
+      "title": "When the register meets an outside list, what happens to each district?",
+      "text": "Joining an outside list When the register meets an outside list, what happens to each district? In both · 28 Districts with a registered count and a frame. Register only · 2 D29 and D30: 2,523 registered households, no row in the frame. Frame only · 0 No district of the frame is without registrations. With an inner join the table has 28 tidy rows, and 2,523 households leave the analysis without a message.",
       "href": "../slides/day1.html#outer-join"
     },
     {
       "deck": "day1",
       "id": "coverage-numbers",
-      "n": 36,
+      "n": 38,
       "session": 4,
       "title": "In four districts the register reaches about a third of the households in need",
-      "text": "Measured in Lab 1.4 In four districts the register reaches about a third of the households in need District D07 0.31 District D22 0.34 District D26 0.34 District D15 0.36 23 other districts 0.71 to 0.90 District D03 1.18",
+      "text": "Coverage by district In four districts the register reaches about a third of the households in need District D07 0.31 District D22 0.34 District D26 0.34 District D15 0.36 23 other districts 0.71 to 0.90 District D03 1.18",
       "href": "../slides/day1.html#coverage-numbers"
     },
     {
       "deck": "day1",
       "id": "over-100",
-      "n": 37,
+      "n": 39,
       "session": 4,
-      "title": "Coverage of 118% says the frame is old, not that the register is wrong",
-      "text": "A ratio above 1 Coverage of 118% says the frame is old, not that the register is wrong D03: 1,113 registered households against an estimate of 940 The frame describes 2022; the district has grown since The estimate is from a survey, with no published margin of error \"Low income\" in the survey is not the eligibility rule of the network What goes wrong. Reading the ratio as a fact about the register: \"178 fabricated households\". The denominator is the uncertain part.",
+      "title": "What does a coverage of 118% say about D03?",
+      "text": "A ratio above 1 What does a coverage of 118% say about D03? D03: 1,113 registered households against an estimate of 940 The frame describes 2022; the district has grown since A survey estimate, with no published margin of error The survey's \"low income\" is not the network's eligibility rule What goes wrong. Reading the ratio as a fact about the register: \"178 fabricated households\". The denominator is the uncertain part.",
       "href": "../slides/day1.html#over-100"
     },
     {
       "deck": "day1",
       "id": "missing-units",
-      "n": 38,
+      "n": 40,
       "session": 4,
-      "title": "Under-coverage is whole households missing, and not at random",
-      "text": "A first kind of missing data Under-coverage is whole households missing, and not at random Missing values: the household is there, a field is blank (Day 3) Missing units: the household is not in the data at all Households far from a branch register less; they are also the ones served least The headline is therefore too kind to exactly the districts it is meant to find No repair, only a report No imputation of a field brings back a household that was never listed. The coverage table goes beside the headline.",
+      "title": "Under-coverage is whole households missing, and not by chance",
+      "text": "A first kind of missing data Under-coverage is whole households missing, and not by chance Missing values: the household is there, a field is blank (Day 3) Missing units: the household is not in the data at all Households far from a branch register less; they are also the ones served least So the headline is too kind to exactly the districts it should find No repair, only a report No value filled into a field brings back a household that was never listed. The coverage table goes beside the headline.",
       "href": "../slides/day1.html#missing-units"
     },
     {
       "deck": "day1",
       "id": "coverage-note",
-      "n": 39,
+      "n": 41,
       "session": 4,
       "title": "Three sentences go under the headline",
-      "text": "Lab 1.4, step 4 Three sentences go under the headline The figure describes registered households only; in D07, D15, D22 and D26 fewer than half of the estimated low-income households are registered For D29 and D30 the share of households in need that are registered is unknown: the frame has no row The frame is a 2022 survey estimate; coverage ratios are approximate And two that must not. \"Low coverage means low need.\" \"Coverage above 100% shows fabricated households.\"",
+      "text": "The coverage note Three sentences go under the headline The figure describes registered households only; in D07, D15, D22 and D26 fewer than half of the estimated low-income households are registered For D29 and D30 the share of households in need that are registered is unknown: the frame has no row The frame is a 2022 survey estimate; coverage ratios are approximate And two that must not. \"Low coverage means low need.\" \"Coverage above 100% shows fabricated households.\"",
       "href": "../slides/day1.html#coverage-note"
     },
     {
       "deck": "day1",
       "id": "check-coverage",
-      "n": 40,
+      "n": 42,
       "session": 4,
       "title": "A district that looks well served",
       "text": "Checkpoint A district that looks well served District D22 shows a healthy number of parcels per registered household, and its coverage is 0.34. What may the report say about D22? D22 is well served and needs no attention Its true figure is the reported one multiplied by 0.34 Nothing: with such coverage the district must be dropped Its registered households are served; most households in need are not registered",
@@ -372,7 +390,7 @@
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 41,
+      "n": 43,
       "session": 4,
       "title": "Who is not in the register",
       "text": "Lab 1.4 · 25 min Who is not in the register Count registered households per district in SQL, join them to the open table with a full outer join, compute coverage ratios, flag the under-covered districts and choose the sentences that go under the headline. Open in Colab Registered households per district, in SQL 5 min Join to the open table and find what does not match 7 min Coverage ratios and flags 8 min The coverage note 5 min ✱ Stretch: A second frame: all households",
@@ -381,7 +399,7 @@
     {
       "deck": "day1",
       "id": "wrap-up",
-      "n": 42,
+      "n": 44,
       "session": 4,
       "title": "Three things to keep",
       "text": "Day 1 · wrap-up Three things to keep The question chooses the fields Unit, population, period, groups. Nine fields of 34; five identifying fields stay behind. Count before you read What arrived against what the source says: 5,125 of 5,125, 40,000 rows for 39,820 households, and logs that say nothing. Write down what a source cannot do Six fields per source, and a coverage table that keeps four districts from looking well served.",
@@ -390,7 +408,7 @@
     {
       "deck": "day1",
       "id": "next",
-      "n": 43,
+      "n": 45,
       "session": 4,
       "title": "Extract, parse and reconcile: every row counted",
       "text": "Next · Day 2 Extract, parse and reconcile: every row counted An API that caps, throttles and fails: a complete extract or a loud failure 1,300 intake forms with quoted commas, three ways of writing money and leading zeros 300 walk-in records with no key at all Three sources that disagree about the same households",
@@ -429,7 +447,7 @@
       "n": 4,
       "session": 1,
       "title": "Paging, retries and complete extracts",
-      "text": "Session 1 Paging, retries and complete extracts Prove a paged extract complete with four checks Retry only what may pass, with backoff, a limit and Retry-After Split a window the service caps, and stop with an alert when retries run out 01",
+      "text": "Session 1 Paging, retries and complete extracts Prove a paged extract complete with four checks Retry only what may pass, with backoff, a limit and Retry-After Split a window the service caps, and stop with an alert when retries run out 01 Day 1 Find and document the sources Day 2 Extract, parse and reconcile You are here Day 3 Missing data and measurement Day 4 Validate, load and report Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -438,22 +456,31 @@
       "n": 5,
       "session": 1,
       "title": "One request for the quarter returns 2,500 records of 6,893, and no error",
-      "text": "The stock-movements API, third quarter One request for the quarter returns 2,500 records of 6,893, and no error {\"data\": [... 500 records], \"next\": None, \"total\": 6893, \"truncated\": True} The service returns at most 2,500 records per window: five pages of 500 The last page says next is null, so a loop ends cleanly Only the count fails: 2,500 distinct ids against a total of 6,893 Split the window by month: 2,310 + 2,196 + 2,387 = 6,893, each under the cap",
+      "text": "The stock-movements API One request for the quarter returns 2,500 records of 6,893, and no error {\"data\": [... 500 records], \"next\": None, \"total\": 6893, \"truncated\": True} The service returns at most 2,500 records per window: five pages of 500 The last page says next is null, so a loop ends cleanly Only the count fails: 2,500 distinct ids against a total of 6,893 Split the window by month: 2,310 + 2,196 + 2,387 = 6,893, each under the cap",
       "href": "../slides/day2.html#cap-per-window"
     },
     {
       "deck": "day2",
-      "id": "cursor-proof",
+      "id": "page-or-cursor",
       "n": 6,
       "session": 1,
-      "title": "A page number shifts while records arrive; a cursor does not. Four checks prove the end",
-      "text": "Proving the end A page number shifts while records arrive; a cursor does not. Four checks prove the end Page numbers \"Rows 401 to 600\" of a table that grows. A new record shifts the rows after it: rows repeat across pages, or are skipped. A cursor The answer says \"continue after this record\". New arrivals do not move what is left to read. Chain: every request sent the cursor the answer before returned End: the last answer's next cursor is null Keys: no id twice, or the repeats counted and dropped Count: distinct ids equal the total the source states, or a count from a second route",
+      "title": "What happens to the pages when records arrive during the read?",
+      "text": "Reading a growing table What happens to the pages when records arrive during the read? Page numbers \"Rows 401 to 600\" of a table that grows. A new record shifts the rows after it: the next page repeats a row; a deletion skips one. A marker in the answer The answer says \"continue after this record\": a cursor. New arrivals do not move what is left to read.",
+      "href": "../slides/day2.html#page-or-cursor"
+    },
+    {
+      "deck": "day2",
+      "id": "cursor-proof",
+      "n": 7,
+      "session": 1,
+      "title": "Four checks prove a paged extract complete",
+      "text": "Proving the end Four checks prove a paged extract complete Chain: every request sent the cursor the answer before returned End: the last answer's next cursor is null Keys: no id twice, or the repeats counted and dropped Count: distinct ids equal the total the source states, or a count from a second route",
       "href": "../slides/day2.html#cursor-proof"
     },
     {
       "deck": "day2",
       "id": "paging-log",
-      "n": 7,
+      "n": 8,
       "session": 1,
       "title": "The stock-movements API reports 2,346 records: was the retrieval complete?",
       "text": "Read the log, then decide The stock-movements API reports 2,346 records: was the retrieval complete? Request Cursor sent Records (ids) Next cursor 1 none 500 (1 to 500) c1 2 c1 500 (501 to 1,000) c2 3 c2 500 (1,001 to 1,500) c3 4 c4 346 (2,001 to 2,346) null No. The end check passes and the keys are unique, but request 4 sent c4 where the answer before returned c3. Ids 1,501 to 2,000 were never asked for: 1,846 received of 2,346.",
@@ -462,34 +489,34 @@
     {
       "deck": "day2",
       "id": "retry-backoff",
-      "n": 8,
+      "n": 9,
       "session": 1,
       "title": "Retry only what may pass next time, wait longer each time, and stop at a limit",
-      "text": "When the source is busy Retry only what may pass next time, wait longer each time, and stop at a limit Attempt Answer Wait before the next 1 503 busy 1 s 2 503 busy 2 s 3 timeout 4 s 4 429 too many 8 s, the cap 5 503 busy none: give up Retry: 503, 429 and timeouts. Never: 400, 401, 404; asking again gives the same answer The wait doubles up to a cap, with random jitter so clients do not retry in step A 429 with Retry-After: 4: wait at least 4 s, whatever your own schedule says Five attempts and 15 seconds of waiting, then the run stops",
+      "text": "When the source is busy Retry only what may pass next time, wait longer each time, and stop at a limit Attempt Answer Wait before the next 1 503 busy 1 s 2 503 busy 2 s 3 timeout 4 s 4 429 too many 8 s, the cap 5 503 busy none: give up Retry: 503, 429 and timeouts. Never: 400, 401, 404; asking again gives the same answer The wait doubles up to a cap, exponential backoff, plus random jitter so clients do not retry in step A 429 with Retry-After: 4: wait at least 4 s, whatever your own schedule says Five attempts and 15 seconds of waiting, then the run stops",
       "href": "../slides/day2.html#retry-backoff"
     },
     {
       "deck": "day2",
       "id": "retry-alert",
-      "n": 9,
+      "n": 10,
       "session": 1,
-      "title": "A failed ingestion stops the build and tells a person; it never continues with what it has",
-      "text": "When retries run out A failed ingestion stops the build and tells a person; it never continues with what it has What goes wrong The loop catches the last error, logs a warning and moves on. The build finishes green with a page missing. The alert Source, request and cursor, attempts and the last answer, the time of the last good extract, and the owner to call, by role. The build keeps yesterday's extract and says so.",
+      "title": "A failed extract stops the build and tells a person; it never continues with what it has",
+      "text": "When retries run out A failed extract stops the build and tells a person; it never continues with what it has What goes wrong The loop catches the last error, logs a warning and moves on. The build, the script that remakes the dataset, finishes green with a page missing. The alert Source, request and cursor, attempts and the last answer, the time of the last good extract, and the owner to call, by role. The build keeps yesterday's extract and says so.",
       "href": "../slides/day2.html#retry-alert"
     },
     {
       "deck": "day2",
       "id": "extraction-log",
-      "n": 10,
+      "n": 11,
       "session": 1,
       "title": "The extraction log: one line per window, with its four checks, retries and waits",
-      "text": "Lab 2.1, step 4 The extraction log: one line per window, with its four checks, retries and waits Window Pages Records Total Four checks Retries Waited July 5 2,310 2,310 pass 2 × 429 8.0 s August 5 2,196 2,196 pass 503, timeout, 503 2.3 s September 5 2,387 2,387 pass 2 × 503 1.4 s Quarter 15 6,893 6,893 pass 7 11.7 s On a night of outage, September answers 503 five times: the run stops, an alert goes to the warehouse systems engineer, and the build keeps the last good extract.",
+      "text": "Evidence of a complete extract The extraction log: one line per window, with its four checks, retries and waits Window Pages Records Total Four checks Retries Waited July 5 2,310 2,310 pass 2 × 429 8.0 s August 5 2,196 2,196 pass 503, timeout, 503 2.3 s September 5 2,387 2,387 pass 2 × 503 1.4 s Quarter 15 6,893 6,893 pass 7 11.7 s On a night of outage, September answers 503 five times: the run stops, alerts the warehouse systems engineer and keeps the last good extract.",
       "href": "../slides/day2.html#extraction-log"
     },
     {
       "deck": "day2",
       "id": "check-extract",
-      "n": 11,
+      "n": 12,
       "session": 1,
       "title": "Five pages, a null cursor, and a count that does not match",
       "text": "Checkpoint Five pages, a null cursor, and a count that does not match A quarter's extract returns five pages, the last with a null next cursor, no id twice: 2,500 records. The API states a total of 6,893. What do you do? Accept it: the chain and the end check pass Retry the same request with longer waits Split the window under the cap, and accept each part only when its count equals its total Ignore the total: the service reports it wrongly",
@@ -498,7 +525,7 @@
     {
       "deck": "day2",
       "id": "lab-2-1",
-      "n": 12,
+      "n": 13,
       "session": 1,
       "title": "A complete extract, or a loud failure",
       "text": "Lab 2.1 · 25 min A complete extract, or a loud failure Chain the cursors of a simulated stock-movements API and prove each window complete, write a retry policy with backoff, jitter and Retry-After, split a quarter that the service caps, and stop with an alert for a person when retries run out. Open in Colab Chain the cursors and run the four checks 6 min A retry policy: what to retry, how long to wait, when to stop 7 min Find the cap and split the window 6 min The extraction log, and a night that must fail loudly 6 min ✱ Stretch: Retry-After against your own wait",
@@ -507,43 +534,43 @@
     {
       "deck": "day2",
       "id": "s2",
-      "n": 13,
+      "n": 14,
       "session": 2,
       "title": "Parsing traps in forms and CSV files",
-      "text": "Session 2 Parsing traps in forms and CSV files Count the fields of every row and set aside rows a comma broke Parse amounts written with three conventions and Arabic-Indic digits, tested against known values Keep identifiers as text and test the cardinality of a join Write a parse log that adds up to the rows read 02",
+      "text": "Session 2 Parsing traps in forms and CSV files Count the fields of every row and set aside rows a comma broke Parse amounts written with three conventions and Arabic-Indic digits, tested against known values Keep identifiers as text and test the cardinality of a join Write a parse log that adds up to the rows read 02 Day 1 Find and document the sources Day 2 Extract, parse and reconcile You are here Day 3 Missing data and measurement Day 4 Validate, load and report Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
       "deck": "day2",
       "id": "three-states",
-      "n": 14,
+      "n": 15,
       "session": 2,
       "title": "Bytes first: the register extract mixes encodings, so it is decoded line by line",
-      "text": "Recap of FN-101, on the register Bytes first: the register extract mixes encodings, so it is decoded line by line State of a line Lines Rule UTF-8, correct 34,542 keep Windows-1256 bytes (B03, B11) 5,458 UTF-8 fails, so decode as Windows-1256 UTF-8 decoded twice (B06) 2,732 names undo the wrong step What goes wrong. Reading it all as Windows-1256 raises no error: every byte is a letter there. G.registry_text() decodes line by line and counts each state.",
+      "text": "The register's encodings Bytes first: the register extract mixes encodings, so it is decoded line by line State of a line Lines Rule UTF-8, correct 34,542 keep Windows-1256 bytes (B03, B11) 5,458 UTF-8 fails, so decode as Windows-1256 UTF-8 decoded twice (B06) 2,732 names undo the wrong step What goes wrong. Reading it all as Windows-1256 raises no error: every byte is a letter there. G.registry_text() decodes line by line and counts each state.",
       "href": "../slides/day2.html#three-states"
     },
     {
       "deck": "day2",
       "id": "quoted-commas",
-      "n": 15,
+      "n": 16,
       "session": 2,
       "title": "A comma inside a field is safe only inside quotes",
-      "text": "1,300 intake forms from three collection systems A comma inside a field is safe only inside quotes 000192,A,…,D14,6,,\"lives alone, cannot carry\" 00008,C,…,D22,4,٣٬٤٥٠ ر.س,lives alone, cannot carry A field that holds a comma, a quote or a line break is enclosed in quotes (RFC 4180). Systems A and B quote; C does not: 38 rows have 10 fields pandas stops at line 30; told to skip bad lines it returns 1,262 rows and no count of the 38 Read with the csv module, count the fields of every row, and set the 38 aside with a reason",
+      "text": "1,300 intake forms from three collection systems A comma inside a field is safe only inside quotes Recap. A CSV (comma-separated values) file holds one record per line, its fields separated by commas. 000192,A,…,D14,6,,\"lives alone, cannot carry\" 00008,C,…,D22,4,٣٬٤٥٠ ر.س,lives alone, cannot carry A field holding a comma, a quote or a line break goes in quotes (RFC 4180). A and B quote; C does not: 38 rows have 10 fields pandas stops at line 30; told to skip bad lines it returns 1,262 rows and no count of the 38 Read with the csv module, count the fields of every row, and set the 38 aside with a reason",
       "href": "../slides/day2.html#quoted-commas"
     },
     {
       "deck": "day2",
       "id": "separators",
-      "n": 16,
+      "n": 17,
       "session": 2,
-      "title": "2.400,50 and 2,400.50 are the same income: the separator belongs to the system, not the value",
-      "text": "One amount, three ways of writing it 2.400,50 and 2,400.50 are the same income: the separator belongs to the system, not the value System Writes Thousands · decimals A · tablet app, English settings SAR 2,400 · 2,400.50 · 2400 comma · dot B · spreadsheet, European settings 2.400,50 · 3.650 dot · comma C · forms typed in Arabic ٢٬٤٠٠ ر.س · 2٬400 ٬ · ٫ Decide per system from its own rows, as for a date layout: in B a comma is always followed by two digits and a dot by three, so the comma is the decimal mark.",
+      "title": "2.400,50 and 2,400.50 are the same income: the separator belongs to the system",
+      "text": "One amount, three ways of writing it 2.400,50 and 2,400.50 are the same income: the separator belongs to the system System Writes Thousands · decimals A · tablet app, English settings SAR 2,400 · 2,400.50 · 2400 comma · dot B · spreadsheet, European settings 2.400,50 · 3.650 dot · comma C · forms typed in Arabic ٢٬٤٠٠ ر.س · 2٬400 ٬ · ٫ Decide per system from its own rows: in B a comma is always followed by two digits and a dot by three, so the comma is the decimal mark.",
       "href": "../slides/day2.html#separators"
     },
     {
       "deck": "day2",
       "id": "currency-text",
-      "n": 17,
+      "n": 18,
       "session": 2,
       "title": "One line of code blanked 871 written amounts and created 109 incomes under 100 SAR",
       "text": "What a quick conversion does One line of code blanked 871 written amounts and created 109 incomes under 100 SAR pd.to_numeric(forms.monthly_income, errors=\"coerce\") SAR 2,400 and every amount in Arabic-Indic digits become blank, with no count B's 3.650 becomes 3.65 SAR: plausible, and enough to make any household eligible The rule: remove the currency text, map digits and separators for the system, convert, and test against amounts you know",
@@ -552,7 +579,7 @@
     {
       "deck": "day2",
       "id": "digits-hide",
-      "n": 18,
+      "n": 19,
       "session": 2,
       "title": "A number typed in Arabic-Indic digits is a different string until a rule maps it",
       "text": "Digits are text too A number typed in Arabic-Indic digits is a different string until a rule maps it 39,851 → 39,820 distinct national IDs in the register, before and after the digit rule One branch typed 2,784 ID numbers as ١٠٩٠…: 31 households counted twice System C writes six amounts in ten, and some phones, in the same digits Map ٠ to ٩ to 0 to 9 in every key and amount before you compare or convert",
@@ -561,16 +588,16 @@
     {
       "deck": "day2",
       "id": "leading-zeros",
-      "n": 19,
+      "n": 20,
       "session": 2,
       "title": "Read as a number, form 000123 and form 00123 become the same form",
-      "text": "Lab 2.2, step 3 Read as a number, form 000123 and form 00123 become the same form pd.read_csv(f) # 930 distinct of 1,262 pd.read_csv(f, dtype=str) # 1,262 distinct forms.merge(slips, on=\"form_no\", validate=\"one_to_one\") System A numbers its forms 000001 onwards, system C 00001 onwards: as numbers they collide The join to the delivery slips then returns 1,964 rows for 1,262 forms An identifier made of digits is still text: form numbers, phones, national IDs",
+      "text": "Identifiers made of digits Read as a number, form 000123 and form 00123 become the same form pd.read_csv(f) # 930 distinct of 1,262 pd.read_csv(f, dtype=str) # 1,262 distinct forms.merge(slips, on=\"form_no\", validate=\"one_to_one\") System A numbers its forms 000001 onwards, system C 00001 onwards: as numbers they collide The join to the delivery slips then returns 1,964 rows for 1,262 forms An identifier made of digits is still text: form numbers, phones, national IDs",
       "href": "../slides/day2.html#leading-zeros"
     },
     {
       "deck": "day2",
       "id": "parse-log",
-      "n": 20,
+      "n": 21,
       "session": 2,
       "title": "The parse log: every form is on one line, with a reason",
       "text": "The evidence of the session The parse log: every form is on one line, with a reason System Amount parsed Blank on the form Row set aside A 501 19 0 B 390 20 0 C 318 14 38: unquoted comma All 1,209 53 38 1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 732 set aside + 208,888 joined.",
@@ -579,7 +606,7 @@
     {
       "deck": "day2",
       "id": "check-parse",
-      "n": 21,
+      "n": 22,
       "session": 2,
       "title": "A conversion without an error",
       "text": "Checkpoint A conversion without an error System B writes amounts such as 2.400,50 and 3.650. A loader runs pd.to_numeric on the column and reports no error. What did 3.650 become, and what is the fix? 3,650 SAR; nothing needs fixing 3.65 SAR; swap B's separators before converting, then test against known amounts Nothing: the loader would have stopped A blank; fill it with the median income",
@@ -588,7 +615,7 @@
     {
       "deck": "day2",
       "id": "lab-2-2",
-      "n": 22,
+      "n": 23,
       "session": 2,
       "title": "1,300 forms, every value accounted for",
       "text": "Lab 2.2 · 25 min 1,300 forms, every value accounted for Read 1,300 intake forms from three collection systems, set aside the rows an unquoted comma broke, parse incomes written with different separators, currency text and Arabic-Indic digits, keep form numbers and phones as text, and write a parse log that adds up. Open in Colab Count the fields of every line; set aside the lines a comma broke 6 min Parse amounts per system 8 min Keys stay text 5 min The parse log 6 min ✱ Stretch: Repair the lines whose extra comma is in the note",
@@ -597,16 +624,16 @@
     {
       "deck": "day2",
       "id": "s3",
-      "n": 23,
+      "n": 24,
       "session": 3,
       "title": "Matching without a clean key",
-      "text": "Session 3 Matching without a clean key Block and score candidate pairs Measure false matches and missed matches on labelled pairs Choose a threshold and state its cost 03",
+      "text": "Session 3 Matching without a clean key Block and score candidate pairs Measure false matches and missed matches on labelled pairs Choose a threshold and state its cost 03 Day 1 Find and document the sources Day 2 Extract, parse and reconcile You are here Day 3 Missing data and measurement Day 4 Validate, load and report Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
       "deck": "day2",
       "id": "no-key",
-      "n": 24,
+      "n": 25,
       "session": 3,
       "title": "300 handouts were written on paper, with a name and no id",
       "text": "The problem 300 handouts were written on paper, with a name and no id A satellite point of B04 and B05 in Ramadan: a name, a district, a phone for seven in ten 4,937 active households of the two branches to search Staff labelled 848 candidate pairs by hand: 255 true, 593 not Two errors, two prices Missed match: a handout stays uncounted, and you can see it. False match: one family is credited with another's parcels, and it looks like a success.",
@@ -615,43 +642,43 @@
     {
       "deck": "day2",
       "id": "block-score-decide",
-      "n": 25,
+      "n": 26,
       "session": 3,
-      "title": "Block, score, decide",
-      "text": "Three steps Block, score, decide 1 · Block compare only pairs that agree on a reliable field: the district → 2 · Score how alike are the two name keys, from 0 to 100 → 3 · Decide accept, reject, or send to a person Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs survive it.",
+      "title": "Matching a walk-in to a household takes three steps",
+      "text": "Without a key Matching a walk-in to a household takes three steps 1 · Block compare only pairs that agree on a reliable field: the district → 2 · Score how alike the two names are, from 0 to 100 → 3 · Decide accept, reject, or send to a person Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs survive it.",
       "href": "../slides/day2.html#block-score-decide"
     },
     {
       "deck": "day2",
       "id": "threshold-trade",
-      "n": 26,
+      "n": 27,
       "session": 3,
-      "title": "A higher threshold buys fewer false matches with more missed ones",
-      "text": "Measured on the 848 labelled pairs A higher threshold buys fewer false matches with more missed ones Rule Accepted False False-match rate Missed of 255 name score ≥ 70 331 102 30.8% 26 name score ≥ 85 145 16 11.0% 126 name score ≥ 95 125 5 4.0% 135 No threshold gives both. Even at 95, five accepted pairs are the wrong household, and more than half of the true pairs are missed.",
+      "title": "Raise the threshold on the name score: what happens to the two errors?",
+      "text": "On 848 labelled pairs Raise the threshold on the name score: what happens to the two errors? Rule Accepted False False-match rate Missed of 255 name score ≥ 70 331 102 30.8% 26 name score ≥ 85 145 16 11.0% 126 name score ≥ 95 125 5 4.0% 135 No threshold gives both. Even at 95, five accepted pairs are the wrong household, and more than half of the true pairs are missed.",
       "href": "../slides/day2.html#threshold-trade"
     },
     {
       "deck": "day2",
       "id": "second-field",
-      "n": 27,
+      "n": 28,
       "session": 3,
       "title": "A second field breaks the trade",
-      "text": "Lab 2.3, step 4 A second field breaks the trade 173 · 0 pairs accepted and false matches, when names are alike and phones agree on nine of ten digits Two fields that agree by accident are rare; one field that agrees by accident is common 82 true pairs are not accepted: mostly walk-ins who gave no phone They go to a review queue for a person, not through a lower threshold",
+      "text": "Adding the phone A second field breaks the trade 173 · 0 pairs accepted and false matches, when names are alike and phones agree on nine of ten digits Two fields that agree by accident are rare; one field that agrees by accident is common 82 true pairs are not accepted: mostly walk-ins who gave no phone They go to a review queue for a person, not through a lower threshold",
       "href": "../slides/day2.html#second-field"
     },
     {
       "deck": "day2",
       "id": "three-outcomes",
-      "n": 28,
+      "n": 29,
       "session": 3,
       "title": "Accept, reject, or ask a person",
-      "text": "The decision has three outcomes Accept, reject, or ask a person Accept automatically The rule that showed no false match on labelled pairs. 173 of 300 walk-ins. Review Likely names without a phone, or several candidates. A person decides, and the decision is recorded. Leave unmatched 45 walk-ins are new households. An unmatched record is an honest result. Report it like a join: 300 records in, so many matched by rule, so many by review, so many unmatched.",
+      "text": "Reporting a match Accept, reject, or ask a person Accept automatically The rule that showed no false match on labelled pairs. 173 of 300 walk-ins. Review Likely names without a phone, or several candidates. A person decides, and the decision is recorded. Leave unmatched 45 walk-ins are new households. An unmatched record is an honest result. Report it like a join: 300 records in, so many matched by rule, so many by review, so many unmatched.",
       "href": "../slides/day2.html#three-outcomes"
     },
     {
       "deck": "day2",
       "id": "check-threshold",
-      "n": 29,
+      "n": 30,
       "session": 3,
       "title": "Which rule goes into the build?",
       "text": "Checkpoint Which rule goes into the build? A false match credits one family with another's parcels. On labelled pairs: name ≥ 70 accepts 331 with 102 false; name ≥ 95 accepts 125 with 5 false; name and phone accepts 173 with 0 false. Which do you automate? Name ≥ 70: it finds the most matches Name ≥ 95: 4.0% false is good enough Name and phone, with the rest sent to review None: match all 300 by hand",
@@ -660,7 +687,7 @@
     {
       "deck": "day2",
       "id": "lab-2-3",
-      "n": 30,
+      "n": 31,
       "session": 3,
       "title": "300 records without a key",
       "text": "Lab 2.3 · 25 min 300 records without a key Match 300 walk-in records to the register of two branches by normalised name, measure false and missed matches on staff-labelled pairs at three thresholds, add the phone as a second field, and choose the rule to run. Open in Colab Normalise and block 5 min Score the candidate pairs 6 min False matches at three thresholds 7 min Add the phone, measure again, choose 7 min ✱ Stretch: The review queue",
@@ -669,70 +696,70 @@
     {
       "deck": "day2",
       "id": "s4",
-      "n": 31,
+      "n": 32,
       "session": 4,
       "title": "Golden records and survivorship rules",
-      "text": "Session 4 Golden records and survivorship rules Stack sources with their source and date, and find the conflicts Choose source rank or recency field by field, with a tie-break Keep the source and date of every surviving value, and log what each source supplied 04",
+      "text": "Session 4 Golden records and survivorship rules Stack sources with their source and date, and find the conflicts Choose source rank or recency field by field, with a tie-break Keep the source and date of every surviving value, and log what each source supplied 04 Day 1 Find and document the sources Day 2 Extract, parse and reconcile You are here Day 3 Missing data and measurement Day 4 Validate, load and report Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
       "deck": "day2",
       "id": "golden-why",
-      "n": 32,
+      "n": 33,
       "session": 4,
       "title": "Three sources hold the same 900 households, and they disagree",
-      "text": "Before a home-delivery pilot Three sources hold the same 900 households, and they disagree Source What it holds Rows register what the household reported when it registered 900 call centre updates of 2026: phone, district, sometimes a size 662 home visits a size counted in the home, a district seen 318 Linked by household id, they disagree on the phone for 202 households, the district for 79, the size for 109.",
+      "text": "Before a home-delivery pilot Three sources hold the same 900 households, and they disagree Source What it holds Rows register what the household reported when it registered 900 call centre updates of 2026: phone, district, sometimes a size 662 home visits a size counted in the home, a district seen 318 Linked by household id, they disagree on the phone for 202 households, the district for 79, the size for 109. One record per household, built from all three, is its golden record, or master record.",
       "href": "../slides/day2.html#golden-why"
     },
     {
       "deck": "day2",
       "id": "master-record-rules",
-      "n": 33,
+      "n": 34,
       "session": 4,
-      "title": "Decide field by field which value survives, and write down why",
-      "text": "Survivorship rules Decide field by field which value survives, and write down why Field Rule Because phone recency it changes; the latest is the best guess district recency households move size rank: visit, register, call counted at a visit, reported on a call income rank: register nothing else asks Source rank: the most trusted source with a value wins, whatever its date Recency: the most recent value wins A blank never wins; a tie goes to the later date, or to review Lineage: every surviving value keeps its source and date",
+      "title": "A survivorship rule decides, field by field, which value survives, and why",
+      "text": "Three sources, one record A survivorship rule decides, field by field, which value survives, and why Field Rule Because phone recency it changes; the latest is best district recency households move size rank: visit, register, call counted at a visit, reported on a call income rank: register nothing else asks Source rank: the most trusted source with a value wins, whatever its date Recency: the most recent value wins A blank never wins; a tie goes to the later date, or to review Every surviving value keeps its source and date: its lineage",
       "href": "../slides/day2.html#master-record-rules"
     },
     {
       "deck": "day2",
       "id": "master-record-example",
-      "n": 34,
+      "n": 35,
       "session": 4,
-      "title": "Each field of the master record comes from a different source",
-      "text": "One household, three records Each field of the master record comes from a different source Field Register, 2023 Walk-in form, March 2026 Home visit, Sept. 2026 phone ending 870 ending 225 blank district D11 D12 D12 size 5 7 6 income 4,800 blank blank The register alone says 5 members in D11 on an old phone. The master record says 6 members in D12 on the phone ending 225, and names the source of each value.",
+      "title": "Which value survives in each field?",
+      "text": "One household, three records Which value survives in each field? Field Register, 2023 Walk-in form, March 2026 Home visit, Sept. 2026 phone ending 870 ending 225 blank district D11 D12 D12 size 5 7 6 income 4,800 blank blank The register alone says 5 members in D11 on an old phone. The master record says 6 members in D12 on the phone ending 225, and names the source of each value.",
       "href": "../slides/day2.html#master-record-example"
     },
     {
       "deck": "day2",
       "id": "whole-row-fails",
-      "n": 35,
+      "n": 36,
       "session": 4,
-      "title": "Keeping one whole row suits no field: the first keeps old phones, the newest loses sizes",
-      "text": "Lab 2.4, step 2 Keeping one whole row suits no field: the first keeps old phones, the newest loses sizes Rule, on households whose sources disagree Phone right District right Size right the first registration 5.9% 0.0% 66.1% the newest record, whatever its source 87.1% 100% 39.4% The newest record also leaves the size blank for 228 households: its call did not ask. A blank must never win over a value.",
+      "title": "Keep one whole row per household: the first, or the newest?",
+      "text": "A simpler rule Keep one whole row per household: the first, or the newest? Rule, on households whose sources disagree Phone right District right Size right the first registration 5.9% 0.0% 66.1% the newest record, whatever its source 87.1% 100% 39.4% Neither suits every field. The newest record also leaves the size blank for 228 households: its call did not ask. A blank must never win over a value.",
       "href": "../slides/day2.html#whole-row-fails"
     },
     {
       "deck": "day2",
       "id": "rank-vs-recency",
-      "n": 36,
+      "n": 37,
       "session": 4,
-      "title": "Recency suits a value that changes; source rank suits a value one source measures better",
-      "text": "Lab 2.4, step 3 Recency suits a value that changes; source rank suits a value one source measures better Field, on households whose sources disagree Recency Rank: visit, register, call phone 93.6% 5.9% district 100% 38.0% size 42.2% 89.0% The network's rules: phone and district by recency, size by rank. Over all 900 households: 79.9%, 94.3% and 95.7% right. One phone in five is still wrong, because no source holds the new number.",
+      "title": "Recency or source rank, field by field",
+      "text": "One rule per field Recency or source rank, field by field Field, on households whose sources disagree Recency Rank: visit, register, call phone 93.6% 5.9% district 100% 38.0% size 42.2% 89.0% The network's rules: phone and district by recency, size by rank. Over all 900 households: 79.9%, 94.3% and 95.7% right. One phone in five is still wrong, because no source holds the new number.",
       "href": "../slides/day2.html#rank-vs-recency"
     },
     {
       "deck": "day2",
       "id": "survivorship-log",
-      "n": 37,
+      "n": 38,
       "session": 4,
-      "title": "Every value names its source and date; the survivorship log counts what each source supplied",
-      "text": "Lineage Every value names its source and date; the survivorship log counts what each source supplied Field Rule Values by source phone recency call 506 · register 394 district recency call 476 · register 256 · visit 168 size rank register 582 · visit 318 income rank register 900 Each field adds up to 900: every household has a value and its source Ties go to the later date, then the source name, so shuffled input gives the same table",
+      "title": "The survivorship log counts what each source supplied",
+      "text": "Lineage The survivorship log counts what each source supplied Field Rule Values by source phone recency call 506 · register 394 district recency call 476 · register 256 · visit 168 size rank register 582 · visit 318 income rank register 900 Each field adds up to 900: every household has a value and its source Ties go to the later date, then the source name, so shuffled input gives the same table",
       "href": "../slides/day2.html#survivorship-log"
     },
     {
       "deck": "day2",
       "id": "check-survivorship",
-      "n": 38,
+      "n": 39,
       "session": 4,
       "title": "Which rule for the household size?",
       "text": "Checkpoint Which rule for the household size? The register has a size for every household; the call centre for about half, newer and often counting relatives who stay for a while; home visits for a third, counted in the home. Which rule do you write for the size? Visit first, then register, then call centre, whatever the dates The most recent value wins The register's value: it is complete The average of the sources that have a value",
@@ -741,7 +768,7 @@
     {
       "deck": "day2",
       "id": "lab-2-4",
-      "n": 39,
+      "n": 40,
       "session": 4,
       "title": "One record per household, and the reason for every value",
       "text": "Lab 2.4 · 25 min One record per household, and the reason for every value Stack the register, call-centre updates and home visits of 900 households, measure two whole-row rules, write survivorship rules field by field, and keep the source and date of every value in a survivorship log that does not depend on the order of the input. Open in Colab Stack the records and find the conflicts 5 min Two whole-row rules 5 min Field by field: source rank or recency 9 min Lineage, the survivorship log, and the same table twice 6 min ✱ Stretch: A phone too old to trust",
@@ -750,7 +777,7 @@
     {
       "deck": "day2",
       "id": "wrap-up",
-      "n": 40,
+      "n": 41,
       "session": 4,
       "title": "Three things to keep",
       "text": "Day 2 · wrap-up Three things to keep Complete, or a loud failure Four checks per window. A cap, a busy answer or an outage never becomes a quiet partial extract. Every row on one line of a log 1,300 forms = 1,209 parsed + 53 blank + 38 set aside. A conversion without a count is a guess. A rule per field, with its source Recency for the phone, rank for the size, and a source and date beside every value.",
@@ -759,7 +786,7 @@
     {
       "deck": "day2",
       "id": "next",
-      "n": 41,
+      "n": 42,
       "session": 4,
       "title": "Missing data and measurement: how far can the headline move?",
       "text": "Next · Day 3 Missing data and measurement: how far can the headline move? Household size is blank for 18% of the population of the question Three reasons for a blank, and an audit drawn at two rates Three estimates of one number, then a range you can defend Sizes that are recorded and wrong, and a scale that was replaced",
@@ -780,7 +807,7 @@
       "n": 2,
       "session": 0,
       "title": "Blanks that a loader made",
-      "text": "Review of Day 2 Blanks that a loader made 53 intake forms had no income on paper. A quick conversion turned 871 more written amounts into blanks, uncounted. Had it run, what would today's analysis see? 924 missing incomes, most of them made by the loader 53 missing incomes, and 871 conversion errors No missing incomes: the loader fills what it cannot read 871 incomes missing at random, and 53 for a reason",
+      "text": "Review of Day 2 Blanks that a loader made 53 intake forms had no income on paper. A quick conversion turned 871 more written amounts into blanks, uncounted. Had it run, what would today's analysis see? 924 missing incomes, most of them made by the loader 53 missing incomes, and 871 conversion errors No missing incomes: the loader fills what it cannot read 871 incomes blank by chance, and 53 for a reason",
       "href": "../slides/day3.html#review-day-2"
     },
     {
@@ -798,7 +825,7 @@
       "n": 4,
       "session": 1,
       "title": "Why data go missing",
-      "text": "Session 1 Why data go missing Tabulate missingness against observed fields Tell the three mechanisms apart with evidence Give the direction of bias each one causes Estimate from a stratified sample with its recorded rates 01",
+      "text": "Session 1 Why data go missing Tabulate missingness against observed fields Tell the three mechanisms apart with evidence Give the direction of bias each one causes Estimate from a stratified sample with its recorded rates 01 Day 1 Find and document the sources Day 2 Extract, parse and reconcile Day 3 Missing data and measurement You are here Day 4 Validate, load and report Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -807,7 +834,7 @@
       "n": 5,
       "session": 1,
       "title": "Ask why a value is missing before deciding what to do about it",
-      "text": "The first question Ask why a value is missing before deciding what to do about it Household size is blank for 18.1% of the 35,665 households of the question Dropping, filling or a range: each is right under one reason for the blank and wrong under another Where reasons come from From the people who produced the data, the source note, and data from outside. Rarely from the column itself.",
+      "text": "The first question Ask why a value is missing before deciding what to do about it Household size is blank for 18.1% of the 35,665 households of the question Dropping, filling or a range: each is right under one reason for the blank and wrong under another Where reasons come from The people who produced the data, the source note, data from outside. Rarely the column itself.",
       "href": "../slides/day3.html#why-before-what"
     },
     {
@@ -816,7 +843,7 @@
       "n": 6,
       "session": 1,
       "title": "A blank can depend on nothing, on what you see, or on the value itself",
-      "text": "Three mechanisms A blank can depend on nothing, on what you see, or on the value itself Mechanism The blank depends on Dropping the rows MCAR · completely at random nothing loses precision, adds no bias MAR · at random given what is recorded fields you can see: a branch, a date biased, unless you work within those fields MNAR · not at random the missing value itself biased, and the recorded data cannot show by how much Rubin's terms (1976): a relation between a blank and the data, not a property of a column.",
+      "text": "Why a value is blank A blank can depend on nothing, on what you see, or on the value itself Recap. An estimate is biased when its error leans one way, not by chance. The blank depends on Dropping the rows Rubin's name (1976) nothing loses precision (wider intervals), adds no bias MCAR, missing completely at random fields you can see: a branch, a date biased, unless you work within those fields MAR, missing at random the missing value itself biased, by an amount the recorded data cannot show MNAR, missing not at random What a blank depends on is its mechanism: a relation to the data, not a property of a column.",
       "href": "../slides/day3.html#three-mechanisms"
     },
     {
@@ -825,7 +852,7 @@
       "n": 7,
       "session": 1,
       "title": "One column, two patterns: a paper form and a list that stops at 6",
-      "text": "Measured in Lab 3.1 One column, two patterns: a paper form and a list that stops at 6 Group Size missing registered at a branch 8.2% registered by phone 35.7% registered online 34.4% B03, at the desk, before March 2025 43.4% B03, at the desk, from March 2025 4.1% The source note holds both reasons: an old paper form with no size field; online and phone lists that stop at 6 A missing rate that differs between groups rules out MCAR. It does not tell MAR from MNAR",
+      "text": "The size column, group by group One column, two patterns: a paper form and a list that stops at 6 Group Size missing registered at a branch 8.2% registered by phone 35.7% registered online 34.4% B03, at the desk, before March 2025 43.4% B03, at the desk, from March 2025 4.1% The source note gives both reasons: an old paper form with no size field; online and phone lists stopping at 6 A missing rate that differs between groups rules out MCAR. It does not tell MAR from MNAR",
       "href": "../slides/day3.html#two-patterns"
     },
     {
@@ -833,8 +860,8 @@
       "id": "audit-evidence",
       "n": 8,
       "session": 1,
-      "title": "The audit shows what the register cannot: blank sizes are large sizes",
-      "text": "Data from outside The audit shows what the register cannot: blank sizes are large sizes 7.2 · 5.3 verified members on average: blank size, recorded size Of the households with a blank size, 68% have 7 members or more; of the others, 25% The value itself decided whether it was recorded: MNAR",
+      "title": "An audit visited homes and counted members: are blank sizes like recorded ones?",
+      "text": "Data from outside An audit visited homes and counted members: are blank sizes like recorded ones? 7.2 · 5.3 verified members on average: blank size, recorded size Of the households with a blank size, 68% have 7 members or more; of the others, 25% The value itself decided whether it was recorded: MNAR",
       "href": "../slides/day3.html#audit-evidence"
     },
     {
@@ -842,8 +869,8 @@
       "id": "audit-strata",
       "n": 9,
       "session": 1,
-      "title": "The audit is a stratified sample: 300 from each group, at very different rates",
-      "text": "How the audit was drawn The audit is a stratified sample: 300 from each group, at very different rates Stratum, active households Households Visited Rate Verified mean size size blank 6,704 300 4.5% 7.22 size recorded 30,629 300 1.0% 5.26 What goes wrong. Pooling the 600 visits gives 6.24 members. Weighted by 1 ÷ rate, the mean is 5.61: half the visits come from the 18% with a blank size.",
+      "title": "300 visits from each group, at very different rates",
+      "text": "How the audit was drawn 300 visits from each group, at very different rates Recap. A stratified sample is drawn separately from each group, or stratum, often at different rates. Stratum, active households Households Visited Rate Verified mean size size blank 6,704 300 4.5% 7.22 size recorded 30,629 300 1.0% 5.26 What goes wrong. Pooling the 600 visits gives 6.24 members. Weighting each visit by 1 ÷ rate, the households it stands for, gives 5.61: half the visits come from the 18% with a blank size.",
       "href": "../slides/day3.html#audit-strata"
     },
     {
@@ -852,7 +879,7 @@
       "n": 10,
       "session": 1,
       "title": "A sample can be used only if each row says its stratum and its rate",
-      "text": "Keep the design with the data A sample can be used only if each row says its stratum and its rate The audit file holds 600 verified sizes and nothing about how they were drawn The design had to be rebuilt from the register Record for every row: stratum, households in the stratum, number drawn, weight Estimate within strata, then combine with the stratum shares; never pool In the provenance record Coverage: \"600 visits, 300 per stratum (size blank, size recorded)\". Limits: \"strata rebuilt from the register of 31 August\".",
+      "text": "Keep the design with the data A sample can be used only if each row says its stratum and its rate The audit file holds 600 verified sizes but not how they were drawn: the design was rebuilt from the register Record for every row: stratum, households in the stratum, number drawn, weight Estimate within strata, then combine with the stratum shares; never pool In the provenance record Coverage: \"600 visits, 300 per stratum (size blank, size recorded)\". Limits: \"strata rebuilt from the register of 31 August\".",
       "href": "../slides/day3.html#recorded-rates"
     },
     {
@@ -861,7 +888,7 @@
       "n": 11,
       "session": 1,
       "title": "B12 sent no rows for nine days of August",
-      "text": "Missing data is not only blank cells B12 sent no rows for nine days of August 10 to 18 August 2026: not one log row from B12 No blank cell marks it. You find it only by counting rows per branch per day The households of its districts show fewer parcels than they received Nothing to impute: ask the branch for the file, or report the gap A blank with a known cause 734 weights at B09 are blank from 4 to 17 May: the scale was away for repair. A recorded cause and dates: MAR.",
+      "text": "Missing data is not only blank cells B12 sent no rows for nine days of August 10 to 18 August 2026: not one log row from B12 No blank cell marks it: only counting rows per branch per day finds it Its districts show fewer parcels than they received Nothing to fill in: ask the branch for the file, or report the gap A blank with a known cause 734 parcel weights at B09 are blank from 4 to 17 May: the scale was away for repair. A recorded cause and dates: MAR.",
       "href": "../slides/day3.html#rows-not-cells"
     },
     {
@@ -870,7 +897,7 @@
       "n": 12,
       "session": 1,
       "title": "Six gaps: the mechanism, and where it pushes a number",
-      "text": "Lab 3.1, step 4 · the evidence of LO1 Six gaps: the mechanism, and where it pushes a number Gap Mechanism A statistic from the recorded data phone blank, about 3% everywhere MCAR mean size: unbiased size blank on the old form of B03, B11 MAR eligible households there: too low size blank for large households MNAR mean size: too low weight blank at B09 in May MAR kilograms of B09 in May: too low nine days of B12 without rows MAR parcels in its districts: too low donor type null for anonymous individuals MNAR share of retailers: too high",
+      "text": "The debrief Six gaps: the mechanism, and where it pushes a number Gap Recorded statistic Mechanism Direction phone blank, about 3% everywhere mean size MCAR unbiased size blank on the old form of B03, B11 eligible households there MAR too low size blank for large households mean size MNAR too low weight blank at B09 in May kilograms of B09 in May MAR too low nine days of B12 without rows parcels in its districts MAR too low donor type null for anonymous individuals share of retailers MNAR too high",
       "href": "../slides/day3.html#six-scenarios"
     },
     {
@@ -897,7 +924,7 @@
       "n": 15,
       "session": 2,
       "title": "Imputation and its cost",
-      "text": "Session 2 Imputation and its cost Compute a complete-case estimate and say what it assumes Impute a single value and a value within groups Compare the estimates overall and by district 02",
+      "text": "Session 2 Imputation and its cost Compute a complete-case estimate and say what it assumes Impute a single value and a value within groups Compare the estimates overall and by district 02 Day 1 Find and document the sources Day 2 Extract, parse and reconcile Day 3 Missing data and measurement You are here Day 4 Validate, load and report Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -906,7 +933,7 @@
       "n": 16,
       "session": 2,
       "title": "Every way of handling a blank is an assumption about the households behind it",
-      "text": "There is no neutral option Every way of handling a blank is an assumption about the households behind it Complete cases Drop the rows. Assumes the dropped households are like the kept ones. One value for all Fill with the median. Assumes every blank household is typical. A value from similar households Fill from a group. Assumes that within the group, blank and recorded households are alike.",
+      "text": "There is no neutral option Every way of handling a blank is an assumption about the households behind it Drop the rows Keep the complete cases, rows with every value. Assumes the dropped households are like the kept ones. One value for all Fill with the median: an imputation. Assumes every blank household is typical. A value from similar households Impute from a group. Assumes that within the group, blank and recorded households are alike.",
       "href": "../slides/day3.html#no-neutral-option"
     },
     {
@@ -914,8 +941,8 @@
       "id": "complete-case",
       "n": 17,
       "session": 2,
-      "title": "Complete cases: 1.985, from the households that were easy to record",
-      "text": "Lab 3.2, step 1 Complete cases: 1.985, from the households that were easy to record 29,204 households take part; 6,461 do not The 6,461 are larger, more often eligible, and receive 2 or 3 parcels per visit Without them, the average of the eligible households is too low 1.985 is below the standard of 2: the network \"fails\" What goes wrong. No value changed, and the result is reported as \"the data\": the assumption was never written down.",
+      "title": "Complete cases: the households that were easy to record",
+      "text": "Dropping the rows Complete cases: the households that were easy to record 29,204 households take part; 6,461 do not The 6,461 are larger, more often eligible, and receive 2 or 3 parcels per visit Without them, the average of the eligible households is too low: 1.985, below the standard of 2 What goes wrong. No value changed, and the result is reported as \"the data\": the assumption was never written down.",
       "href": "../slides/day3.html#complete-case"
     },
     {
@@ -924,7 +951,7 @@
       "n": 18,
       "session": 2,
       "title": "The median gives every blank household five members",
-      "text": "Lab 3.2, step 2 The median gives every blank household five members Estimate: 2.003. Everybody is classified; nobody is dropped But most blank households have 7 members or more: 6,000 SAR over 7 is 857, eligible; over the imputed 5 it is 1,200, \"not eligible\" Their parcels leave the numerator with them And the spread shrinks 6,461 households at one size: a spike that was never there.",
+      "text": "One value for all The median gives every blank household five members Estimate: 2.003. Everybody is classified; nobody is dropped But most blank households have 7 members or more: 6,000 SAR over 7 is 857, eligible; over the imputed 5 it is 1,200, \"not eligible\" Their parcels leave the numerator with them And the spread shrinks 6,461 households at one size: a spike that was never there.",
       "href": "../slides/day3.html#median-cost"
     },
     {
@@ -933,7 +960,7 @@
       "n": 19,
       "session": 2,
       "title": "Use a recorded field that carries information about the missing one",
-      "text": "Lab 3.2, step 3 Use a recorded field that carries information about the missing one Usual parcels per handout Households Median recorded size never collected 6,162 4 1 7,571 3 2 12,574 6 3 2,897 10 The desk hands out 1, 2 or 3 parcels by the family card: the log knows something the register lost Each blank gets the median of its group: 3,218 households get 6, and 1,694 get 10 Estimate: 2.060",
+      "text": "A value from similar households Use a recorded field that carries information about the missing one Usual parcels per handout Households Median recorded size never collected 6,162 4 1 7,571 3 2 12,574 6 3 2,897 10 The desk hands out 1, 2 or 3 parcels by the family card: the log knows something the register lost Each blank gets the median of its group: 3,218 households get 6, and 1,694 get 10 Estimate: 2.060",
       "href": "../slides/day3.html#within-groups"
     },
     {
@@ -941,8 +968,8 @@
       "id": "three-estimates",
       "n": 20,
       "session": 2,
-      "title": "Three methods, three answers, and a different list of districts each time",
-      "text": "The comparison table of LO5 Three methods, three answers, and a different list of districts each time Method Estimate Districts below the standard of 2 complete case 1.985 13 median imputed 2.003 11 imputed within groups 2.060 7 Six districts change side. D04, D08, D09, D12, D17 and D24 are below the standard by one method and above it by another: act on the first table and help goes to the wrong places.",
+      "title": "Do the three methods agree on which districts fall short?",
+      "text": "The comparison table Do the three methods agree on which districts fall short? Method Estimate Districts below the standard of 2 complete case 1.985 13 median imputed 2.003 11 imputed within groups 2.060 7 Six districts change side. D04, D08, D09, D12, D17 and D24 are below the standard by one method and above it by another: help could go to the wrong places.",
       "href": "../slides/day3.html#three-estimates"
     },
     {
@@ -969,7 +996,7 @@
       "n": 23,
       "session": 3,
       "title": "Sensitivity ranges",
-      "text": "Session 3 Sensitivity ranges Compute the logical bounds of an estimate Build a plausible range by shifting the imputed values Recommend one estimate with its range and its reason 03",
+      "text": "Session 3 Sensitivity ranges Compute the logical bounds of an estimate Build a plausible range by shifting the imputed values Recommend one estimate with its range and its reason 03 Day 1 Find and document the sources Day 2 Extract, parse and reconcile Day 3 Missing data and measurement You are here Day 4 Validate, load and report Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -978,7 +1005,7 @@
       "n": 24,
       "session": 3,
       "title": "Whatever the 6,461 households are, the estimate lies between 1.775 and 2.133",
-      "text": "Lab 3.3, step 1 Whatever the 6,461 households are, the estimate lies between 1.775 and 2.133 Each blank household is eligible or not; you do not know which Lowest: exactly those that collected few parcels are eligible Highest: exactly those that collected many are eligible No assumption about sizes can leave this interval Honest, and too wide The bounds straddle the standard of 2: they treat the most extreme case as seriously as any other.",
+      "text": "The widest honest answer Whatever the 6,461 households are, the estimate lies between 1.775 and 2.133 Each blank household is eligible or not; you do not know which Lowest: exactly those that collected few parcels are eligible Highest: exactly those that collected many are eligible No assumption about sizes can leave this interval Honest, and too wide The bounds straddle the standard of 2: they treat the most extreme case as seriously as any other.",
       "href": "../slides/day3.html#logical-bounds"
     },
     {
@@ -986,8 +1013,8 @@
       "id": "plausible-range",
       "n": 25,
       "session": 3,
-      "title": "Shift the imputed sizes: the estimate stays between 2.02 and 2.07",
-      "text": "Lab 3.3, step 2 Shift the imputed sizes: the estimate stays between 2.02 and 2.07 Scenario for the blank households Estimate imputed size − 1 2.073 imputed within groups 2.060 imputed size + 1 2.039 imputed size + 2 2.020 phone and online blanks are at least 7 2.040 Only the guesses vary, by amounts the audit makes believable.",
+      "title": "Shift the imputed sizes: how far does the estimate move?",
+      "text": "A narrower range Shift the imputed sizes: how far does the estimate move? Scenario for the blank households Estimate imputed size − 1 2.073 imputed within groups 2.060 imputed size + 1 2.039 imputed size + 2 2.020 phone and online blanks are at least 7 2.040 The estimate stays between 2.02 and 2.07. Only the guesses vary, by amounts the audit makes believable: a sensitivity analysis.",
       "href": "../slides/day3.html#plausible-range"
     },
     {
@@ -995,8 +1022,8 @@
       "id": "district-verdicts",
       "n": 26,
       "session": 3,
-      "title": "Seven districts are below the standard under every scenario; three depend on it",
-      "text": "Lab 3.3, step 3 Seven districts are below the standard under every scenario; three depend on it Below · 7 D07, D15, D22, D26 at 1.3 to 1.5. D11 and D19 near 1.75. D23 at 1.96 to 1.99. Depends · 3 D09, D17, D24: between 1.98 and 2.02. Reported as \"cannot be classified with these data\". At or above · 20 Above the standard whichever scenario is taken. Three verdicts, not two. \"Depends\" is a finding: it shows where one more audit would change a decision.",
+      "title": "Which districts stay below the standard under every scenario?",
+      "text": "District by district Which districts stay below the standard under every scenario? Below · 7 D07, D15, D22, D26 at 1.3 to 1.5. D11 and D19 near 1.75. D23 at 1.96 to 1.99. Depends · 3 D09, D17, D24: between 1.98 and 2.02. Reported as \"cannot be classified with these data\". At or above · 20 Above the standard in every scenario. Three verdicts, not two. \"Depends\" is a finding: it shows where one more audit would change a decision.",
       "href": "../slides/day3.html#district-verdicts"
     },
     {
@@ -1014,7 +1041,7 @@
       "n": 28,
       "session": 3,
       "title": "A recommendation has four parts",
-      "text": "Lab 3.3, step 4 A recommendation has four parts The paragraph About 2.06 parcels per eligible household per month (2.02 to 2.07 under different assumptions about the 18% with no recorded size). Seven districts are below the standard under every assumption; three depend on it. Blank sizes are filled from similar households, because they are mostly large households. An estimate , not a list of three Its range , and what was varied What holds across the range , and what does not The reason for the method, in terms the director can check",
+      "text": "Writing it down A recommendation has four parts The paragraph About 2.06 parcels per eligible household per month (2.02 to 2.07 under different assumptions about the 18% with no recorded size). Seven districts are below the standard under every assumption; three depend on it. Blank sizes are filled from similar households, because they are mostly large. An estimate , not a list of three Its range , and what was varied What holds across the range , and what does not The reason for the method, in terms the director can check",
       "href": "../slides/day3.html#recommendation"
     },
     {
@@ -1041,7 +1068,7 @@
       "n": 31,
       "session": 4,
       "title": "Measurement error and proxies",
-      "text": "Session 4 Measurement error and proxies Measure reporting error against an audit Simulate random and one-directional error Say what a proxy measures and what it does not Harmonise a measurement across a calibration change, or report the break 04",
+      "text": "Session 4 Measurement error and proxies Measure reporting error against an audit Simulate random and one-directional error Say what a proxy measures and what it does not Harmonise a measurement across a calibration change, or report the break 04 Day 1 Find and document the sources Day 2 Extract, parse and reconcile Day 3 Missing data and measurement You are here Day 4 Validate, load and report Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1050,7 +1077,7 @@
       "n": 32,
       "session": 4,
       "title": "A value can be present, valid, and wrong",
-      "text": "The other half of data quality A value can be present, valid, and wrong Household size is reported by the household at registration and is not verified It passes every rule; no rule can see that 7 should have been 5 Only a second measurement can: here, 289 audited households with a recorded size Two kinds of error Random: up as often as down, for anybody. Systematic: in one direction, or for one kind of household.",
+      "text": "The other half of data quality A value can be present, valid, and wrong Household size is reported by the household at registration and is not verified It passes every rule; no rule can see that 7 should have been 5 Only a second measurement can: here, 289 audited households with a recorded size Two kinds of measurement error A recorded value that differs from the truth. Random error: up as often as down, for anybody. Systematic error: in one direction, or for one kind of household.",
       "href": "../slides/day3.html#recorded-and-wrong"
     },
     {
@@ -1059,7 +1086,7 @@
       "n": 33,
       "session": 4,
       "title": "92% of recorded sizes are exact, and the mean error is almost zero",
-      "text": "Measured in Lab 3.4 92% of recorded sizes are exact, and the mean error is almost zero Recorded − verified Households −1 18 0 266 +1 2 +2 3 Mean error −0.035 members: a reviewer would call the column reliable 18 households under-report by one: a birth or a returning member not yet registered 5 over-report. Look at who they are before looking at how many",
+      "text": "Recorded against verified 92% of recorded sizes are exact, and the mean error is almost zero Recorded − verified Households −1 18 0 266 +1 2 +2 3 Mean error −0.035 members: a reviewer would call the column reliable 18 households under-report by one: a birth or a returning member not yet registered 5 over-report. Look at who they are before looking at how many",
       "href": "../slides/day3.html#audit-error"
     },
     {
@@ -1067,8 +1094,8 @@
       "id": "error-at-threshold",
       "n": 34,
       "session": 4,
-      "title": "All five over-reporters are just above the eligibility line",
-      "text": "Where the error sits All five over-reporters are just above the eligibility line Reported Verified Income, SAR Per verified member 7 5 5,250 1,050 9 8 8,150 1,019 4 3 3,100 1,033 4 2 2,450 1,225 9 7 8,400 1,200 With the verified size none is eligible; with the reported size all five are. A small error, placed exactly where the rule decides.",
+      "title": "Who are the five over-reporters?",
+      "text": "Where the error sits Who are the five over-reporters? Reported Verified Income, SAR Per verified member 7 5 5,250 1,050 9 8 8,150 1,019 4 3 3,100 1,033 4 2 2,450 1,225 9 7 8,400 1,200 All five are just above the line of 1,000 SAR per member, eligible only by the reported size: a small error, exactly where the rule decides.",
       "href": "../slides/day3.html#error-at-threshold"
     },
     {
@@ -1076,8 +1103,8 @@
       "id": "two-simulations",
       "n": 35,
       "session": 4,
-      "title": "Random error in 8% of sizes moves the headline less than over-reporting in 2.6%",
-      "text": "Lab 3.4, steps 2 and 3 Random error in 8% of sizes moves the headline less than over-reporting in 2.6% random ±1, 8.0% of households −0.006 over-report, 1.4% −0.028 over-report, 2.6% −0.055 over-report, 5.2% −0.107 Shift of the headline from 2.060, averaged over 200 simulated registers.",
+      "title": "Which moves the headline more: random error in 8% of sizes, or over-reporting in 2.6%?",
+      "text": "Simulated error Which moves the headline more: random error in 8% of sizes, or over-reporting in 2.6%? random ±1, 8.0% of households −0.006 over-report, 1.4% −0.028 over-report, 2.6% −0.055 over-report, 5.2% −0.107 Shift of the headline from 2.060, averaged over 200 simulated registers.",
       "href": "../slides/day3.html#two-simulations"
     },
     {
@@ -1085,8 +1112,8 @@
       "id": "measurement-reveal",
       "n": 36,
       "session": 4,
-      "title": "The recorded sizes already contain the error: the headline is about 0.07 too low",
-      "text": "What only synthetic data can show The recorded sizes already contain the error: the headline is about 0.07 too low 2.062 → 2.131 the estimate with every size as reported, and with every size as it truly is Missing sizes cost up to 0.077; mis-reported sizes cost 0.069 Only the first had a column of blanks to warn you",
+      "title": "How far off is the headline because of sizes recorded wrong?",
+      "text": "What only synthetic data can show How far off is the headline because of sizes recorded wrong? 2.062 → 2.131 the estimate with every size as reported, and with every size as it truly is Missing sizes cost up to 0.077; mis-reported sizes cost 0.069 Only the first had a column of blanks to warn you",
       "href": "../slides/day3.html#measurement-reveal"
     },
     {
@@ -1094,8 +1121,8 @@
       "id": "proxies",
       "n": 37,
       "session": 4,
-      "title": "A proxy measures what it measures, not what you wish it measured",
-      "text": "Proxies A proxy measures what it measures, not what you wish it measured Parcels per handout are set by the desk from the family card: a proxy for the verified size band It disagrees with the recorded size for 1.5% of households that collected: a list for review It is silent about households that never collected: 323 eligible by the register, none in nine months What goes wrong. Defining \"eligible\" as \"collected regularly\": unserved households leave the denominator, and every district looks well served.",
+      "title": "A stand-in measures what it measures, not what you wish it measured",
+      "text": "Fields that stand in A stand-in measures what it measures, not what you wish it measured Parcels per handout are set by the desk from the family card: a proxy, a field standing in for the verified size band It disagrees with the recorded size for 1.5% of collecting households: a list for review It is silent about households that never collected: 323 eligible by the register, none in nine months What goes wrong. Defining \"eligible\" as \"collected regularly\": unserved households leave the denominator, and every district looks well served.",
       "href": "../slides/day3.html#proxies"
     },
     {
@@ -1103,8 +1130,8 @@
       "id": "instrument-change",
       "n": 38,
       "session": 4,
-      "title": "Weigh on the old and the new scale side by side, and put the old readings on the new basis",
-      "text": "When the instrument changes Weigh on the old and the new scale side by side, and put the old readings on the new basis Weighed on both, 14 days Old New Ratio dry goods, 54 parcels 12.49 kg 12.02 kg 0.962 rice, 53 parcels 10.45 kg 10.05 kg 0.962 dates, 53 parcels 8.39 kg 8.06 kg 0.960 B05 replaced its platform scale on 1 August 2026; the old one read about 4% high Without the overlap, dry goods fall from 12.47 to 12.01 kg per parcel in August: the scale's drop Factor 0.962: July reads 12.00 kg on the new basis, level with August",
+      "title": "Weigh on both scales side by side, then put old readings on the new basis",
+      "text": "When the instrument changes Weigh on both scales side by side, then put old readings on the new basis Weighed on both, 14 days Old New Ratio dry goods, 54 parcels 12.49 kg 12.02 kg 0.962 rice, 53 parcels 10.45 kg 10.05 kg 0.962 dates, 53 parcels 8.39 kg 8.06 kg 0.960 B05 replaced its scale on 1 August 2026; the old one read about 4% high Without the overlap, dry goods fall from 12.47 to 12.01 kg per parcel in August: the scale's drop Factor 0.962: July reads 12.00 kg on the new basis, level with August",
       "href": "../slides/day3.html#instrument-change"
     },
     {
@@ -1112,8 +1139,8 @@
       "id": "comparability-break",
       "n": 39,
       "session": 4,
-      "title": "If the ratio differs by group or drifts, one factor distorts: report the break",
-      "text": "When not to link If the ratio differs by group or drifts, one factor distorts: report the break B09's overlap Old New Ratio light parcels, under 8 kg 6.12 kg 6.06 kg 0.99 heavy parcels, 12 kg and over 13.41 kg 12.49 kg 0.93 One factor would over-correct light parcels and under-correct heavy ones Break the series when the ratio drifts, differs by group, or there is no overlap Then: two series with a marked break, and no trend drawn across it",
+      "title": "One factor can distort: then report the break",
+      "text": "When not to link One factor can distort: then report the break B09's overlap Old New Ratio light parcels, under 8 kg 6.12 kg 6.06 kg 0.99 heavy parcels, 12 kg and over 13.41 kg 12.49 kg 0.93 One factor would over-correct light parcels and under-correct heavy ones Break the series when the ratio drifts, differs by group, or there is no overlap Then two series, a marked break, no trend drawn across it",
       "href": "../slides/day3.html#comparability-break"
     },
     {
@@ -1149,7 +1176,7 @@
       "n": 43,
       "session": 4,
       "title": "Validate, load and report, then choose your capstone question",
-      "text": "Next · Day 4 Validate, load and report, then choose your capstone question Rules that run on every rebuild, and a batch that breaks them Loads that give the same table when they run twice, and a change feed with deletes The quality report, written from the outputs of one command Three capstone questions on a second extract with other faults",
+      "text": "Next · Day 4 Validate, load and report, then choose your capstone question Rules that run on every rebuild, and a batch that breaks them Loads that give the same table when they run twice, and a feed of changes with deletes The quality report, written from the outputs of one command Three capstone questions on a second extract with other faults",
       "href": "../slides/day3.html#next"
     },
     {
@@ -1185,7 +1212,7 @@
       "n": 4,
       "session": 1,
       "title": "Quality dimensions as rules",
-      "text": "Session 1 Quality dimensions as rules Translate a data dictionary into column rules Name the quality dimension of each rule Run the suite on a build and read its failures 01",
+      "text": "Session 1 Quality dimensions as rules Translate a data dictionary into column rules Name the quality dimension of each rule Run the suite on a build and read its failures 01 Day 1 Find and document the sources Day 2 Extract, parse and reconcile Day 3 Missing data and measurement Day 4 Validate, load and report You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1194,7 +1221,7 @@
       "n": 5,
       "session": 1,
       "title": "A repair fixes this file. A rule protects every file after it",
-      "text": "Two different things A repair fixes this file. A rule protects every file after it Day 2 parsed and reconciled what it found The next extract arrives with faults nobody has seen yet A rule states what must hold. A program checks it on every rebuild and says which rows break it The evidence of LO4 A rule suite that passes on the clean build and fails, readably, on a corrupted batch.",
+      "text": "Two different things A repair fixes this file. A rule protects every file after it Day 2 parsed and reconciled what it found The next extract arrives with faults nobody has seen yet A rule states what must hold. A program checks it on every rebuild and says which rows break it What you will show A set of rules, a rule suite, that passes on the clean build and fails, readably, on a corrupted batch.",
       "href": "../slides/day4.html#repair-and-rule"
     },
     {
@@ -1202,8 +1229,8 @@
       "id": "dimensions",
       "n": 6,
       "session": 1,
-      "title": "Each dimension becomes a kind of rule",
-      "text": "Quality dimensions Each dimension becomes a kind of rule Dimension The question A rule for the joined table Type Is it the kind of value the column holds? handout_date is written YYYY-MM-DD Completeness Is a required value there? household_key is never blank Validity Is it a value the dictionary allows? parcels between 1 and 3 Uniqueness Does a key identify one row? log_id never repeats Consistency Do fields and sources agree? weight is 9 to 15 kg per parcel Frameworks name the dimensions differently; what matters is that every rule says which one it tests.",
+      "title": "Each quality dimension, one question asked of the data, becomes a kind of rule",
+      "text": "Kinds of rule Each quality dimension, one question asked of the data, becomes a kind of rule Recap. The data dictionary gives each column's meaning, type and allowed values; the grain is what one row stands for. Dimension The question A rule for the joined table Type Is it the kind of value the column holds? handout_date is written YYYY-MM-DD Completeness Is a required value there? household_key is never blank Validity Is it a value the dictionary allows? parcels between 1 and 3 Uniqueness Does a key identify one row? log_id never repeats Consistency Do fields and sources agree? weight is 9 to 15 kg per parcel",
       "href": "../slides/day4.html#dimensions"
     },
     {
@@ -1212,7 +1239,7 @@
       "n": 7,
       "session": 1,
       "title": "The data dictionary, written so that a program can check it",
-      "text": "Lab 4.1, steps 1 to 3 The data dictionary, written so that a program can check it schema = pa.DataFrameSchema({ \"log_id\": pa.Column(str, unique=True), \"parcels\": pa.Column( int, pa.Check.in_range(1, 3)), \"weight_kg\": pa.Column( float, pa.Check.in_range(5, 50), nullable=True), \"handout_date\": pa.Column( str, pa.Check.str_matches(ISO)), }, strict=True) schema.validate(df, lazy=True) \"Required: yes\" in the dictionary is nullable=False, the default: the completeness rule strict=True: a missing or an extra column fails lazy=True: every rule runs, and all failures come back together Dates stay text with a pattern: a date in another layout fails; it is not guessed",
+      "text": "Rules from the dictionary The data dictionary, written so that a program can check it schema = pa.DataFrameSchema({ \"log_id\": pa.Column(str, unique=True), \"parcels\": pa.Column( int, pa.Check.in_range(1, 3)), \"weight_kg\": pa.Column( float, pa.Check.in_range(5, 50), nullable=True), \"handout_date\": pa.Column( str, pa.Check.str_matches(ISO)), }, strict=True) schema.validate(df, lazy=True) \"Required: yes\" in the dictionary is nullable=False, the default: the completeness rule strict=True: a missing or an extra column fails lazy=True: every rule runs, and all failures come back together Dates stay text with a pattern: a date in another layout fails; it is not guessed",
       "href": "../slides/day4.html#dictionary-to-rules"
     },
     {
@@ -1221,7 +1248,7 @@
       "n": 8,
       "session": 1,
       "title": "A failure that reads like a sentence",
-      "text": "Lab 4.1, step 4 A failure that reads like a sentence Rule Column Rows Examples uniqueness: no value repeats log_id 2 B01-0007639 completeness: no value is missing household_key 3 validity: parcels between 1 and 3 parcels 4 9 validity: district_id is one of the 30 districts district_id 2 D99 type: handout_date is a date written YYYY-MM-DD handout_date 5 03/07/2026 2,000 rows of the clean build, broken on purpose in five places.",
+      "text": "Failures people can act on A failure that reads like a sentence Rule Column Rows Examples uniqueness: no value repeats log_id 2 B01-0007639 completeness: no value is missing household_key 3 validity: parcels between 1 and 3 parcels 4 9 validity: district_id is one of the 30 districts district_id 2 D99 type: handout_date is a date written YYYY-MM-DD handout_date 5 03/07/2026 2,000 rows of the clean build, broken on purpose in five places.",
       "href": "../slides/day4.html#readable-failure"
     },
     {
@@ -1230,7 +1257,7 @@
       "n": 9,
       "session": 1,
       "title": "A suite that has never failed has never been tested",
-      "text": "Testing the test A suite that has never failed has never been tested The suite passes on all 73,264 rows of the clean build. That proves little A typing mistake in a pattern, or a range that is too wide, passes every build for ever Break a copy on purpose, one fault per rule, and watch each rule fail Decide in advance, per rule: does a failure stop the build, or warn? What goes wrong. A suite written from the cleaned data, so that it passes, describes this file and protects nothing.",
+      "text": "Testing the test A suite that has never failed has never been tested The suite passes on all 73,264 rows of the clean build. That proves little A mistyped pattern, or a range too wide, passes every build for ever Break a copy on purpose, one fault per rule, and watch each rule fail Decide in advance, per rule: does a failure stop the build, or warn? What goes wrong. A suite written from the cleaned data, so that it passes, describes this file and protects nothing.",
       "href": "../slides/day4.html#never-failed"
     },
     {
@@ -1239,7 +1266,7 @@
       "n": 10,
       "session": 1,
       "title": "Valid is not the same as true",
-      "text": "The limit of a rule Valid is not the same as true 0 rows of the clean build fail \"household_size between 1 and 20\" Lab 3.4: the audit found recorded sizes that differ from verified ones Every one of those sizes is a whole number between 1 and 20 A rule tests what a value may be. Whether it is so needs a second measurement",
+      "text": "The limit of a rule Valid is not the same as true 0 rows of the clean build fail \"household_size between 1 and 20\" Day 3: the audit found recorded sizes that differ from verified ones Every one of those sizes is a whole number between 1 and 20 A rule tests what a value may be. Whether it is so needs a second measurement",
       "href": "../slides/day4.html#valid-not-true"
     },
     {
@@ -1266,7 +1293,7 @@
       "n": 13,
       "session": 2,
       "title": "Cross-field and cross-source checks",
-      "text": "Session 2 Cross-field and cross-source checks Write rules across two fields Write a rule across two sources Produce a failure report a data owner can act on 02",
+      "text": "Session 2 Cross-field and cross-source checks Write rules across two fields Write a rule across two sources Produce a failure report a data owner can act on 02 Day 1 Find and document the sources Day 2 Extract, parse and reconcile Day 3 Missing data and measurement Day 4 Validate, load and report You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1275,7 +1302,7 @@
       "n": 14,
       "session": 2,
       "title": "A new batch arrives, and seven column rules fail",
-      "text": "Lab 4.2, step 1 A new batch arrives, and seven column rules fail Rule that fails Rows validity: weight_kg between 5 and 50 278 completeness: household_key 60 uniqueness: log_id 50 validity: parcels between 1 and 3 40 validity: district_id 20 type: handout_date 15 validity: household_size 12 The first week of October: 4,180 rows, built as the quarter was Each line names what somebody can fix Look again at the first line: 278 handouts above 50 kg. Is that all that is wrong with those rows?",
+      "text": "The first week of October A new batch arrives, and seven column rules fail Rule that fails Rows validity: weight_kg between 5 and 50 278 completeness: household_key 60 uniqueness: log_id 50 validity: parcels between 1 and 3 40 validity: district_id 20 type: handout_date 15 validity: household_size 12 4,180 rows, built as the quarter was Each line names what somebody can fix Look again at the first line: 278 handouts above 50 kg. Is that all that is wrong with those rows?",
       "href": "../slides/day4.html#october-batch"
     },
     {
@@ -1283,8 +1310,8 @@
       "id": "pounds-inside-range",
       "n": 15,
       "session": 2,
-      "title": "B05 sent pounds. Most of its rows pass the range rule",
-      "text": "What a column rule cannot see B05 sent pounds. Most of its rows pass the range rule 278 · 377 rows of B05 caught by \"5 to 50 kg\", and rows of B05 that are wrong A parcel weighs about 12 kg: about 26 in pounds One parcel in pounds: 26, inside 5 to 50. Passes Two or three parcels in pounds: 53 or 79. Fails The value is fine on its own. It is wrong for its number of parcels",
+      "title": "What else is wrong at B05?",
+      "text": "What a column rule cannot see What else is wrong at B05? 278 · 377 rows of B05 caught by \"5 to 50 kg\", and rows of B05 that are wrong B05 sent pounds: a parcel of about 12 kg is about 26 pounds One parcel in pounds: 26, inside 5 to 50. Passes Two or three parcels in pounds: 53 or 79. Fails The value is fine on its own. It is wrong for its number of parcels",
       "href": "../slides/day4.html#pounds-inside-range"
     },
     {
@@ -1293,7 +1320,7 @@
       "n": 16,
       "session": 2,
       "title": "Two rules across fields",
-      "text": "Lab 4.2, step 2 Two rules across fields def not_per_parcel(df): ok = df.parcels.between(1, 3) per = df.weight_kg / df.parcels.where(ok) return df[per.notna() & ~per.between(9, 15)] def before_registration(df): return df[date(df.handout_date) < date(df.registered_on)] 9 to 15 kg per parcel: all 377 rows of B05, and no row of any other branch Handout before registration: 30 rows in 12 branches: a wrong key or a wrong date Each rule skips rows that another rule already reports, so one fault gives one line",
+      "text": "Consistency Two rules across fields def not_per_parcel(df): ok = df.parcels.between(1, 3) per = df.weight_kg / df.parcels.where(ok) return df[per.notna() & ~per.between(9, 15)] def before_registration(df): return df[date(df.handout_date) < date(df.registered_on)] 9 to 15 kg per parcel: all 377 rows of B05, and no row of any other branch Handout before registration: 30 rows in 12 branches: a wrong key or a wrong date Each rule skips rows that another rule already reports, so one fault gives one line",
       "href": "../slides/day4.html#cross-field"
     },
     {
@@ -1302,7 +1329,7 @@
       "n": 17,
       "session": 2,
       "title": "A branch cannot hand out more food than it received",
-      "text": "Lab 4.2, step 3 A branch cannot hand out more food than it received B05 · received in the week 9,574 kg B05 · handed out, as recorded 20,005 kg The logs say what went out; the donations source says what came in. No single table holds both Compare in one unit, per week, one row per branch It catches a whole class of faults that leave every row plausible",
+      "text": "Rules across sources A branch cannot hand out more food than it received B05 · received in the week 9,574 kg B05 · handed out, as recorded 20,005 kg The logs say what went out; the donations source says what came in. No single table holds both Compare in one unit, per week, one row per branch It catches a whole class of faults that leave every row plausible",
       "href": "../slides/day4.html#cross-source"
     },
     {
@@ -1311,7 +1338,7 @@
       "n": 18,
       "session": 2,
       "title": "A failure report says whose rows, and what to look at",
-      "text": "Lab 4.2, step 4 A failure report says whose rows, and what to look at Rule Rows Whose What to look at consistency: 9 to 15 kg per parcel 377 B05: 377 median 26.4 per parcel: pounds entered as kilograms? consistency: handout on or after registration 30 12 branches the household id or the date of these handouts consistency across sources: handed out no more than received 1 B05 handed 20,005 kg, received 9,574 kg Ten lines: seven from column rules, three from yours. A line that names the branch gets fixed.",
+      "text": "Reporting failures A failure report says whose rows, and what to look at Rule Rows Whose What to look at consistency: 9 to 15 kg per parcel 377 B05: 377 median 26.4 per parcel: pounds entered as kilograms? consistency: handout on or after registration 30 12 branches the household id or the date of these handouts consistency across sources: handed out no more than received 1 B05 handed 20,005 kg, received 9,574 kg Ten lines: seven from column rules, three from yours. A line that names the branch gets fixed.",
       "href": "../slides/day4.html#failure-report"
     },
     {
@@ -1338,7 +1365,7 @@
       "n": 21,
       "session": 3,
       "title": "Incremental loads and change capture",
-      "text": "Session 3 Incremental loads and change capture Show why an append load is not safe to re-run Overwrite a partition so that a re-run changes nothing Apply a change feed in order from a watermark, deletes included 03",
+      "text": "Session 3 Incremental loads and change capture Show why an append load is not safe to re-run Overwrite a partition so that a re-run changes nothing Apply a change feed in order from a watermark, deletes included 03 Day 1 Find and document the sources Day 2 Extract, parse and reconcile Day 3 Missing data and measurement Day 4 Validate, load and report You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1347,7 +1374,7 @@
       "n": 22,
       "session": 3,
       "title": "Load only what is new, and make a second run change nothing",
-      "text": "From October, every week Load only what is new, and make a second run change nothing Branches now send their logs every week; the register is copied every night Loading only what is new is fast, and easy to get wrong A file arrives twice, a week comes back corrected, a scheduler re-runs a load after a time-out Idempotent A load is idempotent when running it twice gives the same table as running it once: the only safe kind for a scheduler that retries.",
+      "text": "From October, every week Load only what is new, and make a second run change nothing Branches now send their logs every week; the register is copied every night Loading only what is new, an incremental load, is fast, and easy to get wrong A file arrives twice, a week comes back corrected, a scheduler re-runs a load after a time-out Safe to re-run A load is idempotent when running it twice gives the same table as once: the only safe kind for a scheduler that retries.",
       "href": "../slides/day4.html#weekly-deliveries"
     },
     {
@@ -1356,7 +1383,7 @@
       "n": 23,
       "session": 3,
       "title": "An append load adds whatever it is given, and no error appears anywhere",
-      "text": "Lab 4.3, step 1 An append load adds whatever it is given, and no error appears anywhere 6,947 · 7,238 · 8,976 rows of October: right; appended once; appended again after a re-run Once: B07's week 2 arrived twice and B11's week 3 sits beside its correction After the re-run: 3,907 rows carry a log id that appears more than once Every October count is too high, by an amount the scheduler decides",
+      "text": "Appending An append load adds whatever it is given, and no error appears anywhere 6,947 · 7,238 · 8,976 rows of October: right; appended once; appended again after a re-run Once: B07's week 2 arrived twice and B11's week 3 sits beside its correction After the re-run: 3,907 rows carry a log id that appears more than once Every October count is too high, by an amount the scheduler decides",
       "href": "../slides/day4.html#append-twice"
     },
     {
@@ -1364,8 +1391,8 @@
       "id": "partition-overwrite",
       "n": 24,
       "session": 3,
-      "title": "Overwrite by partition: delete the branch and week, then insert the file",
-      "text": "Lab 4.3, step 2 Overwrite by partition: delete the branch and week, then insert the file def overwrite_partition(table, path): branch, week = partition_of(path) keep = table[~((table.branch_id == branch) & (table.week == week))] return pd.concat([keep, read(path)]) A second arrival of a partition replaces the first; it never adds to it Loaded once, twice, or with one day re-run: the same fingerprint, 6,947 rows in 56 partitions B11's corrected week has 147 rows; a merge on log id would keep the 3 rows the branch removed",
+      "title": "Delete the branch and week, then insert the file",
+      "text": "Replacing, not adding Delete the branch and week, then insert the file def overwrite_partition(table, path): branch, week = partition_of(path) keep = table[~((table.branch_id == branch) & (table.week == week))] return pd.concat([keep, read(path)]) The unit the source delivers, here a branch and week, is a partition: a second arrival replaces the first Loaded once, twice, or with one day re-run: the same table, 6,947 rows in 56 partitions B11's corrected week has 147 rows; updating rows by log id would keep the 3 rows the branch removed",
       "href": "../slides/day4.html#partition-overwrite"
     },
     {
@@ -1373,8 +1400,8 @@
       "id": "cdc-feed",
       "n": 25,
       "session": 3,
-      "title": "Change data capture: copy the changes, deletes included, in order",
-      "text": "The register, every night Change data capture: copy the changes, deletes included, in order seq op row 1001 delete none: consent withdrawn 1002 update D23, size 1, active 1003 update D17, size 6, closed 1004 insert a new household … … … October: 476 events, 140 inserts, 300 updates, 36 deletes Apply in seq order; the watermark is the last seq applied, and anything at or below it is skipped The second file repeated 40 events, as an \"at least once\" feed may: skipped The copy equals the register of 31 October: 3,104 households",
+      "title": "Change data capture (CDC): copy the changes, deletes included, in order",
+      "text": "The register, every night Change data capture (CDC): copy the changes, deletes included, in order seq op row 1001 delete none: consent withdrawn 1002 update D23, size 1, active 1003 update D17, size 6, closed 1004 insert a new household … … … The change feed numbers every insert, update and delete. October: 476 events, 140 inserts, 300 updates, 36 deletes Apply in seq order; the last seq applied is the watermark, and anything at or below it is skipped The second file repeated 40 events, as an \"at least once\" feed may: skipped The copy equals the register of 31 October: 3,104 households",
       "href": "../slides/day4.html#cdc-feed"
     },
     {
@@ -1383,7 +1410,7 @@
       "n": 26,
       "session": 3,
       "title": "A copy of the rows \"updated since\" cannot see a deleted row",
-      "text": "Lab 4.3, step 4 A copy of the rows \"updated since\" cannot see a deleted row 36 of 36 households deleted at the source in October that stay in the copy A deleted row has no \"updated\" row to send These households withdrew their consent: keeping them breaks a promise and inflates every count Use a change feed with deletes, a delete flag at the source, or a periodic full reload compared by key",
+      "text": "Copying what changed A copy of the rows \"updated since\" cannot see a deleted row 36 of 36 households deleted at the source in October that stay in the copy A deleted row has no \"updated\" row to send These households withdrew their consent: keeping them breaks a promise and inflates every count Use a change feed with deletes, a delete flag at the source, or a periodic full reload compared by key",
       "href": "../slides/day4.html#updated-since-misses"
     },
     {
@@ -1410,7 +1437,7 @@
       "n": 29,
       "session": 4,
       "title": "A data-quality report",
-      "text": "Session 4 A data-quality report Rebuild a dataset from raw sources with one command Draft a data-quality report from the build outputs Classify outputs and choose a capstone question 04",
+      "text": "Session 4 A data-quality report Rebuild a dataset from raw sources with one command Draft a data-quality report from the build outputs Classify outputs and choose a capstone question 04 Day 1 Find and document the sources Day 2 Extract, parse and reconcile Day 3 Missing data and measurement Day 4 Validate, load and report You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {
@@ -1419,7 +1446,7 @@
       "n": 30,
       "session": 4,
       "title": "One command: raw files in, the dataset and its evidence out",
-      "text": "Rebuildable One command: raw files in, the dataset and its evidence out 1 · Read the raw sources, exactly as they arrived → 2 · Clean and join each step counts its rows; rows without a household are set aside → 3 · Check every rule runs on the result → 4 · Write tables with pseudonyms, the join log, the rule results, the report uv run python build_dataset.py: under a minute on a laptop for 40,000 registrations and 210,000 log rows Nothing is edited by hand between raw files and outputs A rebuild is compared with the last one: the same rows, the same content",
+      "text": "Rebuildable One command: raw files in, the dataset and its evidence out 1 · Read the raw sources, exactly as they arrived → 2 · Clean and join each step counts its rows; rows without a household are set aside → 3 · Check every rule runs on the result → 4 · Write tables without names, the join log, the rule results, the report uv run python build_dataset.py: under a minute on a laptop for 40,000 registrations and 210,000 log rows Nothing is edited by hand between raw files and outputs Each rebuild is compared with the last: same rows, same content",
       "href": "../slides/day4.html#one-command"
     },
     {
@@ -1427,8 +1454,8 @@
       "id": "keyed-hash",
       "n": 31,
       "session": 4,
-      "title": "Minimise, replace identifiers with a keyed pseudonym, generalise what travels",
-      "text": "Applying FN-106 in the build Minimise, replace identifiers with a keyed pseudonym, generalise what travels Minimise Name, phone and ID number serve matching, then leave. The dataset keeps a household key. Keyed hash HMAC with a key kept outside the repository. A plain hash falls to a list of known ID numbers. Generalise Exact date, district and size single out most households; the year and a size band, almost none. Pseudonymised data is still personal data: a household table travels only under an agreement.",
+      "title": "Minimise, replace identifiers, generalise what travels",
+      "text": "Personal data in the build Minimise, replace identifiers, generalise what travels Recap. A pseudonym replaces an identifier with a code; a keyed hash makes the code with a secret key, so only its holder can link them. Minimise Name, phone and ID number serve matching, then leave. The dataset keeps a household key. Replace HMAC (hash-based message authentication code), its key outside the repository. A plain hash falls to a list of known ID numbers. Generalise Exact date, district and size single out most households; the year and a size band, almost none. Pseudonymised data is still personal data: a household table travels only under an agreement.",
       "href": "../slides/day4.html#keyed-hash"
     },
     {
@@ -1446,7 +1473,7 @@
       "n": 33,
       "session": 4,
       "title": "No number in the report is typed by hand",
-      "text": "Lab 4.4, step 2 No number in the report is typed by hand def headline(facts): lo, hi = facts[\"range\"] return (f\"an estimated \" f\"{facts['recommended']} parcels \" f\"per eligible household per month \" f\"(plausible range {lo} to {hi}; \" f\"standard {facts['standard']})\") A typed number stays when the next rebuild changes the data The lab checks it: every number in your headline must occur in the facts the build wrote An AI-assistant may improve the wording after your draft exists. The numbers still come from the build",
+      "text": "Numbers from the build No number in the report is typed by hand def headline(facts): lo, hi = facts[\"range\"] return (f\"an estimated \" f\"{facts['recommended']} parcels \" f\"per eligible household per month \" f\"(plausible range {lo} to {hi}; \" f\"standard {facts['standard']})\") A typed number stays when the next rebuild changes the data The lab checks it: every number in your headline must occur in the facts the build wrote An AI-assistant may improve the wording after your draft exists. The numbers still come from the build",
       "href": "../slides/day4.html#no-typed-number"
     },
     {
@@ -1464,7 +1491,7 @@
       "n": 35,
       "session": 4,
       "title": "Before a file is committed or attached, a program looks at it",
-      "text": "Lab 4.4, step 3 Before a file is committed or attached, a program looks at it Build output Grain Decision join_log.csv, rule_results.csv, the report aggregate may leave households.csv, handouts_q3.csv household, pseudonymised only under an agreement, generalised set_aside.csv log row, keys as typed stays inside Set-aside rows keep each key as typed, so the branch can repair it: useful inside, unfit to travel A scan for identifier patterns in every output is one more rule of the build",
+      "text": "What may leave Before a file is committed or attached, a program looks at it Build output Grain Decision join_log.csv, rule_results.csv, the report counts and totals may leave households.csv, handouts_q3.csv household, pseudonymised only under an agreement, generalised set_aside.csv log row, keys as typed stays inside Set-aside rows keep each key as typed, so the branch can repair it: useful inside, unfit to travel A scan for identifier patterns in every output is one more rule of the build",
       "href": "../slides/day4.html#what-may-leave"
     },
     {
@@ -1509,7 +1536,7 @@
       "n": 40,
       "session": 4,
       "title": "Your repository, rebuilt live",
-      "text": "Next · Capstone Your repository, rebuilt live Choose question A, B or C and build from the raw files of the second city One command; a provenance file; a rule suite; a README with row counts, rule results and the range of your estimate Eight minutes of defence, four of questions, and one input file corrupted by the assessor Keep every raw personal field out of the repository",
+      "text": "Next · Capstone Your repository, rebuilt live Choose question A, B or C and build from the raw files of the second city One command; a provenance file; a rule suite; a README with row counts, rule results and the range of your estimate Eight minutes of defence, four of questions, and one input file corrupted by the assessor",
       "href": "../slides/day4.html#next"
     },
     {
@@ -1590,7 +1617,7 @@
       "n": 9,
       "session": 0,
       "title": "Keep going",
-      "text": "After the course Keep going The follow-up task: a provenance file and a rule suite for one dataset from your work, or one open dataset. The brief is labs/follow_up.md Your repository stays yours: keep it rebuildable, and add the rule for the fault the assessor found today Next in the Data Science stream: the other DS-200 courses prepare for the same DS Assistant badge; your trainer has the current schedule",
+      "text": "After the course Keep going The follow-up task: a provenance file and a rule suite for one dataset from your work, or one open dataset. The brief is labs/follow_up.md Your repository stays yours: keep it rebuildable, and add the rule for the fault the assessor found today Next in the Data Science stream: the other DS-200 courses prepare for the same DS Assistant badge; your trainer has the current schedule.",
       "href": "../slides/capstone.html#what-next"
     },
     {

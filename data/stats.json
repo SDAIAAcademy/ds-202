@@ -1,18 +1,18 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T15:00:48Z",
-    "version": "2027.3.1",
-    "commit": "b674f02"
+    "at": "2026-12-15T23:55:05Z",
+    "version": "2027.4.0",
+    "commit": "da7448a"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
-    "slides": 177,
-    "words": 13235,
-    "notes": 158,
+    "slides": 180,
+    "words": 13296,
+    "notes": 161,
     "notes_ratio": 0.89,
     "activities": 19,
     "styles": 17,
@@ -20,7 +20,7 @@
     "components": {
       "cards": 71,
       "pills": 0,
-      "callouts": 43,
+      "callouts": 49,
       "tables": 39,
       "code": 10,
       "tokens": 0,
@@ -42,7 +42,7 @@
       "columns": 86,
       "images": 0,
       "drawings": 16,
-      "fragments": 13
+      "fragments": 373
     },
     "minutes": 800
   },
@@ -52,9 +52,9 @@
       "kind": "day",
       "label": "Day 1",
       "title": "Find and document the sources",
-      "slides": 43,
-      "words": 3190,
-      "notes": 39,
+      "slides": 45,
+      "words": 3209,
+      "notes": 41,
       "notes_ratio": 0.91,
       "activities": 4,
       "styles": 6,
@@ -62,7 +62,7 @@
       "components": {
         "cards": 27,
         "pills": 0,
-        "callouts": 13,
+        "callouts": 14,
         "tables": 7,
         "code": 2,
         "tokens": 0,
@@ -84,7 +84,7 @@
         "columns": 23,
         "images": 0,
         "drawings": 4,
-        "fragments": 7
+        "fragments": 106
       },
       "minutes": 200,
       "sessions": [
@@ -92,10 +92,10 @@
           "n": 1,
           "label": "Session 1",
           "title": "Start from the question, not the files",
-          "slides": 10,
-          "words": 787,
-          "notes": 9,
-          "notes_ratio": 0.9,
+          "slides": 11,
+          "words": 840,
+          "notes": 10,
+          "notes_ratio": 0.91,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
@@ -124,7 +124,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 7
+            "fragments": 38
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -134,7 +134,7 @@
           "label": "Session 2",
           "title": "Files, APIs and databases",
           "slides": 9,
-          "words": 648,
+          "words": 641,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -165,7 +165,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 16
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -175,7 +175,7 @@
           "label": "Session 3",
           "title": "Provenance and sharing basis",
           "slides": 11,
-          "words": 843,
+          "words": 816,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -184,7 +184,7 @@
           "components": {
             "cards": 8,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 3,
             "tables": 3,
             "code": 0,
             "tokens": 0,
@@ -206,7 +206,7 @@
             "columns": 7,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 24
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -216,7 +216,7 @@
           "label": "Session 4",
           "title": "Coverage and sampling frames",
           "slides": 11,
-          "words": 776,
+          "words": 766,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -247,7 +247,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 28
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -259,9 +259,9 @@
       "kind": "day",
       "label": "Day 2",
       "title": "Extract, parse and reconcile",
-      "slides": 41,
-      "words": 3289,
-      "notes": 36,
+      "slides": 42,
+      "words": 3305,
+      "notes": 37,
       "notes_ratio": 0.88,
       "activities": 5,
       "styles": 0,
@@ -269,7 +269,7 @@
       "components": {
         "cards": 11,
         "pills": 0,
-        "callouts": 10,
+        "callouts": 11,
         "tables": 13,
         "code": 4,
         "tokens": 0,
@@ -291,7 +291,7 @@
         "columns": 17,
         "images": 0,
         "drawings": 4,
-        "fragments": 6
+        "fragments": 77
       },
       "minutes": 200,
       "sessions": [
@@ -299,10 +299,10 @@
           "n": 1,
           "label": "Session 1",
           "title": "Paging, retries and complete extracts",
-          "slides": 9,
-          "words": 800,
-          "notes": 8,
-          "notes_ratio": 0.89,
+          "slides": 10,
+          "words": 816,
+          "notes": 9,
+          "notes_ratio": 0.9,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
@@ -331,7 +331,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 1
+            "fragments": 18
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -341,7 +341,7 @@
           "label": "Session 2",
           "title": "Parsing traps in forms and CSV files",
           "slides": 10,
-          "words": 817,
+          "words": 819,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -350,7 +350,7 @@
           "components": {
             "cards": 0,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 3,
             "tables": 3,
             "code": 3,
             "tokens": 0,
@@ -372,7 +372,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 19
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -382,7 +382,7 @@
           "label": "Session 3",
           "title": "Matching without a clean key",
           "slides": 8,
-          "words": 576,
+          "words": 579,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -413,7 +413,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 5
+            "fragments": 18
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -423,7 +423,7 @@
           "label": "Session 4",
           "title": "Golden records and survivorship rules",
           "slides": 11,
-          "words": 858,
+          "words": 853,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -454,7 +454,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 22
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -467,7 +467,7 @@
       "label": "Day 3",
       "title": "Missing data and measurement",
       "slides": 43,
-      "words": 3177,
+      "words": 3183,
       "notes": 38,
       "notes_ratio": 0.88,
       "activities": 5,
@@ -476,7 +476,7 @@
       "components": {
         "cards": 16,
         "pills": 0,
-        "callouts": 11,
+        "callouts": 13,
         "tables": 11,
         "code": 0,
         "tokens": 0,
@@ -498,7 +498,7 @@
         "columns": 24,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 98
       },
       "minutes": 200,
       "sessions": [
@@ -507,7 +507,7 @@
           "label": "Session 1",
           "title": "Why data go missing",
           "slides": 11,
-          "words": 891,
+          "words": 908,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -516,7 +516,7 @@
           "components": {
             "cards": 3,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 4,
             "tables": 4,
             "code": 0,
             "tokens": 0,
@@ -538,7 +538,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 36
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -548,7 +548,7 @@
           "label": "Session 2",
           "title": "Imputation and its cost",
           "slides": 8,
-          "words": 543,
+          "words": 536,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -579,7 +579,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 15
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -620,7 +620,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 21
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -630,7 +630,7 @@
           "label": "Session 4",
           "title": "Measurement error and proxies",
           "slides": 13,
-          "words": 923,
+          "words": 919,
           "notes": 12,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -661,7 +661,7 @@
             "columns": 8,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 26
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -674,7 +674,7 @@
       "label": "Day 4",
       "title": "Validate, load and report",
       "slides": 40,
-      "words": 3188,
+      "words": 3208,
       "notes": 35,
       "notes_ratio": 0.88,
       "activities": 5,
@@ -683,7 +683,7 @@
       "components": {
         "cards": 11,
         "pills": 0,
-        "callouts": 7,
+        "callouts": 9,
         "tables": 7,
         "code": 4,
         "tokens": 0,
@@ -705,7 +705,7 @@
         "columns": 20,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 83
       },
       "minutes": 200,
       "sessions": [
@@ -714,7 +714,7 @@
           "label": "Session 1",
           "title": "Quality dimensions as rules",
           "slides": 9,
-          "words": 661,
+          "words": 671,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -723,7 +723,7 @@
           "components": {
             "cards": 1,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 3,
             "tables": 2,
             "code": 1,
             "tokens": 0,
@@ -745,7 +745,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 17
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -755,7 +755,7 @@
           "label": "Session 2",
           "title": "Cross-field and cross-source checks",
           "slides": 8,
-          "words": 631,
+          "words": 619,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -786,7 +786,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 15
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -796,7 +796,7 @@
           "label": "Session 3",
           "title": "Incremental loads and change capture",
           "slides": 8,
-          "words": 650,
+          "words": 660,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -827,7 +827,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 14
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -837,7 +837,7 @@
           "label": "Session 4",
           "title": "A data-quality report",
           "slides": 12,
-          "words": 1005,
+          "words": 1017,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -846,7 +846,7 @@
           "components": {
             "cards": 9,
             "pills": 0,
-            "callouts": 1,
+            "callouts": 2,
             "tables": 2,
             "code": 1,
             "tokens": 0,
@@ -868,7 +868,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 37
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -912,7 +912,7 @@
         "columns": 2,
         "images": 0,
         "drawings": 0,
-        "fragments": 0
+        "fragments": 9
       },
       "minutes": null,
       "sessions": []
@@ -1039,6 +1039,7 @@
         "day1#check-total",
         "day1#outer-join",
         "day2#cap-per-window",
+        "day2#page-or-cursor",
         "day2#cursor-proof",
         "day2#paging-log",
         "day2#retry-backoff",

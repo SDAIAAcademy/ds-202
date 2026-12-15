@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T15:00:48Z",
-    "version": "2027.3.1",
-    "commit": "b674f02"
+    "at": "2026-12-15T23:55:05Z",
+    "version": "2027.4.0",
+    "commit": "da7448a"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-202",
     "code": "DS-202",
-    "version": "2027.3.1",
+    "version": "2027.4.0",
     "title": "Data Acquisition, Preparation and Quality",
     "tagline": "Turn four raw sources into an analysis dataset that rebuilds with one command, with its provenance, its rules and an honest account of what is missing",
     "description": "Participants assemble an analysis dataset for a fictional food bank network from four sources: registrations with personal data, branch logs, a donations API and open population data. They record provenance, licences and the lawful basis of outside data, prove a paged extract complete, parse files written with different conventions, match records without a key and build golden records by survivorship rules, write validation rules that rerun on every build, load increments that can run twice, and measure how missing data and measurement error move a headline estimate. Personal data are minimised and pseudonymised, and the dataset rebuilds from raw sources with one command.",

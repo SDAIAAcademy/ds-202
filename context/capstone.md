@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -96,7 +96,8 @@ Clone your repository into a new folder, run your one command there, and search 
 
 - **The follow-up task:** a provenance file and a rule suite for one dataset from your work, or one open dataset. The brief is `labs/follow_up.md`
 - **Your repository stays yours:** keep it rebuildable, and add the rule for the fault the assessor found today
-- **Next in the Data Science stream:** the other DS-200 courses prepare for the same DS Assistant badge; your trainer has the current schedule
+
+**Next in the Data Science stream:** the other DS-200 courses prepare for the same DS Assistant badge; your trainer has the current schedule.
 
 #### [capstone#thanks] Thank you
 

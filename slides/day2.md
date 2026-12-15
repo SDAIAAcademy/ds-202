@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -53,9 +53,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Retry only what may pass, with backoff, a limit and Retry-After
 - Split a window the service caps, and stop with an alert when retries run out
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#cap-per-window] One request for the quarter returns 2,500 records of 6,893, and no error
 
-*The stock-movements API, third quarter*
+*The stock-movements API*
 
 ```python
 # file: Lab 2.1 · the fifth page
@@ -70,12 +72,16 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Only the count fails: 2,500 distinct ids against a total of 6,893
 - Split the window by month: 2,310 + 2,196 + 2,387 = 6,893, each under the cap
 
-#### [day2#cursor-proof] A page number shifts while records arrive; a cursor does not. Four checks prove the end
+#### [day2#page-or-cursor] What happens to the pages when records arrive during the read?
+
+*Reading a growing table*
+
+- **Page numbers.** "Rows 401 to 600" of a table that grows. A new record shifts the rows after it: the next page repeats a row; a deletion skips one.
+- **A marker in the answer.** The answer says "continue after this record": a cursor. New arrivals do not move what is left to read.
+
+#### [day2#cursor-proof] Four checks prove a paged extract complete
 
 *Proving the end*
-
-- **Page numbers.** "Rows 401 to 600" of a table that grows. A new record shifts the rows after it: rows repeat across pages, or are skipped.
-- **A cursor.** The answer says "continue after this record". New arrivals do not move what is left to read.
 
 1. **Chain:** every request sent the cursor the answer before returned
 2. **End:** the last answer's next cursor is null
@@ -108,20 +114,20 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | 5 | 503 busy | none: give up |
 
 - **Retry:** 503, 429 and timeouts. **Never:** 400, 401, 404; asking again gives the same answer
-- The wait doubles up to a cap, with random jitter so clients do not retry in step
+- The wait doubles up to a cap, exponential backoff, plus random jitter so clients do not retry in step
 - A 429 with `Retry-After: 4`: wait at least 4 s, whatever your own schedule says
 - Five attempts and 15 seconds of waiting, then the run stops
 
-#### [day2#retry-alert] A failed ingestion stops the build and tells a person; it never continues with what it has
+#### [day2#retry-alert] A failed extract stops the build and tells a person; it never continues with what it has
 
 *When retries run out*
 
-- **What goes wrong.** The loop catches the last error, logs a warning and moves on. The build finishes green with a page missing.
+- **What goes wrong.** The loop catches the last error, logs a warning and moves on. The build, the script that remakes the dataset, finishes green with a page missing.
 - **The alert.** Source, request and cursor, attempts and the last answer, the time of the last good extract, and the owner to call, by role. The build keeps yesterday's extract and says so.
 
 #### [day2#extraction-log] The extraction log: one line per window, with its four checks, retries and waits
 
-*Lab 2.1, step 4*
+*Evidence of a complete extract*
 
 | Window | Pages | Records | Total | Four checks | Retries | Waited |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -130,7 +136,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | September | 5 | 2,387 | 2,387 | pass | 2 × 503 | 1.4 s |
 | Quarter | 15 | 6,893 | 6,893 | pass | 7 | 11.7 s |
 
-On a night of outage, September answers 503 five times: the run stops, an alert goes to the warehouse systems engineer, and the build keeps the last good extract.
+On a night of outage, September answers 503 five times: the run stops, alerts the warehouse systems engineer and keeps the last good extract.
 
 #### [day2#check-extract] Five pages, a null cursor, and a count that does not match
 
@@ -168,9 +174,11 @@ Chain the cursors of a simulated stock-movements API and prove each window compl
 - Keep identifiers as text and test the cardinality of a join
 - Write a parse log that adds up to the rows read
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#three-states] Bytes first: the register extract mixes encodings, so it is decoded line by line
 
-*Recap of FN-101, on the register*
+*The register's encodings*
 
 | State of a line | Lines | Rule |
 | --- | --- | --- |
@@ -184,17 +192,19 @@ Chain the cursors of a simulated stock-movements API and prove each window compl
 
 *1,300 intake forms from three collection systems*
 
+> **Recap.** A CSV (comma-separated values) file holds one record per line, its fields separated by commas.
+
 ```
 # file: intake_2026-10.csv
 000192,A,…,D14,6,,"lives alone, cannot carry"
 00008,C,…,D22,4,٣٬٤٥٠ ر.س,lives alone, cannot carry
 ```
 
-- A field that holds a comma, a quote or a line break is enclosed in quotes (RFC 4180). Systems A and B quote; C does not: 38 rows have 10 fields
+- A field holding a comma, a quote or a line break goes in quotes (RFC 4180). A and B quote; C does not: 38 rows have 10 fields
 - pandas stops at line 30; told to skip bad lines it returns 1,262 rows and no count of the 38
 - Read with the `csv` module, count the fields of every row, and set the 38 aside with a reason
 
-#### [day2#separators] 2.400,50 and 2,400.50 are the same income: the separator belongs to the system, not the value
+#### [day2#separators] 2.400,50 and 2,400.50 are the same income: the separator belongs to the system
 
 *One amount, three ways of writing it*
 
@@ -204,7 +214,7 @@ Chain the cursors of a simulated stock-movements API and prove each window compl
 | B · spreadsheet, European settings | `2.400,50` · `3.650` | dot · comma |
 | C · forms typed in Arabic | ٢٬٤٠٠ ر.س · `2٬400` | ٬ · ٫ |
 
-Decide per system from its own rows, as for a date layout: in B a comma is always followed by two digits and a dot by three, so the comma is the decimal mark.
+Decide per system from its own rows: in B a comma is always followed by two digits and a dot by three, so the comma is the decimal mark.
 
 #### [day2#currency-text] One line of code blanked 871 written amounts and created 109 incomes under 100 SAR
 
@@ -232,7 +242,7 @@ pd.to_numeric(forms.monthly_income,
 
 #### [day2#leading-zeros] Read as a number, form 000123 and form 00123 become the same form
 
-*Lab 2.2, step 3*
+*Identifiers made of digits*
 
 ```python
 # file: Lab 2.2 · keys
@@ -294,6 +304,8 @@ Read 1,300 intake forms from three collection systems, set aside the rows an unq
 - Measure false matches and missed matches on labelled pairs
 - Choose a threshold and state its cost
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#no-key] 300 handouts were written on paper, with a name and no id
 
 *The problem*
@@ -305,19 +317,19 @@ Read 1,300 intake forms from three collection systems, set aside the rows an unq
 - **Two errors, two prices.** **Missed match:** a handout stays uncounted, and you can see it.
   **False match:** one family is credited with another's parcels, and it looks like a success.
 
-#### [day2#block-score-decide] Block, score, decide
+#### [day2#block-score-decide] Matching a walk-in to a household takes three steps
 
-*Three steps*
+*Without a key*
 
 1. **1 · Block** compare only pairs that agree on a reliable field: the district
-2. **2 · Score** how alike are the two name keys, from 0 to 100
+2. **2 · Score** how alike the two names are, from 0 to 100
 3. **3 · Decide** accept, reject, or send to a person
 
 Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs survive it.
 
-#### [day2#threshold-trade] A higher threshold buys fewer false matches with more missed ones
+#### [day2#threshold-trade] Raise the threshold on the name score: what happens to the two errors?
 
-*Measured on the 848 labelled pairs*
+*On 848 labelled pairs*
 
 | Rule | Accepted | False | False-match rate | Missed of 255 |
 | --- | --- | --- | --- | --- |
@@ -329,7 +341,7 @@ Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs s
 
 #### [day2#second-field] A second field breaks the trade
 
-*Lab 2.3, step 4*
+*Adding the phone*
 
 **173 · 0** pairs accepted and false matches, when names are alike and phones agree on nine of ten digits
 
@@ -339,7 +351,7 @@ Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs s
 
 #### [day2#three-outcomes] Accept, reject, or ask a person
 
-*The decision has three outcomes*
+*Reporting a match*
 
 - **Accept automatically.** The rule that showed no false match on labelled pairs. 173 of 300 walk-ins.
 - **Review.** Likely names without a phone, or several candidates. A person decides, and the decision is recorded.
@@ -382,6 +394,8 @@ Match 300 walk-in records to the register of two branches by normalised name, me
 - Choose source rank or recency field by field, with a tie-break
 - Keep the source and date of every surviving value, and log what each source supplied
 
+Course map: Day 2 of 4, session 4 of 4
+
 #### [day2#golden-why] Three sources hold the same 900 households, and they disagree
 
 *Before a home-delivery pilot*
@@ -394,13 +408,15 @@ Match 300 walk-in records to the register of two branches by normalised name, me
 
 Linked by household id, they disagree on the phone for 202 households, the district for 79, the size for 109.
 
-#### [day2#master-record-rules] Decide field by field which value survives, and write down why
+One record per household, built from all three, is its golden record, or master record.
 
-*Survivorship rules*
+#### [day2#master-record-rules] A survivorship rule decides, field by field, which value survives, and why
+
+*Three sources, one record*
 
 | Field | Rule | Because |
 | --- | --- | --- |
-| phone | recency | it changes; the latest is the best guess |
+| phone | recency | it changes; the latest is best |
 | district | recency | households move |
 | size | rank: visit, register, call | counted at a visit, reported on a call |
 | income | rank: register | nothing else asks |
@@ -408,35 +424,35 @@ Linked by household id, they disagree on the phone for 202 households, the distr
 - **Source rank:** the most trusted source with a value wins, whatever its date
 - **Recency:** the most recent value wins
 - A blank never wins; a tie goes to the later date, or to review
-- **Lineage:** every surviving value keeps its source and date
+- Every surviving value keeps its source and date: its lineage
 
-#### [day2#master-record-example] Each field of the master record comes from a different source
+#### [day2#master-record-example] Which value survives in each field?
 
 *One household, three records*
 
 | Field | Register, 2023 | Walk-in form, March 2026 | Home visit, Sept. 2026 |
 | --- | --- | --- | --- |
-| phone | ending 870 | **ending 225** | blank |
-| district | D11 | D12 | **D12** |
-| size | 5 | 7 | **6** |
-| income | **4,800** | blank | blank |
+| phone | ending 870 | ending 225 | blank |
+| district | D11 | D12 | D12 |
+| size | 5 | 7 | 6 |
+| income | 4,800 | blank | blank |
 
 The register alone says 5 members in D11 on an old phone. The master record says 6 members in D12 on the phone ending 225, and names the source of each value.
 
-#### [day2#whole-row-fails] Keeping one whole row suits no field: the first keeps old phones, the newest loses sizes
+#### [day2#whole-row-fails] Keep one whole row per household: the first, or the newest?
 
-*Lab 2.4, step 2*
+*A simpler rule*
 
 | Rule, on households whose sources disagree | Phone right | District right | Size right |
 | --- | --- | --- | --- |
 | the first registration | 5.9% | 0.0% | 66.1% |
 | the newest record, whatever its source | 87.1% | 100% | 39.4% |
 
-The newest record also leaves the size blank for 228 households: its call did not ask. A blank must never win over a value.
+Neither suits every field. The newest record also leaves the size blank for 228 households: its call did not ask. A blank must never win over a value.
 
-#### [day2#rank-vs-recency] Recency suits a value that changes; source rank suits a value one source measures better
+#### [day2#rank-vs-recency] Recency or source rank, field by field
 
-*Lab 2.4, step 3*
+*One rule per field*
 
 | Field, on households whose sources disagree | Recency | Rank: visit, register, call |
 | --- | --- | --- |
@@ -446,7 +462,7 @@ The newest record also leaves the size blank for 228 households: its call did no
 
 > **The network's rules:** phone and district by recency, size by rank. Over all 900 households: 79.9%, 94.3% and 95.7% right. One phone in five is still wrong, because no source holds the new number.
 
-#### [day2#survivorship-log] Every value names its source and date; the survivorship log counts what each source supplied
+#### [day2#survivorship-log] The survivorship log counts what each source supplied
 
 *Lineage*
 
