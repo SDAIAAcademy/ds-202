@@ -143,7 +143,7 @@
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" id="three-states" data-lo="LO4">
-  <div class="kicker">Recap of FN-104, on the register</div>
+  <div class="kicker">Recap of FN-101, on the register</div>
   <h2>Bytes first: the register extract mixes encodings, so it is decoded line by line</h2>
   <table class="t small">
     <tr><th>State of a line</th><th>Lines</th><th>Rule</th></tr>
@@ -152,7 +152,7 @@
     <tr><td>UTF-8 decoded twice (B06)</td><td>2,732 names</td><td>undo the wrong step</td></tr>
   </table>
   <div class="callout warn mt"><b>What goes wrong.</b> Reading it all as Windows-1256 raises no error: every byte is a letter there. <code>G.registry_text()</code> decodes line by line and counts each state.</div>
-  <aside class="notes"><p>FN-104 taught the repairs; this slide only places them in the build. UTF-8 first, because it has structure that legacy bytes almost never satisfy; Windows-1256 accepts anything. The count by branch is the check: all 5,458 legacy lines come from two branches. The rest of the session is about what comes after the bytes: fields and numbers.</p></aside>
+  <aside class="notes"><p>FN-101 (text, bytes and encodings) taught decoding line by line and undoing a double decode; this slide only places them in the build. UTF-8 first, because it has structure that legacy bytes almost never satisfy; Windows-1256 accepts anything. The count by branch is the check: all 5,458 legacy lines come from two branches. The rest of the session is about what comes after the bytes: fields and numbers.</p></aside>
 </section>
 
 <section class="slide" id="quoted-commas" data-lo="LO4">
@@ -165,7 +165,7 @@
     <li>pandas stops at line 30; told to skip bad lines it returns 1,262 rows and no count of the 38</li>
     <li>Read with the <code>csv</code> module, count the fields of every row, and set the 38 aside with a reason</li>
   </ul>
-  <aside class="notes"><p>From the Lab 2.2 run. The skip option is the trap: the error disappears and 38 households with it. The 38 are not damaged beyond repair: when the extra comma is in the note, the first eight fields are still right, which is the stretch of the lab. The repair is a rule with a count, like every other today. Sources: RFC 4180; Python csv documentation; pandas read_csv, on_bad_lines.</p></aside>
+  <aside class="notes"><p>From the Lab 2.2 run. FN-101 showed why a CSV module, not a split on commas, reads a quoted comma; here one system does not quote at all. The skip option is the trap: the error disappears and 38 households with it. The 38 are not damaged beyond repair: when the extra comma is in the note, the first eight fields are still right, which is the stretch of the lab. The repair is a rule with a count, like every other today. Sources: RFC 4180; Python csv documentation; pandas read_csv, on_bad_lines.</p></aside>
 </section>
 
 <section class="slide" id="separators" data-lo="LO4">

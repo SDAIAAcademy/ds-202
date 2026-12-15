@@ -147,7 +147,7 @@
 </section>
 
 <section class="slide" id="text-first" data-lo="LO6">
-  <div class="kicker">Recap of FN-104, one step further</div>
+  <div class="kicker">Recap of FN-101, one step further</div>
   <h2>Load every column as text first; decide types later, in steps you can count</h2>
   <ul class="bullets">
     <li>B01 reads as UTF-8. <b>B03 fails</b> at its first Arabic name: it is in Windows-1256</li>
@@ -155,7 +155,7 @@
     <li>As text, nothing is lost: 14 files, <b>210,000 rows</b>, every repair still ahead and countable</li>
   </ul>
   <div class="callout warn mt"><b>What goes wrong.</b> The mark becomes part of the first column name, and <code>log_id</code> is "not found" in one file of fourteen.</div>
-  <aside class="notes"><p>Demonstrate: G.log_bytes("B03").decode("utf-8") raises UnicodeDecodeError at byte 0xcc; G.log_bytes("B08")[:6] shows the mark. FN-104 taught code pages on one file per encoding; here the encodings are spread over fourteen files and nobody says which is which. The codec utf-8-sig removes the mark. A loader that guesses types reads 03/07/2026 as March or as July without saying which: Day 2 returns to it. Sources: Python codecs documentation.</p></aside>
+  <aside class="notes"><p>Demonstrate: G.log_bytes("B03").decode("utf-8") raises UnicodeDecodeError at byte 0xcc; G.log_bytes("B08")[:6] shows the mark. FN-101 (text, bytes and encodings) taught UTF-8, Windows-1256 and decoding errors on one file; here the encodings are spread over fourteen files and nobody says which is which. The codec utf-8-sig removes the mark. A loader that guesses types reads 03/07/2026 as March or as July without saying which: Day 2 returns to it. Sources: Python codecs documentation.</p></aside>
 </section>
 
 <section class="slide" id="paging" data-lo="LO6">
