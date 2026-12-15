@@ -255,7 +255,7 @@ note = G.verification_note("D3_1", "the mechanism for households outside the aud
 # 2. What told you that the sizes blank on the phone and online channels are large ones?
 #    <details><summary>Answer</summary>The source note (the list stops at 6) and the audit (blank sizes average more
 #    than 7 members). Knowledge of how the data were produced, and data from outside.</details>
-# 3. Why is the B12 gap not repaired by imputing a field?
+# 3. Why is the B12 gap not repaired by filling in a field?
 #    <details><summary>Answer</summary>There is no row to hold the field. The remedy is to ask the branch operations lead
 #    for the nine days, or to report the gap beside the figures of the districts B12 serves.</details>
 #

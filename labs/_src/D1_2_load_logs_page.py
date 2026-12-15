@@ -319,6 +319,6 @@ note = G.verification_note("D1_2", "whether the values are right: only row count
 #    The total is the claim of the source; your count has to explain any difference from it.</details>
 # 3. The register has 40,000 rows and 39,820 household ids. Is that an error?
 #    <details><summary>Answer</summary>Not in the register: a household that registers again gets a second row. It
-#    becomes an error when you join to it as if each id were there once (golden records, Day 2).</details>
+#    becomes an error when you join to it as if each id were there once (Day 2 builds one record per household).</details>
 #
 # **Carry forward.** `artifacts/D1_2/source_inventory.csv`.

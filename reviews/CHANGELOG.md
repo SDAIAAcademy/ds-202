@@ -9,7 +9,7 @@ A teaching pass: the course stands alone and introduces each idea before its nam
 - Slides reveal their points in the order the trainer speaks, and the speaker notes say what each press shows. Slides that ask the room to predict put the question in the heading and the result last.
 - Split: day 2 `cursor-proof` into `page-or-cursor` (page numbers against a cursor) and `cursor-proof` (the four checks of a complete extract).
 - Kickers name the idea of the slide; references to lab steps moved to the speaker notes. Some headings now ask a question or state a plain claim.
-- Changed text: Lab 1.2 names "the Windows Arabic encoding, Windows-1256" without citing another course; option D of the day 3 review question reads "blank by chance" (the answer is unchanged).
+- Changed text, where a lab used a term before the slides introduce it or cited another course: Lab 1.1 (a count to compare the register with), Lab 1.2 (the Windows Arabic encoding, Windows-1256; one record per household on Day 2), Lab 1.4 (an under-coverage question without later terms), Lab 3.1 (filling in a field) and Lab 4.1 (codes made with a secret key). Option D of the day 3 review question reads "blank by chance" (the answer is unchanged).
 
 ## 2027.3.1 (2026-12-15)
 

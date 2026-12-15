@@ -177,7 +177,7 @@ schema.validate(df, lazy=True)</code></pre>
       <div class="stat frag"><div class="big">278 · 377</div><div class="lbl">rows of B05 caught by "5 to 50 kg", and rows of B05 that are wrong</div></div>
     </div>
     <ul class="bullets">
-      <li class="frag">B05 sent pounds: a parcel of about 12 kg weighs about 26 in pounds</li>
+      <li class="frag">B05 sent pounds: a parcel of about 12 kg is about 26 pounds</li>
       <li class="frag">One parcel in pounds: 26, <b>inside</b> 5 to 50. Passes</li>
       <li class="frag">Two or three parcels in pounds: 53 or 79. Fails</li>
       <li class="frag">The value is fine on its own. It is wrong <b>for its number of parcels</b></li>
@@ -388,7 +388,7 @@ def before_registration(df):
 <section class="slide" id="keyed-hash" data-lo="LO6">
   <div class="kicker">Personal data in the build</div>
   <h2>Minimise, replace identifiers, generalise what travels</h2>
-  <div class="callout recap"><b>Recap.</b> A <dfn data-term="pseudonym|pseudonyms|pseudonymised|pseudonymisation">pseudonym</dfn> replaces an identifier with a code; made by a <dfn data-term="keyed hash|keyed hashes">keyed hash</dfn>, only the key's holder can link it back.</div>
+  <div class="callout recap"><b>Recap.</b> A <dfn data-term="pseudonym|pseudonyms|pseudonymised|pseudonymisation">pseudonym</dfn> replaces an identifier with a code; a <dfn data-term="keyed hash|keyed hashes">keyed hash</dfn> makes that code from the identifier and a secret key: only the key's holder can link them.</div>
   <div class="cols cols-3">
     <div class="card c-teal frag"><h4>Minimise</h4><p class="small mb0">Name, phone and ID number serve matching, then leave. The dataset keeps a household key.</p></div>
     <div class="card c-purple frag"><h4>Replace</h4><p class="small mb0">HMAC (hash-based message authentication code), its key outside the repository. A plain hash falls to a list of known ID numbers.</p></div>

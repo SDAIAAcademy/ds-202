@@ -217,8 +217,8 @@ note = G.verification_note("D1_4", "need today: the open table describes 2022 an
 # 2. A district has high parcels per registered household and coverage of 0.35. Is it well served?
 #    <details><summary>Answer</summary>Its registered households are. Two thirds of its estimated low-income
 #    households are outside the register and receive nothing that any file records.</details>
-# 3. What kind of error is under-coverage, in the terms of Day 3?
-#    <details><summary>Answer</summary>Missing units: whole households absent, and not at random. No imputation of a
+# 3. What kind of error is under-coverage?
+#    <details><summary>Answer</summary>Missing units: whole households absent, and not by chance. No value filled into a
 #    field repairs it; it is reported beside the figure.</details>
 #
 # **Carry forward.** `artifacts/D1_4/coverage_by_district.csv`: a section of the quality report (Lab 4.4).

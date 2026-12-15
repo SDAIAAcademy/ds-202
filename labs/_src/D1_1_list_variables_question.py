@@ -210,7 +210,7 @@ note = G.verification_note("D1_1", "whether the fields exist and hold what their
 #    <details><summary>Answer</summary>Eligibility is income per member: without the size no household can be
 #    classified. Minimisation removes what the purpose does not need, not what it does.</details>
 # 3. The register cannot tell you about households that never registered. Which source can, partly?
-#    <details><summary>Answer</summary>The open district table: its estimate of low-income households is a frame to
+#    <details><summary>Answer</summary>The open district table: its estimate of low-income households is a count to
 #    compare the register with (Lab 1.4).</details>
 #
 # **Carry forward.** `artifacts/D1_1/variables.json`: the variable list. Lab 4.4 comes back to it.
