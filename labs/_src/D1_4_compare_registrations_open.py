@@ -31,12 +31,12 @@ if IN_COLAB:
     os.chdir("/content/ds-202/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("ghilal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("foodbank.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import ghilal as G
+import foodbank as G
 
 con = G.registry()
 print(con.execute("SELECT * FROM districts_open LIMIT 3").df().to_string(index=False))

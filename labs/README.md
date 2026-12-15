@@ -1,6 +1,6 @@
 # Data Acquisition, Preparation and Quality: labs
 
-Hands-on notebooks for the SDAIA Academy course **DS-202 Data Acquisition, Preparation and Quality**. Every lab works on the data of **Ghilal Food Bank Network (شبكة غِلال لبنوك الطعام)**, a fictional charity with 14 branches in 30 districts, and on one question of its programmes director: how many parcels does an eligible household receive per month, by district, against a standard of two? Each lab starts from a supplied reference state, so none depends on an earlier one.
+Hands-on notebooks for the SDAIA Academy course **DS-202 Data Acquisition, Preparation and Quality**. Every lab works on the data of **a fictional charity food bank network** (شبكة خيرية لبنوك الطعام), the case organisation, with 14 branches in 30 districts, and on one question of its programmes director: how many parcels does an eligible household receive per month, by district, against a standard of two? Each lab starts from a supplied reference state, so none depends on an earlier one.
 
 All data is **synthetic**: every name is a placeholder built on «فلان» and «علان», the Arabic words for "so-and-so" (a number word or a letter tells the names apart), and every phone number and ID number was drawn at random by `prepare_data.py` and belongs to nobody. Treat it as personal data all the same; that is the point of the course.
 
@@ -28,7 +28,7 @@ Run `00_setup_check.ipynb` once, then work through `00_prework.ipynb` (about two
 | `data/raw/` | the four sources as they arrived: the register extract, 14 branch logs, the donations file behind the API, the open district table; the batches of Day 4; and the extracts of Labs 2.1, 2.2, 2.4 and 4.3 (`stock/`, `intake/`, `golden/`, `deliveries/`) |
 | `data/docs/` | the source notes, the field catalogue and the data dictionary |
 | `data/reference/` | reference states and reference results: each lab can start from here |
-| `ghilal.py` | the helper every notebook imports as `G`: paths, loaders, the check function, the local API |
+| `foodbank.py` | the helper every notebook imports as `G`: paths, loaders, the check function, the local API |
 | `donations_api.py` | the donations API, served on your own machine by `G.start_api()` |
 | `stock_api.py` | the stock-movements API of Lab 2.1, simulated inside Python by `G.stock_api()`: no server, no real waiting |
 | `build_dataset.py` | the reference build: `uv run python build_dataset.py` turns `data/raw/` into `artifacts/build/` |
@@ -42,8 +42,8 @@ Run `00_setup_check.ipynb` once, then work through `00_prework.ipynb` (about two
 
 | Environment variable | Default | Effect |
 |---|---|---|
-| `GH_QUICK` | unset | `1` shrinks the long cells (the simulations of Day 3) for a fast run |
-| `GHILAL_KEY` | a teaching key, plainly not a secret | the key of the pseudonyms in `build_dataset.py`; set your own in the capstone |
+| `DS202_QUICK` | unset | `1` shrinks the long cells (the simulations of Day 3) for a fast run |
+| `DS202_KEY` | a teaching key, plainly not a secret | the key of the pseudonyms in `build_dataset.py`; set your own in the capstone |
 
 ## Notebooks
 

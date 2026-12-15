@@ -394,7 +394,7 @@ def before_registration(df):
     <div class="card c-coral"><h4>Generalise</h4><p class="small mb0">Exact date, district and size single out most households; the year and a size band, almost none.</p></div>
   </div>
   <p class="small mt">Pseudonymised data is still personal data: a household table travels only under an agreement.</p>
-  <aside class="notes"><p>FN-106 taught pseudonymisation, the keyed hash and quasi-identifiers; this slide places them in the build. pseudonym() in build_dataset.py is HMAC-SHA256 with the key read from GHILAL_KEY; the reference build falls back to a teaching key plainly labelled as not a secret, which a capstone repository must not do. On the 37,333 active households, district, exact registration date and exact size are unique for more than nine in ten. Sources: Personal Data Destruction, Anonymization and Pseudonymisation Guideline; Python documentation, hmac.</p></aside>
+  <aside class="notes"><p>FN-106 taught pseudonymisation, the keyed hash and quasi-identifiers; this slide places them in the build. pseudonym() in build_dataset.py is HMAC-SHA256 with the key read from DS202_KEY; the reference build falls back to a teaching key plainly labelled as not a secret, which a capstone repository must not do. On the 37,333 active households, district, exact registration date and exact size are unique for more than nine in ten. Sources: Personal Data Destruction, Anonymization and Pseudonymisation Guideline; Python documentation, hmac.</p></aside>
 </section>
 
 <section class="slide" id="report-parts" data-lo="LO6">

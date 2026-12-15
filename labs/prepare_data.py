@@ -1,4 +1,4 @@
-"""The data generator of DS-202 (case: Ghilal Food Bank Network). Standard library only.
+"""The data generator of DS-202 (case: a charity food bank network). Standard library only.
 
     uv run python prepare_data.py             # rewrites data/raw/ and the generator's reference files
     uv run python prepare_data.py --capstone  # writes capstone/raw/: a second extract, other faults
@@ -69,15 +69,7 @@ FAMILY = [("العلاني-خمس", "Al-Illani-Khams", 6, ""), ("العلاني-
           ("الفلاني-س", "Al-Fulani-Seen", 6, ""), ("الفلاني-مئتان", "Al-Fulani-Mitan", 6, ""),
           ("العلاني-ذ", "Al-Illani-Thal", 6, ""), ("الفلاني-ط", "Al-Fulani-Tah", 7, "")]
 MARKED = [("علان-رابع", "عِلّان-رابع"), ("علان-مليار", "عِلان-مليار")]   # the stray marks a clerk typed on two of the given names
-DISTRICTS = [("Al-Nuzha", "النزهة"), ("Al-Rawda", "الروضة"), ("Al-Waha", "الواحة"), ("Al-Salam", "السلام"),
-             ("Al-Faisaliyah", "الفيصلية"), ("Al-Khalidiyah", "الخالدية"), ("Al-Mahjar", "المحجر"),
-             ("Al-Rabwa", "الربوة"), ("Al-Safa", "الصفا"), ("Al-Marwa", "المروة"), ("Al-Naseem", "النسيم"),
-             ("Al-Aziziyah", "العزيزية"), ("Al-Badiyah", "البادية"), ("Al-Shifa", "الشفا"), ("Al-Sahil", "الساحل"),
-             ("Al-Yarmouk", "اليرموك"), ("Al-Andalus", "الأندلس"), ("Al-Zahra", "الزهراء"), ("Al-Mansoura", "المنصورة"),
-             ("Al-Wurud", "الورود"), ("Al-Basateen", "البساتين"), ("Al-Jabal", "الجبل"), ("Al-Fayha", "الفيحاء"),
-             ("Al-Sinaiyah", "الصناعية"), ("Al-Hamra", "الحمراء"), ("Wadi Al-Sidr", "وادي السدر"),
-             ("Al-Murooj", "المروج"), ("Al-Qadisiyah", "القادسية"), ("Al-Dahiya Al-Jadida", "الضاحية الجديدة"),
-             ("Al-Matar", "المطار")]
+# The open table names each district by its code ("District D07", «حي D07»), so no real district name is used.
 NOTES = ["", "", "", "", "", "", "", "استلم الجار", "بدون بطاقة العائلة", "طرد إضافي للأيتام", "تأخر الاستلام",
          "collected by neighbour", "family card not shown"]
 CATEGORIES = ["dry goods", "rice", "dates", "canned food", "oil", "fresh produce", "infant food"]
@@ -429,10 +421,10 @@ def build(capstone: bool = False) -> dict:
         reg_d[h["d"]] += 1
     lines = ["district_id,district_name_en,district_name_ar,population,households,low_income_households_est,"
              "reference_year"]
-    for i, d in enumerate(dids[:28]):
+    for d in dids[:28]:
         low = int(round(reg_d[d] / cover[d], -1))
         hh = int(round(low / rng.uniform(0.09, 0.21), -1))
-        lines.append(f"{d},{DISTRICTS[i][0]},{DISTRICTS[i][1]},{int(round(hh * rng.uniform(4.9, 5.9), -1))},{hh},"
+        lines.append(f"{d},District {d},حي {d},{int(round(hh * rng.uniform(4.9, 5.9), -1))},{hh},"
                      f"{low},2022")
     (out / "open").mkdir(parents=True, exist_ok=True)
     (out / "open" / "district_population_2022.csv").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
@@ -516,7 +508,7 @@ def build(capstone: bool = False) -> dict:
     # ---- Day 4: the first week of October as a joined batch, clean and corrupted, and the donated weight
     import hashlib
     import hmac
-    key = b"ghilal-teaching-key-not-a-secret"
+    key = b"ds202-teaching-key-not-a-secret"
     w0, w1 = dt.date(2026, 10, 1), dt.date(2026, 10, 7)
     batch, kg_b = [], defaultdict(float)
     for h in H:

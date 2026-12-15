@@ -1,4 +1,4 @@
-"""The data of the four DS-202 labs added in version 2027.3.0 (case: Ghilal Food Bank Network). Standard library only.
+"""The data of the four DS-202 labs added in version 2027.3.0 (case: a charity food bank network). Standard library only.
 
     uv run python prepare_extracts.py      # rewrites data/raw/stock, intake, golden, deliveries and their references
 

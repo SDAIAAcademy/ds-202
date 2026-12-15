@@ -32,7 +32,7 @@ if IN_COLAB:
     os.chdir("/content/ds-202/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("ghilal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("foodbank.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -41,7 +41,7 @@ import io
 import json
 import re
 import pandas as pd
-import ghilal as G
+import foodbank as G
 import build_dataset as B   # the reference build: one command, raw files in, artifacts/build/ out
 
 # %% [markdown]
@@ -183,7 +183,7 @@ G.check(len(lim) >= 5 and str(facts["missing_pct"]) in " ".join(lim) and "B12" i
 prov = {"register extract": G.reference("d1_3_register"), "open district table": G.reference("d1_3_open")}
 prov |= json.loads((G.REF / "provenance_supplied.json").read_text(encoding="utf-8"))
 lines = ["# Data-quality report: parcels per eligible household, Q3 2026", "",
-         "Synthetic data of the Ghilal case. Every number below is read from the build outputs.", "",
+         "Synthetic data of the food bank network case. Every number below is read from the build outputs.", "",
          "## 1 · Headline", "", head, "",
          "## 2 · Question and population", "",
          f"Parcels per eligible household per month, by district, {facts['quarter']}. Eligible: active, registered "
@@ -259,7 +259,7 @@ G.check(inside == ["set_aside.csv"] and (release.decision == "may leave").sum() 
 # %% [markdown]
 # ## 4 · Choose your capstone question (5')
 #
-# The capstone data is a **second city** of the network, Madinat Al-Rimal, with the same four kinds of source
+# The capstone data is a **second city** of the network, with the same four kinds of source
 # and its own faults. Three questions are open (`capstone/README.md`):
 #
 # - **A** · Parcels per eligible household per month, by district, Q2 2026.

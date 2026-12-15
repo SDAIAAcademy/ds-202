@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 1 (Start from the question, not the files) · 25 min.
 #
-# The programmes director of Ghilal Food Bank Network asks: *in the third quarter of 2026, how
+# The programmes director of a charity food bank network (the case organisation) asks: *in the third quarter of 2026, how
 # many parcels did an eligible household receive per month in each district, and which districts are below the
 # standard of two?* You are the junior analyst. Before opening any file you take the question apart,
 # list the variables it needs with one source field for each, and write down what you will not take.
@@ -31,13 +31,13 @@ if IN_COLAB:
     os.chdir("/content/ds-202/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("ghilal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("foodbank.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
 import pandas as pd
-import ghilal as G
+import foodbank as G
 
 catalogue = pd.read_csv(G.DOCS / "field_catalogue.csv")
 print(catalogue.groupby("source").size().to_string())

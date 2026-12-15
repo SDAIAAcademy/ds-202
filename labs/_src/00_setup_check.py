@@ -18,11 +18,11 @@ if IN_COLAB:
     os.chdir("/content/ds-202/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("ghilal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("foodbank.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import ghilal as G
+import foodbank as G
 
 G.check(sys.version_info >= (3, 11), f"Python {sys.version.split()[0]} (3.11 or later is needed)")
 
@@ -73,9 +73,9 @@ finally:
 # %% [markdown]
 # ## Arabic text
 #
-# The line below must show an Arabic name, readable, written right to left. If it shows question marks or
+# The line below must show Arabic text, readable, written right to left. If it shows question marks or
 # boxes in a terminal, set `PYTHONIOENCODING=utf-8`; notebooks need nothing.
 
 # %%
-print("شبكة غِلال لبنوك الطعام · Ghilal Food Bank Network")
+print("شبكة خيرية لبنوك الطعام · a charity food bank network")
 print("\nAll lines above start with ✅: you are ready for Day 1.")

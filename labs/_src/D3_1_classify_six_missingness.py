@@ -9,7 +9,7 @@
 # - **MAR**, missing at random *given what is recorded*: the blank depends on fields you can see (a branch, a date).
 # - **MNAR**, missing not at random: the blank depends on the missing value itself.
 #
-# You collect evidence for six gaps in the sources of Ghilal Food Bank Network, classify each, and say in which
+# You collect evidence for six gaps in the sources of a charity food bank network (the case organisation), classify each, and say in which
 # direction it pushes one named statistic. This is the evidence of outcome LO1: five of six correct.
 #
 # **AI-off.** The classification is a judgment from evidence; make it yourself.
@@ -36,12 +36,12 @@ if IN_COLAB:
     os.chdir("/content/ds-202/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("ghilal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("foodbank.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import ghilal as G
+import foodbank as G
 import build_dataset as B   # the reference build: its steps prepare the logs for this lab
 
 h = G.households_q3()

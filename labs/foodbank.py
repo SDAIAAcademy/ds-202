@@ -1,6 +1,6 @@
-"""Shared helpers of the DS-202 labs (case: Ghilal Food Bank Network).
+"""Shared helpers of the DS-202 labs (case: a charity food bank network).
 
-    import ghilal as G
+    import foodbank as G
     G.registry_text()        # the register extract, decoded line by line, every column as text
     G.registry()             # the same as a table `registrations` in an in-memory DuckDB database
     G.logs_raw()             # the 14 branch log files, every column as text, 210,000 rows
@@ -32,7 +32,7 @@ DATA = LABS / "data"
 RAW = DATA / "raw"
 DOCS = DATA / "docs"
 REF = DATA / "reference"
-QUICK = os.environ.get("GH_QUICK", "") not in ("", "0")
+QUICK = os.environ.get("DS202_QUICK", "") not in ("", "0")
 BRANCHES = [f"B{i:02d}" for i in range(1, 15)]
 THRESHOLD_SAR = 1000     # eligible: monthly income per household member at or below this
 STANDARD = 2.0           # the network's service standard: parcels per eligible household per month
@@ -41,7 +41,7 @@ _api = {}
 
 
 def pick(full, quick):
-    """The small value in quick mode (GH_QUICK=1), the full one otherwise."""
+    """The small value in quick mode (DS202_QUICK=1), the full one otherwise."""
     return quick if QUICK else full
 
 
@@ -86,8 +86,8 @@ def reference(name: str):
 
 
 def keep(name: str, value):
-    """Used by the course authors: with GH_WRITE_REF=1 a solution run stores its result as a reference."""
-    if os.environ.get("GH_WRITE_REF", "") in ("", "0"):
+    """Used by the course authors: with DS202_WRITE_REF=1 a solution run stores its result as a reference."""
+    if os.environ.get("DS202_WRITE_REF", "") in ("", "0"):
         return value
     REF.mkdir(parents=True, exist_ok=True)
     (REF / f"{name}.json").write_text(json.dumps(value, ensure_ascii=False, indent=1, default=str) + "\n",

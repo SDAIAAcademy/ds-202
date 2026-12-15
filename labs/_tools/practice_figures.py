@@ -2,7 +2,7 @@
 
     uv run python _tools/practice_figures.py          # from labs/; prints every figure as JSON
 
-Every example is synthetic and set beside the main case of Ghilal Food Bank Network: a stock-movements API with
+Every example is synthetic and set beside the main case, a charity food bank network: a stock-movements API with
 cursors, a nightly ingestion that retries, one matched household with three sources, a phone survey with a
 follow-up of its nonrespondents, a desk question that changed its wording, and a branch scale that was replaced.
 None of them is a lab answer.

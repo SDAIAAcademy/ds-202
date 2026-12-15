@@ -1,10 +1,10 @@
 # Capstone brief: a rebuildable dataset for one question
 
-You work alone. You build, from raw files, the analysis dataset for **one** question of the Ghilal Food Bank Network, in a repository of your own that rebuilds with one command, and you defend it live.
+You work alone. You build, from raw files, the analysis dataset for **one** question of the food bank network (the case organisation), in a repository of your own that rebuilds with one command, and you defend it live.
 
 ## The data
 
-The network's branches in a second city, Madinat Al-Rimal: 14 branches, 28 districts, the first half of 2026. All of it is synthetic. Branch and district codes look like those of the course; the households, the volumes and the faults are different, and no note tells you which branch has which fault.
+The network's branches in a second, fictional city: 14 branches, 28 districts, the first half of 2026. All of it is synthetic. Branch and district codes look like those of the course; the households, the volumes and the faults are different, and no note tells you which branch has which fault.
 
 Make the extract on your own machine (it is not committed, and you do not commit it either):
 

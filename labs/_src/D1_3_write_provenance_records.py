@@ -32,12 +32,12 @@ if IN_COLAB:
     os.chdir("/content/ds-202/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("ghilal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("foodbank.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
-import ghilal as G
+import foodbank as G
 
 print((G.DOCS / "register_notes.md").read_text(encoding="utf-8"))
 
@@ -64,7 +64,7 @@ print((G.DOCS / "register_notes.md").read_text(encoding="utf-8"))
 def register_record() -> dict:
     # BEGIN SOLUTION
     return {
-        "origin": "Registration system of Ghilal Food Bank Network; extract made by appending the 14 branch exports",
+        "origin": "Registration system of the food bank network; extract made by appending the 14 branch exports",
         "owner": "Registration supervisor at head office; extracts approved by the data protection officer",
         "coverage": "One row per registration, 2021-01-03 to 2026-09-28; households that never registered are absent",
         "sharing_basis": "Consent at registration for delivering and planning food support; internal approval "
@@ -108,7 +108,7 @@ print((G.DOCS / "open_population.md").read_text(encoding="utf-8"))
 def open_record() -> dict:
     # BEGIN SOLUTION
     return {
-        "origin": "Open Data Portal of Madinat Al-Sidr Municipality, dataset Population and households by district, 2022",
+        "origin": "Open data portal of the city municipality, dataset Population and households by district, 2022",
         "owner": "The statistics office of the municipality (publisher); our copy is kept by the analyst",
         "coverage": "28 districts as they were in 2022; D29 and D30, established in 2024, are absent",
         "sharing_basis": "Open licence of the portal: free reuse with attribution to the publisher",
