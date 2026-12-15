@@ -74,7 +74,7 @@
     <tr class="hl"><td>4</td><td>c4</td><td>346 (2,001 to 2,346)</td><td>null</td></tr>
   </table>
   <div class="callout warn mt frag"><b>No.</b> The end check passes and the keys are unique, but request 4 sent <code>c4</code> where the answer before returned <code>c3</code>. Ids 1,501 to 2,000 were never asked for: 1,846 received of 2,346.</div>
-  <aside class="notes"><p>A parallel example, not the run of Lab 2.1: the same stock-movements API on another night, read by a client with a fault. Give the room a minute with the four checks before the reveal. The cause: request 4 timed out after the service had answered for <code>c3</code>; the client kept the next cursor of that answer, <code>c4</code>, and dropped its records. The next slide is about retries. Figures from labs/_tools/practice_figures.py (cursor_paging).</p></aside>
+  <aside class="notes"><p>A parallel example, not the run of Lab 2.1: the same stock-movements API on another night, read by a client with a fault. Give the room a minute with the four checks. Press: the answer. The cause: request 4 timed out after the service had answered for <code>c3</code>; the client kept the next cursor of that answer, <code>c4</code>, and dropped its records. The next slide is about retries. Figures from labs/_tools/practice_figures.py (cursor_paging).</p></aside>
 </section>
 
 <section class="slide" id="retry-backoff" data-lo="LO3">
