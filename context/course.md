@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.3.0"
+version: "2027.3.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -15,7 +15,7 @@ Turn four raw sources into an analysis dataset that rebuilds with one command, w
 Participants assemble an analysis dataset for a fictional food bank network from four sources: registrations with personal data, branch logs, a donations API and open population data. They record provenance, licences and the lawful basis of outside data, prove a paged extract complete, parse files written with different conventions, match records without a key and build golden records by survivorship rules, write validation rules that rerun on every build, load increments that can run twice, and measure how missing data and measurement error move a headline estimate. Personal data are minimised and pseudonymised, and the dataset rebuilds from raw sources with one command.
 
 - **Audience:** Practitioners. Graduates and early-career analysts who have completed the FN courses or passed the placement test, and analysts moving into data science.
-- **Prerequisites:** FN-101 Python for Data and AI Work; FN-104 SQL and Data Wrangling; FN-106 Responsible Data and AI Practice in the Kingdom; Writes SQL joins and group-by queries without assistance; Setup: a laptop CPU with uv, or Google Colab. No key, account or model is needed. Run 00_setup_check and the two-hour pre-work notebook before Day 1; see labs/README.md.
+- **Prerequisites:** FN-101 Python for Data and AI Work; FN-104 SQL and Data Wrangling; FN-106 Responsible Data and AI Practice in the Kingdom; DS-201 Statistical Inference by Simulation; Writes SQL joins and group-by queries without assistance; Setup: a laptop CPU with uv, or Google Colab. No key, account or model is needed. Run 00_setup_check and the two-hour pre-work notebook before Day 1; see labs/README.md.
 - **Case study:** A charity food bank network: The case organisation is a fictional charity food bank network (شبكة خيرية لبنوك الطعام) with 14 branches serving the 30 districts of a fictional city. Its programmes director asks how many parcels an eligible household received per month in each district in the third quarter of 2026; participants assemble the answer from 40,000 registrations with personal data, 210,000 branch log rows, a local donations API and an open district population table. Day 2 and day 4 add a stock API with a page cap, intake forms from three collection systems, call-centre and home-visit records, and weekly delivery files with a register change feed. All data is synthetic and generated with a fixed seed, with planted encoding faults, duplicate and mistyped keys, amounts written three ways, gaps, unit errors, repeated weekly files and missing household sizes that the labs find.
 
 ## Outcomes

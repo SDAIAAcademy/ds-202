@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.3.0"
+version: "2027.3.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-202/index.html"
@@ -170,6 +170,7 @@ A rebuildable dataset for one of three synthetic questions, in a public reposito
 - FN-101 Python for Data and AI Work
 - FN-104 SQL and Data Wrangling
 - FN-106 Responsible Data and AI Practice in the Kingdom
+- DS-201 Statistical Inference by Simulation
 - Writes SQL joins and group-by queries without assistance
 - Setup: a laptop CPU with uv, or Google Colab. No key, account or model is needed. Run 00_setup_check and the two-hour pre-work notebook before Day 1; see labs/README.md.
 
@@ -216,4 +217,4 @@ A rebuildable dataset for one of three synthetic questions, in a public reposito
 
 SDAIA Academy · Data Science Track · Data Acquisition, Preparation and Quality
 
-Course version 2027.3.0 · engine 1.0.5 · built 2026-12-15 · commit be899e6
+Course version 2027.3.1 · engine 1.0.6 · built 2026-12-15 · commit b674f02
