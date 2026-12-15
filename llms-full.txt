@@ -159,7 +159,7 @@ Lab 1.1 · 25 min
 
 Take the question of the programmes director apart, list the variables it needs with one source field for each, write down the fields you will not take and the gaps no source fills.
 
-[D1_1_list_variables_question.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_1_list_variables_question.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_1_list_variables_question.ipynb)
 
 - [ ] Take the question apart (5 min)
 - [ ] The fields the question needs (10 min)
@@ -269,7 +269,7 @@ Lab 1.2 · 25 min
 
 Load the 14 branch log files whatever their encoding, page through the donations API until it ends and reconcile with its total, query the register in SQL, and write a source inventory.
 
-[D1_2_load_logs_page.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_2_load_logs_page.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_2_load_logs_page.ipynb)
 
 - [ ] Load the 14 log files, whatever their encoding (7 min)
 - [ ] Page through the donations API and reconcile with its total (8 min)
@@ -394,7 +394,7 @@ Lab 1.3 · 25 min
 
 Write the provenance records of the register and of the open district table from their source notes, repair a weak record with the reviewer checklist, and assemble the provenance file of the project.
 
-[D1_3_write_provenance_records.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_3_write_provenance_records.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_3_write_provenance_records.ipynb)
 
 - [ ] The record of the register (9 min)
 - [ ] The record of the open district table (7 min)
@@ -494,7 +494,7 @@ Lab 1.4 · 25 min
 
 Count registered households per district in SQL, join them to the open table with a full outer join, compute coverage ratios, flag the under-covered districts and choose the sentences that go under the headline.
 
-[D1_4_compare_registrations_open.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_4_compare_registrations_open.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_4_compare_registrations_open.ipynb)
 
 - [ ] Registered households per district, in SQL (5 min)
 - [ ] Join to the open table and find what does not match (7 min)
@@ -657,7 +657,7 @@ Lab 2.1 · 25 min
 
 Chain the cursors of a simulated stock-movements API and prove each window complete, write a retry policy with backoff, jitter and Retry-After, split a quarter that the service caps, and stop with an alert for a person when retries run out.
 
-[D2_1_page_api_complete.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_page_api_complete.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_page_api_complete.ipynb)
 
 - [ ] Chain the cursors and run the four checks (6 min)
 - [ ] A retry policy: what to retry, how long to wait, when to stop (7 min)
@@ -784,7 +784,7 @@ Lab 2.2 · 25 min
 
 Read 1,300 intake forms from three collection systems, set aside the rows an unquoted comma broke, parse incomes written with different separators, currency text and Arabic-Indic digits, keep form numbers and phones as text, and write a parse log that adds up.
 
-[D2_2_parse_intake_forms.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_parse_intake_forms.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_parse_intake_forms.ipynb)
 
 - [ ] Count the fields of every line; set aside the lines a comma broke (6 min)
 - [ ] Parse amounts per system (8 min)
@@ -872,7 +872,7 @@ Lab 2.3 · 25 min
 
 Match 300 walk-in records to the register of two branches by normalised name, measure false and missed matches on staff-labelled pairs at three thresholds, add the phone as a second field, and choose the rule to run.
 
-[D2_3_match_300_records.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_3_match_300_records.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_3_match_300_records.ipynb)
 
 - [ ] Normalise and block (5 min)
 - [ ] Score the candidate pairs (6 min)
@@ -985,7 +985,7 @@ Lab 2.4 · 25 min
 
 Stack the register, call-centre updates and home visits of 900 households, measure two whole-row rules, write survivorship rules field by field, and keep the source and date of every value in a survivorship log that does not depend on the order of the input.
 
-[D2_4_build_golden_records.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_build_golden_records.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_build_golden_records.ipynb)
 
 - [ ] Stack the records and find the conflicts (5 min)
 - [ ] Two whole-row rules (5 min)
@@ -1161,7 +1161,7 @@ Lab 3.1 · 25 min
 
 Tabulate where household sizes are missing, read the audit of home visits, inspect three more gaps in the logs and the API, then classify the six patterns by mechanism and give the direction of bias for each.
 
-[D3_1_classify_six_missingness.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_1_classify_six_missingness.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_1_classify_six_missingness.ipynb)
 
 - [ ] Where household sizes are missing (7 min)
 - [ ] What the audit shows (5 min)
@@ -1252,7 +1252,7 @@ Lab 3.2 · 25 min
 
 Estimate parcels per eligible household with complete cases, with the median size and with the median of similar households, and compare the three overall and by district.
 
-[D3_2_estimate_parcels_per.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_2_estimate_parcels_per.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_2_estimate_parcels_per.ipynb)
 
 - [ ] The complete-case estimate (5 min)
 - [ ] Impute the median (5 min)
@@ -1344,7 +1344,7 @@ Lab 3.3 · 25 min
 
 Bound the estimate under best-case and worst-case assumptions about the households with no size, narrow it to a plausible range by shifting the imputed sizes, see which districts change side of the standard, and recommend an estimate.
 
-[D3_3_bound_estimate_under.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_3_bound_estimate_under.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_3_bound_estimate_under.ipynb)
 
 - [ ] The logical bounds (7 min)
 - [ ] A plausible range: shift the imputed sizes (8 min)
@@ -1479,7 +1479,7 @@ Lab 3.4 · 25 min
 
 Measure the reporting error of household size in the audit, simulate random error and over-reporting near the eligibility line, and measure the shift of the headline under each.
 
-[D3_4_simulate_self_report.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_4_simulate_self_report.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_4_simulate_self_report.ipynb)
 
 - [ ] Measure the reporting error in the audit (6 min)
 - [ ] Simulate random error (7 min)
@@ -1646,7 +1646,7 @@ Lab 4.1 · 25 min
 
 Write type, range, uniqueness and completeness rules for the joined table from its data dictionary, run them on the clean build, and watch each fail on a copy you break.
 
-[D4_1_write_type_range.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_1_write_type_range.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_1_write_type_range.ipynb)
 
 - [ ] Types and completeness from the dictionary (7 min)
 - [ ] Range and validity rules (6 min)
@@ -1756,7 +1756,7 @@ Lab 4.2 · 25 min
 
 Run the column rules on a corrupted October batch, add two cross-field rules and one cross-source rule that catch what they miss, and write a failure report that says which branch must fix what.
 
-[D4_2_add_three_consistency.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_2_add_three_consistency.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_2_add_three_consistency.ipynb)
 
 - [ ] Run the column rules on the corrupted batch (5 min)
 - [ ] Two rules across fields (8 min)
@@ -1855,7 +1855,7 @@ Lab 4.3 · 25 min
 
 Load weekly branch files by appending and by overwriting each branch-week partition, compare fingerprints across re-runs, apply the register's change feed in order from a watermark, and show what a copy of the rows updated since a date misses.
 
-[D4_3_load_batches_idempotent.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_load_batches_idempotent.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_load_batches_idempotent.ipynb)
 
 - [ ] An append load, run twice (4 min)
 - [ ] Overwrite by partition: branch and week (8 min)
@@ -1981,7 +1981,7 @@ Lab 4.4 · 25 min
 
 Run the reference build with one command, draft the quality report from its outputs and from the findings of the four days, decide which outputs may leave the analysis environment, and choose your capstone question.
 
-[D4_4_draft_quality_report.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_4_draft_quality_report.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_4_draft_quality_report.ipynb)
 
 - [ ] Rebuild from the raw sources with one command (5 min)
 - [ ] Draft the report from the build outputs (10 min)

@@ -149,7 +149,7 @@ Lab 2.1 · 25 min
 
 Chain the cursors of a simulated stock-movements API and prove each window complete, write a retry policy with backoff, jitter and Retry-After, split a quarter that the service caps, and stop with an alert for a person when retries run out.
 
-[D2_1_page_api_complete.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_page_api_complete.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_page_api_complete.ipynb)
 
 - [ ] Chain the cursors and run the four checks (6 min)
 - [ ] A retry policy: what to retry, how long to wait, when to stop (7 min)
@@ -276,7 +276,7 @@ Lab 2.2 · 25 min
 
 Read 1,300 intake forms from three collection systems, set aside the rows an unquoted comma broke, parse incomes written with different separators, currency text and Arabic-Indic digits, keep form numbers and phones as text, and write a parse log that adds up.
 
-[D2_2_parse_intake_forms.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_parse_intake_forms.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_parse_intake_forms.ipynb)
 
 - [ ] Count the fields of every line; set aside the lines a comma broke (6 min)
 - [ ] Parse amounts per system (8 min)
@@ -364,7 +364,7 @@ Lab 2.3 · 25 min
 
 Match 300 walk-in records to the register of two branches by normalised name, measure false and missed matches on staff-labelled pairs at three thresholds, add the phone as a second field, and choose the rule to run.
 
-[D2_3_match_300_records.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_3_match_300_records.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_3_match_300_records.ipynb)
 
 - [ ] Normalise and block (5 min)
 - [ ] Score the candidate pairs (6 min)
@@ -477,7 +477,7 @@ Lab 2.4 · 25 min
 
 Stack the register, call-centre updates and home visits of 900 households, measure two whole-row rules, write survivorship rules field by field, and keep the source and date of every value in a survivorship log that does not depend on the order of the input.
 
-[D2_4_build_golden_records.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_build_golden_records.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_build_golden_records.ipynb)
 
 - [ ] Stack the records and find the conflicts (5 min)
 - [ ] Two whole-row rules (5 min)

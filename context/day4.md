@@ -153,7 +153,7 @@ Lab 4.1 · 25 min
 
 Write type, range, uniqueness and completeness rules for the joined table from its data dictionary, run them on the clean build, and watch each fail on a copy you break.
 
-[D4_1_write_type_range.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_1_write_type_range.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_1_write_type_range.ipynb)
 
 - [ ] Types and completeness from the dictionary (7 min)
 - [ ] Range and validity rules (6 min)
@@ -263,7 +263,7 @@ Lab 4.2 · 25 min
 
 Run the column rules on a corrupted October batch, add two cross-field rules and one cross-source rule that catch what they miss, and write a failure report that says which branch must fix what.
 
-[D4_2_add_three_consistency.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_2_add_three_consistency.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_2_add_three_consistency.ipynb)
 
 - [ ] Run the column rules on the corrupted batch (5 min)
 - [ ] Two rules across fields (8 min)
@@ -362,7 +362,7 @@ Lab 4.3 · 25 min
 
 Load weekly branch files by appending and by overwriting each branch-week partition, compare fingerprints across re-runs, apply the register's change feed in order from a watermark, and show what a copy of the rows updated since a date misses.
 
-[D4_3_load_batches_idempotent.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_load_batches_idempotent.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_load_batches_idempotent.ipynb)
 
 - [ ] An append load, run twice (4 min)
 - [ ] Overwrite by partition: branch and week (8 min)
@@ -488,7 +488,7 @@ Lab 4.4 · 25 min
 
 Run the reference build with one command, draft the quality report from its outputs and from the findings of the four days, decide which outputs may leave the analysis environment, and choose your capstone question.
 
-[D4_4_draft_quality_report.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_4_draft_quality_report.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_4_draft_quality_report.ipynb)
 
 - [ ] Rebuild from the raw sources with one command (5 min)
 - [ ] Draft the report from the build outputs (10 min)

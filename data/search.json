@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T13:12:41Z",
     "version": "2027.3.0",
@@ -114,7 +114,7 @@
       "n": 12,
       "session": 1,
       "title": "The question before the files",
-      "text": "Lab 1.1 · 25 min The question before the files Take the question of the programmes director apart, list the variables it needs with one source field for each, write down the fields you will not take and the gaps no source fills. D1_1_list_variables_question.ipynb Take the question apart 5 min The fields the question needs 10 min The fields you will not take 5 min What no source provides 5 min ✱ Stretch: A second question, and what it adds",
+      "text": "Lab 1.1 · 25 min The question before the files Take the question of the programmes director apart, list the variables it needs with one source field for each, write down the fields you will not take and the gaps no source fills. Open in Colab Take the question apart 5 min The fields the question needs 10 min The fields you will not take 5 min What no source provides 5 min ✱ Stretch: A second question, and what it adds",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -195,7 +195,7 @@
       "n": 21,
       "session": 2,
       "title": "Three ways in",
-      "text": "Lab 1.2 · 25 min Three ways in Load the 14 branch log files whatever their encoding, page through the donations API until it ends and reconcile with its total, query the register in SQL, and write a source inventory. D1_2_load_logs_page.ipynb Load the 14 log files, whatever their encoding 7 min Page through the donations API and reconcile with its total 8 min Query the register in SQL 6 min The source inventory 4 min ✱ Stretch: Does a smaller page size change what arrives?",
+      "text": "Lab 1.2 · 25 min Three ways in Load the 14 branch log files whatever their encoding, page through the donations API until it ends and reconcile with its total, query the register in SQL, and write a source inventory. Open in Colab Load the 14 log files, whatever their encoding 7 min Page through the donations API and reconcile with its total 8 min Query the register in SQL 6 min The source inventory 4 min ✱ Stretch: Does a smaller page size change what arrives?",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -294,7 +294,7 @@
       "n": 32,
       "session": 3,
       "title": "Two provenance records",
-      "text": "Lab 1.3 · 25 min Two provenance records Write the provenance records of the register and of the open district table from their source notes, repair a weak record with the reviewer checklist, and assemble the provenance file of the project. D1_3_write_provenance_records.ipynb The record of the register 9 min The record of the open district table 7 min Run the checklist and repair a weak record 5 min Assemble provenance.json 4 min ✱ Stretch: A record for the audit file",
+      "text": "Lab 1.3 · 25 min Two provenance records Write the provenance records of the register and of the open district table from their source notes, repair a weak record with the reviewer checklist, and assemble the provenance file of the project. Open in Colab The record of the register 9 min The record of the open district table 7 min Run the checklist and repair a weak record 5 min Assemble provenance.json 4 min ✱ Stretch: A record for the audit file",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -375,7 +375,7 @@
       "n": 41,
       "session": 4,
       "title": "Who is not in the register",
-      "text": "Lab 1.4 · 25 min Who is not in the register Count registered households per district in SQL, join them to the open table with a full outer join, compute coverage ratios, flag the under-covered districts and choose the sentences that go under the headline. D1_4_compare_registrations_open.ipynb Registered households per district, in SQL 5 min Join to the open table and find what does not match 7 min Coverage ratios and flags 8 min The coverage note 5 min ✱ Stretch: A second frame: all households",
+      "text": "Lab 1.4 · 25 min Who is not in the register Count registered households per district in SQL, join them to the open table with a full outer join, compute coverage ratios, flag the under-covered districts and choose the sentences that go under the headline. Open in Colab Registered households per district, in SQL 5 min Join to the open table and find what does not match 7 min Coverage ratios and flags 8 min The coverage note 5 min ✱ Stretch: A second frame: all households",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -501,7 +501,7 @@
       "n": 12,
       "session": 1,
       "title": "A complete extract, or a loud failure",
-      "text": "Lab 2.1 · 25 min A complete extract, or a loud failure Chain the cursors of a simulated stock-movements API and prove each window complete, write a retry policy with backoff, jitter and Retry-After, split a quarter that the service caps, and stop with an alert for a person when retries run out. D2_1_page_api_complete.ipynb Chain the cursors and run the four checks 6 min A retry policy: what to retry, how long to wait, when to stop 7 min Find the cap and split the window 6 min The extraction log, and a night that must fail loudly 6 min ✱ Stretch: Retry-After against your own wait",
+      "text": "Lab 2.1 · 25 min A complete extract, or a loud failure Chain the cursors of a simulated stock-movements API and prove each window complete, write a retry policy with backoff, jitter and Retry-After, split a quarter that the service caps, and stop with an alert for a person when retries run out. Open in Colab Chain the cursors and run the four checks 6 min A retry policy: what to retry, how long to wait, when to stop 7 min Find the cap and split the window 6 min The extraction log, and a night that must fail loudly 6 min ✱ Stretch: Retry-After against your own wait",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -591,7 +591,7 @@
       "n": 22,
       "session": 2,
       "title": "1,300 forms, every value accounted for",
-      "text": "Lab 2.2 · 25 min 1,300 forms, every value accounted for Read 1,300 intake forms from three collection systems, set aside the rows an unquoted comma broke, parse incomes written with different separators, currency text and Arabic-Indic digits, keep form numbers and phones as text, and write a parse log that adds up. D2_2_parse_intake_forms.ipynb Count the fields of every line; set aside the lines a comma broke 6 min Parse amounts per system 8 min Keys stay text 5 min The parse log 6 min ✱ Stretch: Repair the lines whose extra comma is in the note",
+      "text": "Lab 2.2 · 25 min 1,300 forms, every value accounted for Read 1,300 intake forms from three collection systems, set aside the rows an unquoted comma broke, parse incomes written with different separators, currency text and Arabic-Indic digits, keep form numbers and phones as text, and write a parse log that adds up. Open in Colab Count the fields of every line; set aside the lines a comma broke 6 min Parse amounts per system 8 min Keys stay text 5 min The parse log 6 min ✱ Stretch: Repair the lines whose extra comma is in the note",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -663,7 +663,7 @@
       "n": 30,
       "session": 3,
       "title": "300 records without a key",
-      "text": "Lab 2.3 · 25 min 300 records without a key Match 300 walk-in records to the register of two branches by normalised name, measure false and missed matches on staff-labelled pairs at three thresholds, add the phone as a second field, and choose the rule to run. D2_3_match_300_records.ipynb Normalise and block 5 min Score the candidate pairs 6 min False matches at three thresholds 7 min Add the phone, measure again, choose 7 min ✱ Stretch: The review queue",
+      "text": "Lab 2.3 · 25 min 300 records without a key Match 300 walk-in records to the register of two branches by normalised name, measure false and missed matches on staff-labelled pairs at three thresholds, add the phone as a second field, and choose the rule to run. Open in Colab Normalise and block 5 min Score the candidate pairs 6 min False matches at three thresholds 7 min Add the phone, measure again, choose 7 min ✱ Stretch: The review queue",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -744,7 +744,7 @@
       "n": 39,
       "session": 4,
       "title": "One record per household, and the reason for every value",
-      "text": "Lab 2.4 · 25 min One record per household, and the reason for every value Stack the register, call-centre updates and home visits of 900 households, measure two whole-row rules, write survivorship rules field by field, and keep the source and date of every value in a survivorship log that does not depend on the order of the input. D2_4_build_golden_records.ipynb Stack the records and find the conflicts 5 min Two whole-row rules 5 min Field by field: source rank or recency 9 min Lineage, the survivorship log, and the same table twice 6 min ✱ Stretch: A phone too old to trust",
+      "text": "Lab 2.4 · 25 min One record per household, and the reason for every value Stack the register, call-centre updates and home visits of 900 households, measure two whole-row rules, write survivorship rules field by field, and keep the source and date of every value in a survivorship log that does not depend on the order of the input. Open in Colab Stack the records and find the conflicts 5 min Two whole-row rules 5 min Field by field: source rank or recency 9 min Lineage, the survivorship log, and the same table twice 6 min ✱ Stretch: A phone too old to trust",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -888,7 +888,7 @@
       "n": 14,
       "session": 1,
       "title": "Six gaps, six mechanisms",
-      "text": "Lab 3.1 · 25 min Six gaps, six mechanisms Tabulate where household sizes are missing, read the audit of home visits, inspect three more gaps in the logs and the API, then classify the six patterns by mechanism and give the direction of bias for each. D3_1_classify_six_missingness.ipynb Where household sizes are missing 7 min What the audit shows 5 min Three gaps in the logs and the API 6 min Classify the six and give the direction of bias 7 min ✱ Stretch: Why no test on the observed data can rule out the third mechanism",
+      "text": "Lab 3.1 · 25 min Six gaps, six mechanisms Tabulate where household sizes are missing, read the audit of home visits, inspect three more gaps in the logs and the API, then classify the six patterns by mechanism and give the direction of bias for each. Open in Colab Where household sizes are missing 7 min What the audit shows 5 min Three gaps in the logs and the API 6 min Classify the six and give the direction of bias 7 min ✱ Stretch: Why no test on the observed data can rule out the third mechanism",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -960,7 +960,7 @@
       "n": 22,
       "session": 2,
       "title": "Three estimates of one number",
-      "text": "Lab 3.2 · 25 min Three estimates of one number Estimate parcels per eligible household with complete cases, with the median size and with the median of similar households, and compare the three overall and by district. D3_2_estimate_parcels_per.ipynb The complete-case estimate 5 min Impute the median 5 min Impute within groups 8 min The comparison table, overall and by district 7 min ✱ Stretch: Draw a donor at random, twenty times",
+      "text": "Lab 3.2 · 25 min Three estimates of one number Estimate parcels per eligible household with complete cases, with the median size and with the median of similar households, and compare the three overall and by district. Open in Colab The complete-case estimate 5 min Impute the median 5 min Impute within groups 8 min The comparison table, overall and by district 7 min ✱ Stretch: Draw a donor at random, twenty times",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1032,7 +1032,7 @@
       "n": 30,
       "session": 3,
       "title": "How far could it move?",
-      "text": "Lab 3.3 · 25 min How far could it move? Bound the estimate under best-case and worst-case assumptions about the households with no size, narrow it to a plausible range by shifting the imputed sizes, see which districts change side of the standard, and recommend an estimate. D3_3_bound_estimate_under.ipynb The logical bounds 7 min A plausible range: shift the imputed sizes 8 min Which districts change side of the standard 5 min Recommend an estimate, with its reason 5 min ✱ Stretch: The tipping point of one district",
+      "text": "Lab 3.3 · 25 min How far could it move? Bound the estimate under best-case and worst-case assumptions about the households with no size, narrow it to a plausible range by shifting the imputed sizes, see which districts change side of the standard, and recommend an estimate. Open in Colab The logical bounds 7 min A plausible range: shift the imputed sizes 8 min Which districts change side of the standard 5 min Recommend an estimate, with its reason 5 min ✱ Stretch: The tipping point of one district",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1131,7 +1131,7 @@
       "n": 41,
       "session": 4,
       "title": "When the answer itself is wrong",
-      "text": "Lab 3.4 · 25 min When the answer itself is wrong Measure the reporting error of household size in the audit, simulate random error and over-reporting near the eligibility line, and measure the shift of the headline under each. D3_4_simulate_self_report.ipynb Measure the reporting error in the audit 6 min Simulate random error 7 min Simulate over-reporting near the line 7 min The shift table and a proxy 5 min ✱ Stretch: How large an audit to see a 2% error rate?",
+      "text": "Lab 3.4 · 25 min When the answer itself is wrong Measure the reporting error of household size in the audit, simulate random error and over-reporting near the eligibility line, and measure the shift of the headline under each. Open in Colab Measure the reporting error in the audit 6 min Simulate random error 7 min Simulate over-reporting near the line 7 min The shift table and a proxy 5 min ✱ Stretch: How large an audit to see a 2% error rate?",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1257,7 +1257,7 @@
       "n": 12,
       "session": 1,
       "title": "Rules for the joined table",
-      "text": "Lab 4.1 · 25 min Rules for the joined table Write type, range, uniqueness and completeness rules for the joined table from its data dictionary, run them on the clean build, and watch each fail on a copy you break. D4_1_write_type_range.ipynb Types and completeness from the dictionary 7 min Range and validity rules 6 min Uniqueness 4 min Run on the clean build and on a broken copy 8 min ✱ Stretch: Which rules stop the build and which only warn?",
+      "text": "Lab 4.1 · 25 min Rules for the joined table Write type, range, uniqueness and completeness rules for the joined table from its data dictionary, run them on the clean build, and watch each fail on a copy you break. Open in Colab Types and completeness from the dictionary 7 min Range and validity rules 6 min Uniqueness 4 min Run on the clean build and on a broken copy 8 min ✱ Stretch: Which rules stop the build and which only warn?",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1329,7 +1329,7 @@
       "n": 20,
       "session": 2,
       "title": "Three rules across fields and sources",
-      "text": "Lab 4.2 · 25 min Three rules across fields and sources Run the column rules on a corrupted October batch, add two cross-field rules and one cross-source rule that catch what they miss, and write a failure report that says which branch must fix what. D4_2_add_three_consistency.ipynb Run the column rules on the corrupted batch 5 min Two rules across fields 8 min One rule across sources 7 min A failure report a branch can act on 5 min ✱ Stretch: Reject the batch or quarantine the rows?",
+      "text": "Lab 4.2 · 25 min Three rules across fields and sources Run the column rules on a corrupted October batch, add two cross-field rules and one cross-source rule that catch what they miss, and write a failure report that says which branch must fix what. Open in Colab Run the column rules on the corrupted batch 5 min Two rules across fields 8 min One rule across sources 7 min A failure report a branch can act on 5 min ✱ Stretch: Reject the batch or quarantine the rows?",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1401,7 +1401,7 @@
       "n": 28,
       "session": 3,
       "title": "Load it twice, get the same table",
-      "text": "Lab 4.3 · 25 min Load it twice, get the same table Load weekly branch files by appending and by overwriting each branch-week partition, compare fingerprints across re-runs, apply the register's change feed in order from a watermark, and show what a copy of the rows updated since a date misses. D4_3_load_batches_idempotent.ipynb An append load, run twice 4 min Overwrite by partition: branch and week 8 min Apply the change feed in order, with a watermark 8 min The load log, and what an \"updated since\" copy misses 5 min ✱ Stretch: Merge on the key instead of overwriting the partition",
+      "text": "Lab 4.3 · 25 min Load it twice, get the same table Load weekly branch files by appending and by overwriting each branch-week partition, compare fingerprints across re-runs, apply the register's change feed in order from a watermark, and show what a copy of the rows updated since a date misses. Open in Colab An append load, run twice 4 min Overwrite by partition: branch and week 8 min Apply the change feed in order, with a watermark 8 min The load log, and what an \"updated since\" copy misses 5 min ✱ Stretch: Merge on the key instead of overwriting the partition",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1491,7 +1491,7 @@
       "n": 38,
       "session": 4,
       "title": "The quality report",
-      "text": "Lab 4.4 · 25 min The quality report Run the reference build with one command, draft the quality report from its outputs and from the findings of the four days, decide which outputs may leave the analysis environment, and choose your capstone question. D4_4_draft_quality_report.ipynb Rebuild from the raw sources with one command 5 min Draft the report from the build outputs 10 min What may leave the analysis environment 5 min Choose your capstone question 5 min ✱ Stretch: Corrupt one input file and rebuild",
+      "text": "Lab 4.4 · 25 min The quality report Run the reference build with one command, draft the quality report from its outputs and from the findings of the four days, decide which outputs may leave the analysis environment, and choose your capstone question. Open in Colab Rebuild from the raw sources with one command 5 min Draft the report from the build outputs 10 min What may leave the analysis environment 5 min Choose your capstone question 5 min ✱ Stretch: Corrupt one input file and rebuild",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

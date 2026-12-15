@@ -143,7 +143,7 @@ Lab 1.1 · 25 min
 
 Take the question of the programmes director apart, list the variables it needs with one source field for each, write down the fields you will not take and the gaps no source fills.
 
-[D1_1_list_variables_question.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_1_list_variables_question.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_1_list_variables_question.ipynb)
 
 - [ ] Take the question apart (5 min)
 - [ ] The fields the question needs (10 min)
@@ -253,7 +253,7 @@ Lab 1.2 · 25 min
 
 Load the 14 branch log files whatever their encoding, page through the donations API until it ends and reconcile with its total, query the register in SQL, and write a source inventory.
 
-[D1_2_load_logs_page.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_2_load_logs_page.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_2_load_logs_page.ipynb)
 
 - [ ] Load the 14 log files, whatever their encoding (7 min)
 - [ ] Page through the donations API and reconcile with its total (8 min)
@@ -378,7 +378,7 @@ Lab 1.3 · 25 min
 
 Write the provenance records of the register and of the open district table from their source notes, repair a weak record with the reviewer checklist, and assemble the provenance file of the project.
 
-[D1_3_write_provenance_records.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_3_write_provenance_records.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_3_write_provenance_records.ipynb)
 
 - [ ] The record of the register (9 min)
 - [ ] The record of the open district table (7 min)
@@ -478,7 +478,7 @@ Lab 1.4 · 25 min
 
 Count registered households per district in SQL, join them to the open table with a full outer join, compute coverage ratios, flag the under-covered districts and choose the sentences that go under the headline.
 
-[D1_4_compare_registrations_open.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_4_compare_registrations_open.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_4_compare_registrations_open.ipynb)
 
 - [ ] Registered households per district, in SQL (5 min)
 - [ ] Join to the open table and find what does not match (7 min)
