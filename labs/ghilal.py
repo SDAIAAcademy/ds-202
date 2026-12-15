@@ -6,11 +6,13 @@
     G.logs_raw()             # the 14 branch log files, every column as text, 210,000 rows
     G.population()           # the open district table of 2022
     G.start_api()            # the local donations API; returns its base address. G.stop_api() ends it
+    G.stock_api()            # the stock-movements API of Lab 2.1, simulated in Python (stock_api.py)
     G.households_q3()        # reference state of Day 3: one row per household of the target population
     G.joined_q3()            # reference state of Day 4: one row per Q3 handout, joined to its household
     G.check(cond, "message") # prints a pass or a fail mark, never stops the notebook
     G.reference("name")      # a supplied reference result, for the safety-net cells
     G.lab_dir("D2_2")        # artifacts/<lab>/: where a lab writes its own files
+    G.fingerprint(df)        # one hash of a table's content, whatever the order of its rows
 """
 
 from __future__ import annotations
@@ -117,7 +119,7 @@ def decode_line(b: bytes) -> tuple[str, str]:
 
 
 def registry_text():
-    """The register extract as a table of text columns. Lines are decoded one by one (Lab 2.1 opens this up)."""
+    """The register extract as a table of text columns. Lines are decoded one by one: UTF-8 first, then Windows-1256."""
     import pandas as pd
     text = "\n".join(decode_line(b)[0] for b in registry_bytes())
     return pd.read_csv(io.StringIO(text), dtype=str, keep_default_na=False)
@@ -231,6 +233,39 @@ def get_json(url: str, retries: int = 3, wait: float = 0.2):
             if e.code != 503 or attempt == retries:
                 raise
             time.sleep(wait * (attempt + 1))
+
+
+def stock_api(outage: bool = False):
+    """The stock-movements API of Lab 2.1: pages, a cursor, a cap per window, and faults (see stock_api.py)."""
+    import stock_api
+    return stock_api.StockAPI(outage=outage)
+
+
+def fingerprint(df) -> str:
+    """A short hash of a table's content: the same rows give the same value in any order (Labs 2.4 and 4.3)."""
+    import hashlib
+    lines = sorted(df.astype(str).apply(lambda r: "\x1f".join(r), axis=1)) if len(df) else []
+    h = hashlib.sha256(("\x1e".join(list(df.columns) + lines)).encode("utf-8"))
+    return h.hexdigest()[:12]
+
+
+def survive_reference(long, rules: dict):
+    """The reference survivorship step of Lab 2.4: per field, the winning value with its source and date.
+    rules[field] is ("recency", None) or ("rank", [sources in order]); ties go to the later date, then the source name."""
+    import pandas as pd
+    out = pd.DataFrame({"household_id": sorted(long.household_id.unique())})
+    for f, (kind, order) in rules.items():
+        x = long[long.field == f].copy()
+        if kind == "rank":
+            x = x[x.source.isin(order)]
+            x["r"] = x.source.map({s: i for i, s in enumerate(order)})
+        else:
+            x["r"] = 0
+        x = x.sort_values(["household_id", "r", "recorded_on", "source", "value"], ascending=[True, True, False, True, True])
+        win = x.groupby("household_id").head(1).set_index("household_id")
+        for col, src in ((f, "value"), (f + "_source", "source"), (f + "_date", "recorded_on")):
+            out[col] = out.household_id.map(win[src])
+    return out
 
 
 # ---- provenance ------------------------------------------------------------------------------------------------

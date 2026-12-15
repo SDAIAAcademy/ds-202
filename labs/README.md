@@ -25,13 +25,15 @@ Run `00_setup_check.ipynb` once, then work through `00_prework.ipynb` (about two
 
 | Path | What it is |
 |---|---|
-| `data/raw/` | the four sources as they arrived: the register extract, 14 branch logs, the donations file behind the API, the open district table; and the batches of Day 4 |
+| `data/raw/` | the four sources as they arrived: the register extract, 14 branch logs, the donations file behind the API, the open district table; the batches of Day 4; and the extracts of Labs 2.1, 2.2, 2.4 and 4.3 (`stock/`, `intake/`, `golden/`, `deliveries/`) |
 | `data/docs/` | the source notes, the field catalogue and the data dictionary |
 | `data/reference/` | reference states and reference results: each lab can start from here |
 | `ghilal.py` | the helper every notebook imports as `G`: paths, loaders, the check function, the local API |
 | `donations_api.py` | the donations API, served on your own machine by `G.start_api()` |
+| `stock_api.py` | the stock-movements API of Lab 2.1, simulated inside Python by `G.stock_api()`: no server, no real waiting |
 | `build_dataset.py` | the reference build: `uv run python build_dataset.py` turns `data/raw/` into `artifacts/build/` |
 | `prepare_data.py` | the generator of the synthetic data (fixed seed); `--capstone` writes the capstone extract |
+| `prepare_extracts.py` | the generator of the extracts of Labs 2.1, 2.2, 2.4 and 4.3 (fixed seeds); it leaves the four sources untouched |
 | `capstone/README.md` | the capstone brief |
 | `solutions/` | the solved notebooks, and reference figures for the capstone assessor |
 | `artifacts/` | what your runs write; not committed |
@@ -40,7 +42,7 @@ Run `00_setup_check.ipynb` once, then work through `00_prework.ipynb` (about two
 
 | Environment variable | Default | Effect |
 |---|---|---|
-| `GH_QUICK` | unset | `1` shrinks the long cells (simulations, the enumeration of Lab 4.3) for a fast run |
+| `GH_QUICK` | unset | `1` shrinks the long cells (the simulations of Day 3) for a fast run |
 | `GHILAL_KEY` | a teaching key, plainly not a secret | the key of the pseudonyms in `build_dataset.py`; set your own in the capstone |
 
 ## Notebooks
@@ -53,17 +55,17 @@ Run `00_setup_check.ipynb` once, then work through `00_prework.ipynb` (about two
 | Day 1 | Session 2 · Files, APIs and databases | [`D1_2_load_logs_page.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_2_load_logs_page.ipynb) |
 | Day 1 | Session 3 · Provenance and sharing basis | [`D1_3_write_provenance_records.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_3_write_provenance_records.ipynb) |
 | Day 1 | Session 4 · Coverage and sampling frames | [`D1_4_compare_registrations_open.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_4_compare_registrations_open.ipynb) |
-| Day 2 | Session 1 · Encodings and Arabic text | [`D2_1_repair_mixed_encodings.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_repair_mixed_encodings.ipynb) |
-| Day 2 | Session 2 · Keys and cardinality | [`D2_2_join_logs_registrations.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_join_logs_registrations.ipynb) |
+| Day 2 | Session 1 · Paginated APIs, retries and complete extracts | [`D2_1_page_api_complete.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_page_api_complete.ipynb) |
+| Day 2 | Session 2 · Parsing traps: quoted commas, separators and leading zeros | [`D2_2_parse_intake_forms.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_parse_intake_forms.ipynb) |
 | Day 2 | Session 3 · Matching without a clean key | [`D2_3_match_300_records.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_3_match_300_records.ipynb) |
-| Day 2 | Session 4 · Types, units and dates | [`D2_4_standardise_three_date.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_standardise_three_date.ipynb) |
+| Day 2 | Session 4 · Golden records and survivorship rules | [`D2_4_build_golden_records.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_build_golden_records.ipynb) |
 | Day 3 | Session 1 · Why data go missing | [`D3_1_classify_six_missingness.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_1_classify_six_missingness.ipynb) |
 | Day 3 | Session 2 · Imputation and its cost | [`D3_2_estimate_parcels_per.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_2_estimate_parcels_per.ipynb) |
 | Day 3 | Session 3 · Sensitivity ranges | [`D3_3_bound_estimate_under.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_3_bound_estimate_under.ipynb) |
 | Day 3 | Session 4 · Measurement error and proxies | [`D3_4_simulate_self_report.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_4_simulate_self_report.ipynb) |
 | Day 4 | Session 1 · Quality dimensions as rules | [`D4_1_write_type_range.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_1_write_type_range.ipynb) |
 | Day 4 | Session 2 · Cross-field and cross-source checks | [`D4_2_add_three_consistency.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_2_add_three_consistency.ipynb) |
-| Day 4 | Session 3 · Minimise and pseudonymise | [`D4_3_replace_national_id.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_replace_national_id.ipynb) |
+| Day 4 | Session 3 · Incremental loads: change data capture and idempotence | [`D4_3_load_batches_idempotent.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_load_batches_idempotent.ipynb) |
 | Day 4 | Session 4 · A data-quality report | [`D4_4_draft_quality_report.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_4_draft_quality_report.ipynb) |
 | Capstone | The brief | [`capstone/README.md`](capstone/README.md) |
 | After the course | The follow-up task | [`follow_up.md`](follow_up.md) |

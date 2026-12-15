@@ -21,7 +21,7 @@ uv run python prepare_data.py --capstone     # writes labs/capstone/raw/ in a fe
 | Donations | `capstone/raw/donations/donations.jsonl.gz` (a file this time, not an API) | about 3,500 |
 | Open district table | `capstone/raw/open/district_population_2022.csv` | 28 |
 
-The source notes of the course (`labs/data/docs/`) describe the fields. Expect the same **kinds** of fault as in the course, in other places: mixed encodings, names decoded twice, Arabic-Indic digits, repeated registrations, three date layouts, pounds and grams, a week uploaded twice, days without rows, keys typed by hand, household sizes that are missing for a reason.
+The source notes of the course (`labs/data/docs/`) describe the fields. Expect the same **kinds** of fault as in the course and its prerequisites, in other places: mixed encodings, names decoded twice, Arabic-Indic digits, numbers written with separators, repeated registrations, three date layouts, pounds and grams, a week uploaded twice, days without rows, keys typed by hand, household sizes that are missing for a reason.
 
 ## Choose one question
 

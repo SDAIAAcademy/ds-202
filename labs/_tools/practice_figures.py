@@ -1,10 +1,11 @@
-"""Figures of the short worked examples on the slides and in the practice questions (version 2027.2.0).
+"""Figures of the short worked examples on the slides and in the practice questions (version 2027.3.0).
 
     uv run python _tools/practice_figures.py          # from labs/; prints every figure as JSON
 
 Every example is synthetic and set beside the main case of Ghilal Food Bank Network: a stock-movements API with
 cursors, a nightly ingestion that retries, one matched household with three sources, a phone survey with a
-follow-up of its nonrespondents, and a desk question that changed its wording. None of them is a lab answer.
+follow-up of its nonrespondents, a desk question that changed its wording, and a branch scale that was replaced.
+None of them is a lab answer.
 Standard library only, fixed seeds.
 """
 
@@ -183,9 +184,42 @@ def instrument_change(seed=7):
                 apparent_drop_dec_to_jan=apparent_drop, by_channel=by_channel)
 
 
+def calibration_change(seed=11, n=160):
+    """Branch B05 replaced its platform scale on 2026-08-01. For two weeks every parcel was weighed on the old and
+    the new scale. The old scale had drifted and read about 4% high. The ratio new/old of the overlap puts the old
+    readings on the new basis. A second branch, B09, shows the case where one factor would not do: its old scale
+    was wrong by a different amount for light and heavy parcels."""
+    rng = random.Random(seed)
+    kinds = {"dry goods": 12.0, "rice": 10.0, "dates": 8.0}
+    pairs = []
+    for i in range(n):
+        k = list(kinds)[i % 3]
+        true = kinds[k] + rng.uniform(-0.6, 0.6)
+        new = round(true + rng.gauss(0, 0.05), 2)
+        old = round(true * 1.04 + rng.gauss(0, 0.05), 2)
+        pairs.append((k, old, new))
+    by_kind = {}
+    for k in kinds:
+        o = [p[1] for p in pairs if p[0] == k]
+        w = [p[2] for p in pairs if p[0] == k]
+        by_kind[k] = dict(parcels=len(o), old_mean=round(sum(o) / len(o), 2), new_mean=round(sum(w) / len(w), 2),
+                          ratio=round(sum(w) / sum(o), 3))
+    factor = round(sum(p[2] for p in pairs) / sum(p[1] for p in pairs), 3)
+    # monthly mean kg per parcel of dry goods at B05: what the series shows, and the old months on the new basis
+    shown = {"2026-05": 12.49, "2026-06": 12.52, "2026-07": 12.47, "2026-08": 12.01, "2026-09": 11.98}
+    linked = {m: (round(v * factor, 2) if m < "2026-08" else v) for m, v in shown.items()}
+    b09 = {"light (under 8 kg)": dict(old_mean=6.12, new_mean=6.06),
+           "heavy (12 kg and over)": dict(old_mean=13.41, new_mean=12.49)}
+    for v in b09.values():
+        v["ratio"] = round(v["new_mean"] / v["old_mean"], 3)
+    return dict(overlap_days=14, parcels=n, by_kind=by_kind, factor=factor, shown=shown, linked=linked,
+                apparent_drop=round(shown["2026-07"] - shown["2026-08"], 2), b09=b09)
+
+
 if __name__ == "__main__":
     print(json.dumps(dict(cursor_paging=cursor_paging(), retry=retry_log(),
                           master_record=master_record(), nonresponse=nonresponse(),
                           nonresponse_question=nonresponse_question(), instrument_change=instrument_change(),
-                          linking_question=linking_question(), paging_question=paging_question()),
+                          linking_question=linking_question(), paging_question=paging_question(),
+                          calibration_change=calibration_change()),
                      indent=1, ensure_ascii=False))

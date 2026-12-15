@@ -237,7 +237,7 @@ for p in sorted(G.lab_dir("build").glob("*.csv")):
     found = leaks(df)
     grain = "household" if "household_key" in df.columns or "household_id" in df.columns else "aggregate"
     decision = ("stays inside: direct identifiers" if found else
-                "leaves only under an agreement, generalised (Lab 4.3)" if grain == "household" else "may leave")
+                "leaves only under an agreement, generalised (FN-106)" if grain == "household" else "may leave")
     rows.append((p.name, len(df), grain, ", ".join(found) or "none", decision))
 release = pd.DataFrame(rows, columns=["file", "rows", "grain", "columns with identifiers", "decision"])
 print(release.to_string(index=False))
