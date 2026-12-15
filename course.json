@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-202",
   "code": "DS-202",
-  "version": "2027.3.1",
+  "version": "2027.4.0",
   "lang": "en",
   "title": {
     "en": "Data Acquisition, Preparation and Quality",
@@ -81,6 +81,7 @@
     "assessment": 1,
     "capstone": 6
   },
+  "terms": ["personal data", "API|APIs", "encoding|encodings", "join|joins|joined", "inner join", "data minimisation|minimisation", "byte order mark", "paging|paged|pagination", "reconcile|reconciles|reconciled|reconciliation", "provenance record|provenance", "coverage", "classification level", "open licence|open licences", "lawful basis|legal basis", "sampling frame|frame", "cursor|cursors", "exponential backoff", "jitter", "CSV", "missed match|missed matches", "false match|false matches", "blocking|block", "golden record|golden records|master record|master records", "survivorship rule|survivorship rules|survivorship", "lineage", "bias|biased", "MCAR|missing completely at random", "MAR|missing at random", "MNAR|missing not at random", "missing-data mechanism|mechanism|mechanisms", "stratified sample|stratified|stratum|strata", "complete case|complete cases|complete-case", "imputation|impute|imputed|imputing", "sensitivity analysis|sensitivity range|sensitivity", "measurement error|measurement errors", "random error|random errors", "systematic error|systematic errors", "proxy|proxies", "quality dimension|quality dimensions|dimension|dimensions", "data dictionary|dictionary", "grain", "incremental load|incremental loads|incremental loading", "idempotent", "partition|partitions", "change data capture|CDC", "change feed|change feeds", "watermark|watermarks", "pseudonym|pseudonyms|pseudonymised|pseudonymisation", "keyed hash|keyed hashes"],
   "unit": "day",
   "days": [
     {

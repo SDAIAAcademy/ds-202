@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.4.0 (2026-12-16)
+
+A teaching pass: the course stands alone and introduces each idea before its name. No topic, lab, dataset, outcome or checkpoint answer changes.
+
+- Added: day 1 opens with a course map (`course-map`) and a slide of what the course assumes (`course-assumes`: personal data and the PDPL, APIs, encodings, joins), so no slide relies on an earlier course.
+- Every technical term is introduced, with a line that says what it means, before a slide, heading or kicker names it. `course.json` lists these terms (`terms`) so the build checks the order. Ideas from the prerequisites (data minimisation, classification levels, CSV, bias, stratified samples, the data dictionary and grain, pseudonyms and keyed hashes) get a one-line recap where they are first used.
+- Slides reveal their points in the order the trainer speaks, and the speaker notes say what each press shows. Slides that ask the room to predict put the question in the heading and the result last.
+- Split: day 2 `cursor-proof` into `page-or-cursor` (page numbers against a cursor) and `cursor-proof` (the four checks of a complete extract).
+- Kickers name the idea of the slide; references to lab steps moved to the speaker notes. Some headings now ask a question or state a plain claim.
+- Changed text: Lab 1.2 names "the Windows Arabic encoding, Windows-1256" without citing another course; option D of the day 3 review question reads "blank by chance" (the answer is unchanged).
+
 ## 2027.3.1 (2026-12-15)
 
 - Prerequisite: DS-201 Statistical Inference by Simulation is added, because day 3 relies on its weighting by the inverse of the sampling rate. Day 3, session 1: the notes of `audit-strata` open with one recall line citing DS-201 for that weighting; the slide is unchanged.
