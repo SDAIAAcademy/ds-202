@@ -297,9 +297,9 @@ forms.merge(slips, on="form_no",
   <h2>A higher threshold buys fewer false matches with more missed ones</h2>
   <table class="t small">
     <tr><th>Rule</th><th>Accepted</th><th>False</th><th>False-match rate</th><th>Missed of 255</th></tr>
-    <tr><td>name score ≥ 70</td><td>331</td><td>101</td><td>30.5%</td><td>25</td></tr>
-    <tr><td>name score ≥ 85</td><td>146</td><td>12</td><td>8.2%</td><td>121</td></tr>
-    <tr><td>name score ≥ 95</td><td>126</td><td>5</td><td>4.0%</td><td>134</td></tr>
+    <tr><td>name score ≥ 70</td><td>331</td><td>102</td><td>30.8%</td><td>26</td></tr>
+    <tr><td>name score ≥ 85</td><td>145</td><td>16</td><td>11.0%</td><td>126</td></tr>
+    <tr><td>name score ≥ 95</td><td>125</td><td>5</td><td>4.0%</td><td>135</td></tr>
   </table>
   <div class="callout warn mt"><b>No threshold gives both.</b> Even at 95, five accepted pairs are the wrong household, and more than half of the true pairs are missed.</div>
   <aside class="notes"><p>From the Lab 2.3 run. Four of the five false matches at 95 are pairs with identical name keys: two people called the same; the fifth differs in one letter of the father's name. No amount of tuning the name score can separate the first four. Ask: which of these three would you run on the register? None is acceptable, which is the point of the next slide.</p></aside>
@@ -337,7 +337,7 @@ forms.merge(slips, on="form_no",
   <div class="kicker">Checkpoint</div>
   <h2>Which rule goes into the build?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A false match credits one family with another's parcels. On labelled pairs: name ≥ 70 accepts 331 with 101 false; name ≥ 95 accepts 126 with 5 false; name and phone accepts 173 with 0 false. Which do you automate?</p>
+    <p class="lead">A false match credits one family with another's parcels. On labelled pairs: name ≥ 70 accepts 331 with 102 false; name ≥ 95 accepts 125 with 5 false; name and phone accepts 173 with 0 false. Which do you automate?</p>
     <div class="opts">
       <div class="opt" data-why="Counts matches found, not matches that are right: more than one in four would be wrong">Name ≥ 70: it finds the most matches</div>
       <div class="opt" data-why="Accepts a small rate of the costly error when a rule without it exists">Name ≥ 95: 4.0% false is good enough</div>
