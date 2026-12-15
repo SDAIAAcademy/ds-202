@@ -18,6 +18,10 @@ Day 2 and day 4 session 3 are rebuilt around extraction, parsing, golden records
 - Sources added: the CC BY 4.0 legal code, Lohr's Sampling: Design and Analysis (chapter 3), RFC 4180, RFC 9110, RFC 6585, the Python csv module, pandas read_csv, and PostgreSQL's logical decoding concepts.
 - Practice questions: 21 new scenario, artifact and case questions, one or more for each of the 16 sessions; removed `q-lo6-plain-hash`, `q-lo6-keyed`, `q-lo6-date-layout`, `q-lo3-key-repair` and `q-lo5-two-phase`; `q-lo6-retry-which` is now `q-lo3-retry-which` (day 2, session 1), and `q-lo3-paging-proof`, `q-lo3-survivorship` and `q-lo6-still-personal` move with their sessions. Option lengths of older questions are balanced so the key is not the longest option by habit.
 - Changed: the case organisation is described, not named: a charity food bank network («شبكة خيرية لبنوك الطعام»), "the food bank network" after the first mention; the case city and the capstone's second city are no longer named, and the open district table names each district by its code (District D01 to D28). The helper module is now `labs/foodbank.py` and the settings are `DS202_QUICK`, `DS202_WRITE_REF` and `DS202_KEY`; the teaching key changed, so the pseudonyms in the Day 4 batches and in the reference state are new.
+- Review: the placeholder names of the generator write their ordinal words as digits («علان-4», not «علان-رابع»); only the name columns of the branch logs, the register extract, the intake forms and the walk-in file changed. Lab 2.3's threshold table moved by one to four pairs (`threshold-trade`, `check-threshold`, `d2_3_table.json`).
+- Review: `text-first`, `three-states` and `quoted-commas` recall FN-101 (text, bytes and encodings; the csv module), not FN-104.
+- Review: the starters of Labs 2.2, 2.4 and 4.3 fail their first check until the exercise is written, and say that a reference stands in.
+- Review: a practice question on CSV quoting, `q-lo4-csv-quoting`; 17 older questions reworded nearer the exam register or made unambiguous, among them `q-lo1-over-report` (figures corrected).
 
 ## 2027.2.0 (2026-11-24)
 
