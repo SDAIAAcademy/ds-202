@@ -24,7 +24,7 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="cap-per-window" data-lo="LO3">
-  <div class="kicker">The stock-movements API, third quarter</div>
+  <div class="kicker">The stock-movements API</div>
   <h2>One request for the quarter returns 2,500 records of 6,893, and no error</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="Lab 2.1 · the fifth page"><code class="language-python">{"data": [... 500 records],
@@ -32,31 +32,35 @@
  "total": 6893,
  "truncated": True}</code></pre>
     <ul class="bullets small">
-      <li>The service returns at most 2,500 records per window: five pages of 500</li>
-      <li>The last page says <code>next</code> is null, so a loop ends cleanly</li>
-      <li>Only the count fails: 2,500 distinct ids against a total of 6,893</li>
-      <li>Split the window by month: 2,310 + 2,196 + 2,387 = 6,893, each under the cap</li>
+      <li class="frag">The service returns at most 2,500 records per window: five pages of 500</li>
+      <li class="frag">The last page says <code>next</code> is null, so a loop ends cleanly</li>
+      <li class="frag">Only the count fails: 2,500 distinct ids against a total of 6,893</li>
+      <li class="frag">Split the window by month: 2,310 + 2,196 + 2,387 = 6,893, each under the cap</li>
     </ul>
   </div>
-  <aside class="notes"><p>The stock-movements API of the network's warehouse is simulated inside Python in Lab 2.1: no server, no port, and a virtual clock that adds the waits without making anyone wait. Many real services cap a result set or a time window; the documentation may say so, a flag such as truncated may say so, and often nothing does. The count against the stated total is the check that catches it. Figures from the Lab 2.1 run.</p></aside>
+  <aside class="notes"><p>Read the fifth page with the room and ask why nothing failed. Press: the cap per window. Press: why the loop still ends cleanly. Press: the one check that fails, the count. Press: the fix, a window split by month. The stock-movements API of the network's warehouse is simulated inside Python in Lab 2.1: no server, no port, and a virtual clock that adds the waits without making anyone wait. Many real services cap a result set or a time window; the documentation may say so, a flag such as truncated may say so, and often nothing does. The count against the stated total is the check that catches it. Figures from the Lab 2.1 run.</p></aside>
+</section>
+
+<section class="slide" id="page-or-cursor" data-lo="LO3">
+  <div class="kicker">Pages that shift</div>
+  <h2>What happens to the pages when records arrive during the read?</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral frag"><h4>Page numbers</h4><p class="small mb0">"Rows 401 to 600" of a table that grows. A new record shifts the rows after it: rows repeat across pages, or are skipped.</p></div>
+    <div class="card c-teal frag"><h4>A marker in the answer</h4><p class="small mb0">The answer says "continue after this record": a <dfn data-term="cursor|cursors">cursor</dfn>. New arrivals do not move what is left to read.</p></div>
+  </div>
+  <aside class="notes"><p>About a minute. Ask what a new record does to "page 3" while you read. Press: page numbers repeat or skip rows. Press: the alternative, and its name. The donations API of Lab 1.2 pages by number on a live source, and its 12 repeats are the kind of fault page numbers allow.</p></aside>
 </section>
 
 <section class="slide" id="cursor-proof" data-lo="LO3">
   <div class="kicker">Proving the end</div>
-  <h2>A page number shifts while records arrive; a cursor does not. Four checks prove the end</h2>
-  <div class="cols cols-2">
-    <div class="stack">
-      <div class="card c-coral"><h4>Page numbers</h4><p class="small mb0">"Rows 401 to 600" of a table that grows. A new record shifts the rows after it: rows repeat across pages, or are skipped.</p></div>
-      <div class="card c-teal"><h4>A cursor</h4><p class="small mb0">The answer says "continue after this record". New arrivals do not move what is left to read.</p></div>
-    </div>
-    <ol class="bullets small">
-      <li><b>Chain:</b> every request sent the cursor the answer before returned</li>
-      <li><b>End:</b> the last answer's next cursor is null</li>
-      <li><b>Keys:</b> no id twice, or the repeats counted and dropped</li>
-      <li><b>Count:</b> distinct ids equal the total the source states, or a count from a second route</li>
-    </ol>
-  </div>
-  <aside class="notes"><p>About two minutes. The donations API of Lab 1.2 pages by number on a live source, and its 12 repeats are the kind of fault page numbers allow. The four checks are what "complete" means for any paged source, whatever the paging style. When a source states no total, the fourth check needs another route: a count endpoint, a daily summary from the owner, or yesterday's count plus today's arrivals. Without one, the inventory says "complete as far as the chain shows" and no more.</p></aside>
+  <h2>Four checks prove a paged extract complete</h2>
+  <ol class="bullets">
+    <li class="frag"><b>Chain:</b> every request sent the cursor the answer before returned</li>
+    <li class="frag"><b>End:</b> the last answer's next cursor is null</li>
+    <li class="frag"><b>Keys:</b> no id twice, or the repeats counted and dropped</li>
+    <li class="frag"><b>Count:</b> distinct ids equal the total the source states, or a count from a second route</li>
+  </ol>
+  <aside class="notes"><p>About a minute. Before the first press ask what would convince them that nothing is missing. Press, four times: the chain, the end, the keys, the count. The four checks are what "complete" means for any paged source, whatever the paging style. When a source states no total, the fourth check needs another route: a count endpoint, a daily summary from the owner, or yesterday's count plus today's arrivals. Without one, the inventory says "complete as far as the chain shows" and no more.</p></aside>
 </section>
 
 <section class="slide" id="paging-log" data-lo="LO3">
@@ -86,27 +90,27 @@
       <tr class="hl"><td>5</td><td>503 busy</td><td>none: give up</td></tr>
     </table>
     <ul class="bullets small">
-      <li><b>Retry:</b> 503, 429 and timeouts. <b>Never:</b> 400, 401, 404; asking again gives the same answer</li>
-      <li>The wait doubles up to a cap, with random jitter so clients do not retry in step</li>
-      <li>A 429 with <code>Retry-After: 4</code>: wait at least 4 s, whatever your own schedule says</li>
-      <li>Five attempts and 15 seconds of waiting, then the run stops</li>
+      <li class="frag"><b>Retry:</b> 503, 429 and timeouts. <b>Never:</b> 400, 401, 404; asking again gives the same answer</li>
+      <li class="frag">The wait doubles up to a cap, <dfn>exponential backoff</dfn>, plus random <dfn>jitter</dfn> so clients do not retry in step</li>
+      <li class="frag">A 429 with <code>Retry-After: 4</code>: wait at least 4 s, whatever your own schedule says</li>
+      <li class="frag">Five attempts and 15 seconds of waiting, then the run stops</li>
     </ul>
   </div>
-  <aside class="notes"><p>The nightly ingestion of the stock-movements API on one night; the policy is base 1 second, factor 2, cap 8 seconds, five attempts (labs/_tools/practice_figures.py, retry_log). Lab 2.1 writes this policy, with jitter drawn between half and all of each wait. The helper of Lab 1.2 waited less, because its server was on the participant's own machine. Sources: RFC 9110 (503 and Retry-After); RFC 6585 (429).</p></aside>
+  <aside class="notes"><p>Read the table first: ask which answers deserve a second try. Press: what to retry and what never to. Press: how the wait grows, and the two names. Press: a server that says how long to wait. Press: the limit. The nightly ingestion of the stock-movements API on one night; the policy is base 1 second, factor 2, cap 8 seconds, five attempts (labs/_tools/practice_figures.py, retry_log). Lab 2.1 writes this policy, with jitter drawn between half and all of each wait. The helper of Lab 1.2 waited less, because its server was on the participant's own machine. Sources: RFC 9110 (503 and Retry-After); RFC 6585 (429).</p></aside>
 </section>
 
 <section class="slide" id="retry-alert" data-lo="LO3">
   <div class="kicker">When retries run out</div>
-  <h2>A failed ingestion stops the build and tells a person; it never continues with what it has</h2>
+  <h2>A failed extract stops the build and tells a person; it never continues with what it has</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>What goes wrong</h4><p class="small mb0">The loop catches the last error, logs a warning and moves on. The build finishes green with a page missing.</p></div>
-    <div class="card c-teal"><h4>The alert</h4><p class="small mb0">Source, request and cursor, attempts and the last answer, the time of the last good extract, and the owner to call, by role. The build keeps yesterday's extract and says so.</p></div>
+    <div class="card c-coral frag"><h4>What goes wrong</h4><p class="small mb0">The loop catches the last error, logs a warning and moves on. The build, the script that remakes the dataset, finishes green with a page missing.</p></div>
+    <div class="card c-teal frag"><h4>The alert</h4><p class="small mb0">Source, request and cursor, attempts and the last answer, the time of the last good extract, and the owner to call, by role. The build keeps yesterday's extract and says so.</p></div>
   </div>
-  <aside class="notes"><p>The decision is binary: either the extract is complete by the four checks, or the run fails loudly. A partial extract labelled as complete is the worst outcome, because every later count reconciles against the wrong number. An alert goes to a person who can act, by role, and is written to a file the run keeps, so the next run can see that the last one failed. In Lab 2.1 the alert names the warehouse systems engineer.</p></aside>
+  <aside class="notes"><p>Press: the habit that hides a failure; "the build" is the script that remakes the dataset from the raw files, which Day 4 runs in one command. Press: what the alert carries. The decision is binary: either the extract is complete by the four checks, or the run fails loudly. A partial extract labelled as complete is the worst outcome, because every later count reconciles against the wrong number. An alert goes to a person who can act, by role, and is written to a file the run keeps, so the next run can see that the last one failed. In Lab 2.1 the alert names the warehouse systems engineer.</p></aside>
 </section>
 
 <section class="slide" id="extraction-log" data-lo="LO3">
-  <div class="kicker">Lab 2.1, step 4</div>
+  <div class="kicker">Evidence of a complete extract</div>
   <h2>The extraction log: one line per window, with its four checks, retries and waits</h2>
   <table class="t small">
     <tr><th>Window</th><th>Pages</th><th>Records</th><th>Total</th><th>Four checks</th><th>Retries</th><th>Waited</th></tr>
@@ -115,8 +119,8 @@
     <tr><td>September</td><td>5</td><td>2,387</td><td>2,387</td><td>pass</td><td>2 × 503</td><td>1.4 s</td></tr>
     <tr class="hl"><td>Quarter</td><td>15</td><td>6,893</td><td>6,893</td><td>pass</td><td>7</td><td>11.7 s</td></tr>
   </table>
-  <p class="small mt-s">On a night of outage, September answers 503 five times: the run stops, an alert goes to the warehouse systems engineer, and the build keeps the last good extract.</p>
-  <aside class="notes"><p>From the Lab 2.1 run. July waited 4 seconds twice because each 429 carried Retry-After: 4, longer than the policy's own 1 and 2 seconds. The extraction log goes into the source inventory beside Day 1's line for the donations API. A reviewer reads one line per window and can see that every window was proved, not assumed.</p></aside>
+  <p class="small mt-s frag">On a night of outage, September answers 503 five times: the run stops, alerts the warehouse systems engineer and keeps the last good extract.</p>
+  <aside class="notes"><p>Step 4 of Lab 2.1, a reference table: read one line with the room. Then ask what the log shows on a night of outage. Press: the run stops and alerts. From the Lab 2.1 run. July waited 4 seconds twice because each 429 carried Retry-After: 4, longer than the policy's own 1 and 2 seconds. The extraction log goes into the source inventory beside Day 1's line for the donations API. A reviewer reads one line per window and can see that every window was proved, not assumed.</p></aside>
 </section>
 
 <section class="slide" id="check-extract" data-lo="LO3">
@@ -143,42 +147,43 @@
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" id="three-states" data-lo="LO4">
-  <div class="kicker">Recap of FN-101, on the register</div>
+  <div class="kicker">The register's encodings</div>
   <h2>Bytes first: the register extract mixes encodings, so it is decoded line by line</h2>
   <table class="t small">
     <tr><th>State of a line</th><th>Lines</th><th>Rule</th></tr>
     <tr><td>UTF-8, correct</td><td>34,542</td><td>keep</td></tr>
-    <tr><td>Windows-1256 bytes (B03, B11)</td><td>5,458</td><td>UTF-8 fails, so decode as Windows-1256</td></tr>
-    <tr><td>UTF-8 decoded twice (B06)</td><td>2,732 names</td><td>undo the wrong step</td></tr>
+    <tr class="frag"><td>Windows-1256 bytes (B03, B11)</td><td>5,458</td><td>UTF-8 fails, so decode as Windows-1256</td></tr>
+    <tr class="frag"><td>UTF-8 decoded twice (B06)</td><td>2,732 names</td><td>undo the wrong step</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> Reading it all as Windows-1256 raises no error: every byte is a letter there. <code>G.registry_text()</code> decodes line by line and counts each state.</div>
-  <aside class="notes"><p>FN-101 (text, bytes and encodings) taught decoding line by line and undoing a double decode; this slide only places them in the build. UTF-8 first, because it has structure that legacy bytes almost never satisfy; Windows-1256 accepts anything. The count by branch is the check: all 5,458 legacy lines come from two branches. The rest of the session is about what comes after the bytes: fields and numbers.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Reading it all as Windows-1256 raises no error: every byte is a letter there. <code>G.registry_text()</code> decodes line by line and counts each state.</div>
+  <aside class="notes"><p>Press: the legacy lines of two branches. Press: names decoded twice. Before the last press ask why not read everything as Windows-1256. Press: because it never fails. Decoding line by line and undoing a double decode are recalled here, not taught (depth is in FN-101, text, bytes and encodings); this slide only places them in the build. UTF-8 first, because it has structure that legacy bytes almost never satisfy; Windows-1256 accepts anything. The count by branch is the check: all 5,458 legacy lines come from two branches. The rest of the session is about what comes after the bytes: fields and numbers.</p></aside>
 </section>
 
 <section class="slide" id="quoted-commas" data-lo="LO4">
   <div class="kicker">1,300 intake forms from three collection systems</div>
   <h2>A comma inside a field is safe only inside quotes</h2>
+  <div class="callout recap"><b>Recap.</b> A <dfn data-term="CSV">CSV</dfn> (comma-separated values) file holds one record per line, its fields separated by commas.</div>
   <pre class="code" data-file="intake_2026-10.csv"><code>000192,A,…,D14,6,,"lives alone, cannot carry"
 00008,C,…,D22,4,٣٬٤٥٠ ر.س,lives alone, cannot carry</code></pre>
   <ul class="bullets small mt-s">
-    <li>A field that holds a comma, a quote or a line break is enclosed in quotes (RFC 4180). Systems A and B quote; C does not: 38 rows have 10 fields</li>
-    <li>pandas stops at line 30; told to skip bad lines it returns 1,262 rows and no count of the 38</li>
-    <li>Read with the <code>csv</code> module, count the fields of every row, and set the 38 aside with a reason</li>
+    <li class="frag">A field holding a comma, a quote or a line break goes in quotes (RFC 4180). A and B quote; C does not: 38 rows have 10 fields</li>
+    <li class="frag">pandas stops at line 30; told to skip bad lines it returns 1,262 rows and no count of the 38</li>
+    <li class="frag">Read with the <code>csv</code> module, count the fields of every row, and set the 38 aside with a reason</li>
   </ul>
-  <aside class="notes"><p>From the Lab 2.2 run. FN-101 showed why a CSV module, not a split on commas, reads a quoted comma; here one system does not quote at all. The skip option is the trap: the error disappears and 38 households with it. The 38 are not damaged beyond repair: when the extra comma is in the note, the first eight fields are still right, which is the stretch of the lab. The repair is a rule with a count, like every other today. Sources: RFC 4180; Python csv documentation; pandas read_csv, on_bad_lines.</p></aside>
+  <aside class="notes"><p>Read the recap line, then the two rows: ask how many fields each one has. Press: the quoting rule, and the system that ignores it. Press: what pandas does with the 38. Press: the rule that counts them. From the Lab 2.2 run. The recap line is all the room needs; depth on the csv module is in FN-101. Here one system does not quote at all. The skip option is the trap: the error disappears and 38 households with it. The 38 are not damaged beyond repair: when the extra comma is in the note, the first eight fields are still right, which is the stretch of the lab. The repair is a rule with a count, like every other today. Sources: RFC 4180; Python csv documentation; pandas read_csv, on_bad_lines.</p></aside>
 </section>
 
 <section class="slide" id="separators" data-lo="LO4">
   <div class="kicker">One amount, three ways of writing it</div>
-  <h2>2.400,50 and 2,400.50 are the same income: the separator belongs to the system, not the value</h2>
+  <h2>2.400,50 and 2,400.50 are the same income: the separator belongs to the system</h2>
   <table class="t small">
     <tr><th>System</th><th>Writes</th><th>Thousands · decimals</th></tr>
     <tr><td>A · tablet app, English settings</td><td><code>SAR 2,400</code> · <code>2,400.50</code> · <code>2400</code></td><td>comma · dot</td></tr>
-    <tr><td>B · spreadsheet, European settings</td><td><code>2.400,50</code> · <code>3.650</code></td><td>dot · comma</td></tr>
-    <tr><td>C · forms typed in Arabic</td><td><span dir="rtl">٢٬٤٠٠ ر.س</span> · <code>2٬400</code></td><td><span dir="rtl">٬</span> · <span dir="rtl">٫</span></td></tr>
+    <tr class="frag"><td>B · spreadsheet, European settings</td><td><code>2.400,50</code> · <code>3.650</code></td><td>dot · comma</td></tr>
+    <tr class="frag"><td>C · forms typed in Arabic</td><td><span dir="rtl">٢٬٤٠٠ ر.س</span> · <code>2٬400</code></td><td><span dir="rtl">٬</span> · <span dir="rtl">٫</span></td></tr>
   </table>
-  <p class="small mt-s">Decide per system from its own rows, as for a date layout: in B a comma is always followed by two digits and a dot by three, so the comma is the decimal mark.</p>
-  <aside class="notes"><p>Shapes from the Lab 2.2 run, system B: 9.999,99 in 208 forms, 9.999 in 106, 999,99 in 37. The same idea decides the date layout of a branch file (03/07/2026 is read once per source, from a part above 12) and the unit of a weight column; the reference build applies all three and lists them in its change log. The Arabic thousands separator is U+066C and the decimal separator U+066B.</p></aside>
+  <p class="small mt-s frag">Decide per system from its own rows: in B a comma is always followed by two digits and a dot by three, so the comma is the decimal mark.</p>
+  <aside class="notes"><p>Press: system B. Press: system C, in Arabic. Before the last press ask how to tell B's decimal mark from its own rows. Press: the rule. Shapes from the Lab 2.2 run, system B: 9.999,99 in 208 forms, 9.999 in 106, 999,99 in 37. The same idea decides the date layout of a branch file (03/07/2026 is read once per source, from a part above 12) and the unit of a weight column; the reference build applies all three and lists them in its change log. The Arabic thousands separator is U+066C and the decimal separator U+066B.</p></aside>
 </section>
 
 <section class="slide" id="currency-text" data-lo="LO4">
@@ -188,12 +193,12 @@
     <pre class="code" data-file="the quick way"><code class="language-python">pd.to_numeric(forms.monthly_income,
               errors="coerce")</code></pre>
     <ul class="bullets small">
-      <li><code>SAR 2,400</code> and every amount in Arabic-Indic digits become blank, with no count</li>
-      <li>B's <code>3.650</code> becomes 3.65 SAR: plausible, and enough to make any household eligible</li>
-      <li>The rule: remove the currency text, map digits and separators for the system, convert, and test against amounts you know</li>
+      <li class="frag"><code>SAR 2,400</code> and every amount in Arabic-Indic digits become blank, with no count</li>
+      <li class="frag">B's <code>3.650</code> becomes 3.65 SAR: plausible, and enough to make any household eligible</li>
+      <li class="frag">The rule: remove the currency text, map digits and separators for the system, convert, and test against amounts you know</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the Lab 2.2 run: of 1,262 readable forms, 53 were blank on paper and 871 more became blank in the conversion; the 109 small incomes are B's whole-riyal amounts written with a thousands dot. A blank made by the loader then looks like missing data on Day 3, with a mechanism nobody can find. errors="coerce" is useful only with a count of what it coerced.</p></aside>
+  <aside class="notes"><p>Ask where the 871 blanks and the 109 small incomes come from. Press: the blanks. Press: the small incomes. Press: the rule that replaces the quick way. From the Lab 2.2 run: of 1,262 readable forms, 53 were blank on paper and 871 more became blank in the conversion; the 109 small incomes are B's whole-riyal amounts written with a thousands dot. A blank made by the loader then looks like missing data on Day 3, with a mechanism nobody can find. errors="coerce" is useful only with a count of what it coerced.</p></aside>
 </section>
 
 <section class="slide" id="digits-hide" data-lo="LO3 LO4">
@@ -204,16 +209,16 @@
       <div class="stat"><div class="big">39,851 → 39,820</div><div class="lbl">distinct national IDs in the register, before and after the digit rule</div></div>
     </div>
     <ul class="bullets">
-      <li>One branch typed 2,784 ID numbers as <span dir="rtl">١٠٩٠…</span>: 31 households counted twice</li>
-      <li>System C writes six amounts in ten, and some phones, in the same digits</li>
-      <li>Map <span dir="rtl">٠</span> to <span dir="rtl">٩</span> to 0 to 9 in every key and amount before you compare or convert</li>
+      <li class="frag">One branch typed 2,784 ID numbers as <span dir="rtl">١٠٩٠…</span>: 31 households counted twice</li>
+      <li class="frag">System C writes six amounts in ten, and some phones, in the same digits</li>
+      <li class="frag">Map <span dir="rtl">٠</span> to <span dir="rtl">٩</span> to 0 to 9 in every key and amount before you compare or convert</li>
     </ul>
   </div>
-  <aside class="notes"><p>The register figure comes from the reference build (G.registry_text and the build script): after the rule, distinct IDs equal the 39,820 households of the SQL count of Day 1, which is the reconciliation that tells you the rule is complete. The rule maps both the Arabic-Indic digits and the Eastern (Persian) forms. In Lab 2.2 it is one str.maketrans table, applied to the phone key and to system C's amounts.</p></aside>
+  <aside class="notes"><p>Ask why 31 more distinct IDs appear before the rule. Press: the branch that typed Arabic-Indic digits. Press: the same digits in system C. Press: the rule. The register figure comes from the reference build (G.registry_text and the build script): after the rule, distinct IDs equal the 39,820 households of the SQL count of Day 1, which is the reconciliation that tells you the rule is complete. The rule maps both the Arabic-Indic digits and the Eastern (Persian) forms. In Lab 2.2 it is one str.maketrans table, applied to the phone key and to system C's amounts.</p></aside>
 </section>
 
 <section class="slide" id="leading-zeros" data-lo="LO3 LO4">
-  <div class="kicker">Lab 2.2, step 3</div>
+  <div class="kicker">Identifiers made of digits</div>
   <h2>Read as a number, form 000123 and form 00123 become the same form</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="Lab 2.2 · keys"><code class="language-python">pd.read_csv(f)             # 930 distinct of 1,262
@@ -221,12 +226,12 @@ pd.read_csv(f, dtype=str)  # 1,262 distinct
 forms.merge(slips, on="form_no",
             validate="one_to_one")</code></pre>
     <ul class="bullets small">
-      <li>System A numbers its forms 000001 onwards, system C 00001 onwards: as numbers they collide</li>
-      <li>The join to the delivery slips then returns 1,964 rows for 1,262 forms</li>
-      <li>An identifier made of digits is still text: form numbers, phones, national IDs</li>
+      <li class="frag">System A numbers its forms 000001 onwards, system C 00001 onwards: as numbers they collide</li>
+      <li class="frag">The join to the delivery slips then returns 1,964 rows for 1,262 forms</li>
+      <li class="frag">An identifier made of digits is still text: form numbers, phones, national IDs</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the Lab 2.2 run. FN-104 taught validate= on joins; here the duplicate keys are made by the reader, not by the source, which is why the test belongs after every read. Phones lose their leading 0 in the same way and must be compared as text, with digits mapped first.</p></aside>
+  <aside class="notes"><p>Step 3 of Lab 2.2. Read the two calls: ask why 930. Press: two numbering systems collide. Press: what the join does with the collisions. Press: the rule for every identifier. From the Lab 2.2 run. The validate= option makes a join fail when the keys do not match one to one (depth in FN-104); here the duplicate keys are made by the reader, not by the source, which is why the test belongs after every read. Phones lose their leading 0 in the same way and must be compared as text, with digits mapped first.</p></aside>
 </section>
 
 <section class="slide" id="parse-log" data-lo="LO4">
@@ -239,8 +244,8 @@ forms.merge(slips, on="form_no",
     <tr><td>C</td><td>318</td><td>14</td><td>38: unquoted comma</td></tr>
     <tr class="hl"><td>All</td><td>1,209</td><td>53</td><td>38</td></tr>
   </table>
-  <p class="small mt-s">1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 732 set aside + 208,888 joined.</p>
-  <aside class="notes"><p>In the lab every parsed amount is checked against the amount on the form, which a synthetic dataset allows. In real work the test is a sample of forms read by a person, and a handful of tricky values written into the tests. The join log of the build is supplied in labs/data/reference/join_log.csv; the 380 copies are a week of B02 uploaded twice, the kind of fault Day 4 shows how to prevent.</p></aside>
+  <p class="small mt-s frag">1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 732 set aside + 208,888 joined.</p>
+  <aside class="notes"><p>A reference table: read one line per system, then ask whether the forms add up. Press: they do, and so does the join log of the build. In the lab every parsed amount is checked against the amount on the form, which a synthetic dataset allows. In real work the test is a sample of forms read by a person, and a handful of tricky values written into the tests. The join log of the build is supplied in labs/data/reference/join_log.csv; the 380 copies are a week of B02 uploaded twice, the kind of fault Day 4 shows how to prevent.</p></aside>
 </section>
 
 <section class="slide" id="check-parse" data-lo="LO4">
@@ -272,65 +277,65 @@ forms.merge(slips, on="form_no",
   <div class="cols cols-2">
     <ul class="bullets">
       <li>A satellite point of B04 and B05 in Ramadan: a name, a district, a phone for seven in ten</li>
-      <li>4,937 active households of the two branches to search</li>
-      <li>Staff labelled 848 candidate pairs by hand: 255 true, 593 not</li>
+      <li class="frag">4,937 active households of the two branches to search</li>
+      <li class="frag">Staff labelled 848 candidate pairs by hand: 255 true, 593 not</li>
     </ul>
-    <div class="card c-coral"><h4>Two errors, two prices</h4><p class="small mb0"><b>Missed match:</b> a handout stays uncounted, and you can see it.<br><b>False match:</b> one family is credited with another's parcels, and it looks like a success.</p></div>
+    <div class="card c-coral frag"><h4>Two errors, two prices</h4><p class="small mb0"><b><dfn data-term="missed match|missed matches">Missed match</dfn>:</b> a handout stays uncounted, and you can see it.<br><b><dfn data-term="false match|false matches">False match</dfn>:</b> one family is credited with another's parcels, and it looks like a success.</p></div>
   </div>
-  <aside class="notes"><p>The labelled pairs are the most valuable file of the session: without them a threshold is an opinion. In real work, labelling a few hundred pairs is half a day for two people and is always worth it. The 593 non-matches were chosen to be hard: same first name and family name, another person.</p></aside>
+  <aside class="notes"><p>Press: how many households each walk-in could be. Press: the labelled pairs. Before the last press ask which mistake is worse: leaving a walk-in unmatched, or matching it to the wrong household. Press: the two errors, named. The labelled pairs are the most valuable file of the session: without them a threshold is an opinion. In real work, labelling a few hundred pairs is half a day for two people and is always worth it. The 593 non-matches were chosen to be hard: same first name and family name, another person.</p></aside>
 </section>
 
 <section class="slide" id="block-score-decide" data-lo="LO3">
-  <div class="kicker">Three steps</div>
-  <h2>Block, score, decide</h2>
+  <div class="kicker">Without a key</div>
+  <h2>Matching a walk-in to a household takes three steps</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Block</b>compare only pairs that agree on a reliable field: the district</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Score</b>how alike are the two name keys, from 0 to 100</div>
+    <div class="step c-teal"><b>1 · <dfn data-term="blocking|block">Block</dfn></b>compare only pairs that agree on a reliable field: the district</div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Score</b>how alike the two names are, from 0 to 100</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Decide</b>accept, reject, or send to a person</div>
   </div>
   <p class="small mt frag">Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs survive it.</p>
-  <aside class="notes"><p>A true pair that disagrees on the blocking field is never compared: check that on the labelled pairs. The score in the lab is token_sort_ratio from RapidFuzz: sort the words, then an edit-based similarity. It is one of many; the method of measuring does not depend on the choice. Sources: RapidFuzz documentation.</p></aside>
+  <aside class="notes"><p>Step 1 is on screen with its name. Press: the score. Press: the decision. Press: what blocking saves, and what it costs nothing here. A true pair that disagrees on the blocking field is never compared: check that on the labelled pairs. The score in the lab is token_sort_ratio from RapidFuzz: sort the words, then an edit-based similarity. It is one of many; the method of measuring does not depend on the choice. Sources: RapidFuzz documentation.</p></aside>
 </section>
 
 <section class="slide" id="threshold-trade" data-lo="LO3">
-  <div class="kicker">Measured on the 848 labelled pairs</div>
-  <h2>A higher threshold buys fewer false matches with more missed ones</h2>
+  <div class="kicker">On 848 labelled pairs</div>
+  <h2>Raise the threshold on the name score: what happens to the two errors?</h2>
   <table class="t small">
     <tr><th>Rule</th><th>Accepted</th><th>False</th><th>False-match rate</th><th>Missed of 255</th></tr>
     <tr><td>name score ≥ 70</td><td>331</td><td>102</td><td>30.8%</td><td>26</td></tr>
-    <tr><td>name score ≥ 85</td><td>145</td><td>16</td><td>11.0%</td><td>126</td></tr>
-    <tr><td>name score ≥ 95</td><td>125</td><td>5</td><td>4.0%</td><td>135</td></tr>
+    <tr class="frag"><td>name score ≥ 85</td><td>145</td><td>16</td><td>11.0%</td><td>126</td></tr>
+    <tr class="frag"><td>name score ≥ 95</td><td>125</td><td>5</td><td>4.0%</td><td>135</td></tr>
   </table>
-  <div class="callout warn mt"><b>No threshold gives both.</b> Even at 95, five accepted pairs are the wrong household, and more than half of the true pairs are missed.</div>
-  <aside class="notes"><p>From the Lab 2.3 run. Four of the five false matches at 95 are pairs with identical name keys: two people called the same; the fifth differs in one letter of the father's name. No amount of tuning the name score can separate the first four. Ask: which of these three would you run on the register? None is acceptable, which is the point of the next slide.</p></aside>
+  <div class="callout warn mt frag"><b>No threshold gives both.</b> Even at 95, five accepted pairs are the wrong household, and more than half of the true pairs are missed.</div>
+  <aside class="notes"><p>The threshold is the score at which a pair is accepted. Read the row at 70, then ask what 85 will do to each column. Press: 85, fewer false matches and more missed. Press: 95. Press: the verdict, no threshold gives both. From the Lab 2.3 run. Four of the five false matches at 95 are pairs with identical name keys: two people called the same; the fifth differs in one letter of the father's name. No amount of tuning the name score can separate the first four. Ask: which of these three would you run on the register? None is acceptable, which is the point of the next slide.</p></aside>
 </section>
 
 <section class="slide" id="second-field" data-lo="LO3">
-  <div class="kicker">Lab 2.3, step 4</div>
+  <div class="kicker">Adding the phone</div>
   <h2>A second field breaks the trade</h2>
   <div class="cols cols-2">
     <div class="stack">
       <div class="stat"><div class="big">173 · 0</div><div class="lbl">pairs accepted and false matches, when names are alike and phones agree on nine of ten digits</div></div>
     </div>
     <ul class="bullets">
-      <li>Two fields that agree by accident are rare; one field that agrees by accident is common</li>
-      <li>82 true pairs are not accepted: mostly walk-ins who gave no phone</li>
-      <li>They go to a <b>review queue</b> for a person, not through a lower threshold</li>
+      <li class="frag">Two fields that agree by accident are rare; one field that agrees by accident is common</li>
+      <li class="frag">82 true pairs are not accepted: mostly walk-ins who gave no phone</li>
+      <li class="frag">They go to a <b>review queue</b> for a person, not through a lower threshold</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the Lab 2.3 run: 173 accepted, 0 false, 82 for review. Be exact about the claim: zero false matches on 848 labelled pairs, not zero in general. Tools for probabilistic record linkage, Splink for example, estimate how much weight each field deserves from the data; the measurement on labelled pairs is the same. Sources: Splink documentation.</p></aside>
+  <aside class="notes"><p>Step 4 of Lab 2.3. Ask why a second field removes the false matches. Press: agreement by accident. Press: the true pairs the rule leaves. Press: where they go. From the Lab 2.3 run: 173 accepted, 0 false, 82 for review. Be exact about the claim: zero false matches on 848 labelled pairs, not zero in general. Tools for probabilistic record linkage, Splink for example, estimate how much weight each field deserves from the data; the measurement on labelled pairs is the same. Sources: Splink documentation.</p></aside>
 </section>
 
 <section class="slide" id="three-outcomes" data-lo="LO3">
-  <div class="kicker">The decision has three outcomes</div>
+  <div class="kicker">Reporting a match</div>
   <h2>Accept, reject, or ask a person</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Accept automatically</h4><p class="small mb0">The rule that showed no false match on labelled pairs. 173 of 300 walk-ins.</p></div>
-    <div class="card c-purple"><h4>Review</h4><p class="small mb0">Likely names without a phone, or several candidates. A person decides, and the decision is recorded.</p></div>
-    <div class="card c-coral"><h4>Leave unmatched</h4><p class="small mb0">45 walk-ins are new households. An unmatched record is an honest result.</p></div>
+    <div class="card c-teal frag"><h4>Accept automatically</h4><p class="small mb0">The rule that showed no false match on labelled pairs. 173 of 300 walk-ins.</p></div>
+    <div class="card c-purple frag"><h4>Review</h4><p class="small mb0">Likely names without a phone, or several candidates. A person decides, and the decision is recorded.</p></div>
+    <div class="card c-coral frag"><h4>Leave unmatched</h4><p class="small mb0">45 walk-ins are new households. An unmatched record is an honest result.</p></div>
   </div>
-  <div class="callout note mt"><b>Report it like a join:</b> 300 records in, so many matched by rule, so many by review, so many unmatched.</div>
-  <aside class="notes"><p>The 45 new households are known only because the data is synthetic; in real work the unmatched pile mixes new people with missed matches, and the review queue is how you find out. The stretch counts 127 walk-ins with no accepted candidate.</p></aside>
+  <div class="callout note mt frag"><b>Report it like a join:</b> 300 records in, so many matched by rule, so many by review, so many unmatched.</div>
+  <aside class="notes"><p>Press, three times: the three outcomes. Press: how to report them. The 45 new households are known only because the data is synthetic; in real work the unmatched pile mixes new people with missed matches, and the review queue is how you find out. The stretch counts 127 walk-ins with no accepted candidate.</p></aside>
 </section>
 
 <section class="slide" id="check-threshold" data-lo="LO3">
@@ -365,73 +370,74 @@ forms.merge(slips, on="form_no",
     <tr><td>call centre</td><td>updates of 2026: phone, district, sometimes a size</td><td>662</td></tr>
     <tr><td>home visits</td><td>a size counted in the home, a district seen</td><td>318</td></tr>
   </table>
-  <p class="small mt-s">Linked by household id, they disagree on the phone for 202 households, the district for 79, the size for 109.</p>
-  <aside class="notes"><p>Two branches, B04 and B05. Matching was Session 3; here the match is given, so the session is only about which value survives. A record built from all the records of one real household is a golden record, or master record. Its rules belong to the network and are agreed with the owner of each field: the registration supervisor for the register, the call-centre supervisor for the calls.</p></aside>
+  <p class="small mt-s frag">Linked by household id, they disagree on the phone for 202 households, the district for 79, the size for 109.</p>
+  <p class="small frag">One record per household, built from all three, is its <dfn data-term="golden record|golden records|master record|master records">golden record</dfn>, or master record.</p>
+  <aside class="notes"><p>Two branches, B04 and B05. Read the three sources, then ask how often they disagree. Press: the disagreements, field by field. Press: what the network wants instead, and its name. Matching was Session 3; here the match is given, so the session is only about which value survives. Its rules belong to the network and are agreed with the owner of each field: the registration supervisor for the register, the call-centre supervisor for the calls.</p></aside>
 </section>
 
 <section class="slide" id="master-record-rules" data-lo="LO3">
-  <div class="kicker">Survivorship rules</div>
-  <h2>Decide field by field which value survives, and write down why</h2>
+  <div class="kicker">Three sources, one record</div>
+  <h2>A <dfn data-term="survivorship rule|survivorship rules|survivorship">survivorship rule</dfn> decides, field by field, which value survives, and why</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Field</th><th>Rule</th><th>Because</th></tr>
-      <tr><td>phone</td><td>recency</td><td>it changes; the latest is the best guess</td></tr>
+      <tr><td>phone</td><td>recency</td><td>it changes; the latest is best</td></tr>
       <tr><td>district</td><td>recency</td><td>households move</td></tr>
       <tr><td>size</td><td>rank: visit, register, call</td><td>counted at a visit, reported on a call</td></tr>
       <tr><td>income</td><td>rank: register</td><td>nothing else asks</td></tr>
     </table>
     <ul class="bullets small">
-      <li><b>Source rank:</b> the most trusted source with a value wins, whatever its date</li>
-      <li><b>Recency:</b> the most recent value wins</li>
-      <li>A blank never wins; a tie goes to the later date, or to review</li>
-      <li><b>Lineage:</b> every surviving value keeps its source and date</li>
+      <li class="frag" data-frag="a"><b>Source rank:</b> the most trusted source with a value wins, whatever its date</li>
+      <li class="frag" data-frag="a"><b>Recency:</b> the most recent value wins</li>
+      <li class="frag">A blank never wins; a tie goes to the later date, or to review</li>
+      <li class="frag">Every surviving value keeps its source and date: its <dfn>lineage</dfn></li>
     </ul>
   </div>
-  <aside class="notes"><p>Trust follows how a value was obtained (counted, observed, reported) and how fast it changes, not which system is bigger. The rules are the network's own, written by the analyst and agreed with the owner of each field. Session 3's matching ends where this starts: a match puts records together, survivorship decides what the one record says.</p></aside>
+  <aside class="notes"><p>The network's rules are on screen; ask what "rank" and "recency" must mean. Press: the two kinds of rule. Press: blanks and ties. Press: the source and date kept with each value, its lineage. Trust follows how a value was obtained (counted, observed, reported) and how fast it changes, not which system is bigger. The rules are the network's own, written by the analyst and agreed with the owner of each field. Session 3's matching ends where this starts: a match puts records together, survivorship decides what the one record says.</p></aside>
 </section>
 
 <section class="slide" id="master-record-example" data-lo="LO3">
   <div class="kicker">One household, three records</div>
-  <h2>Each field of the master record comes from a different source</h2>
+  <h2>Which value survives in each field?</h2>
   <table class="t small">
     <tr><th>Field</th><th>Register, 2023</th><th>Walk-in form, March 2026</th><th>Home visit, Sept. 2026</th></tr>
-    <tr><td>phone</td><td>ending 870</td><td><b>ending 225</b></td><td>blank</td></tr>
-    <tr><td>district</td><td>D11</td><td>D12</td><td><b>D12</b></td></tr>
-    <tr><td>size</td><td>5</td><td>7</td><td><b>6</b></td></tr>
-    <tr><td>income</td><td><b>4,800</b></td><td>blank</td><td>blank</td></tr>
+    <tr><td>phone</td><td>ending 870</td><td>ending 225</td><td>blank</td></tr>
+    <tr><td>district</td><td>D11</td><td>D12</td><td>D12</td></tr>
+    <tr><td>size</td><td>5</td><td>7</td><td>6</td></tr>
+    <tr><td>income</td><td>4,800</td><td>blank</td><td>blank</td></tr>
   </table>
-  <p class="small mt-s">The register alone says 5 members in D11 on an old phone. The master record says 6 members in D12 on the phone ending 225, and names the source of each value.</p>
-  <aside class="notes"><p>A parallel example, not from the lab files: one household of B04 that the match of Session 3 linked to a walk-in form and to a home visit. Cover the bold values (the survivors) and ask the room to choose each value with the rules of the previous slide before showing them. The size 7 on the walk-in form is reported; the visit verified 6. Figures from labs/_tools/practice_figures.py (master_record).</p></aside>
+  <p class="small mt-s frag">The register alone says 5 members in D11 on an old phone. The master record says 6 members in D12 on the phone ending 225, and names the source of each value.</p>
+  <aside class="notes"><p>A parallel example, not from the lab files: one household of B04 that the match of Session 3 linked to a walk-in form and to a home visit. Ask the room to choose each value with the rules of the previous slide before the press. Press: the master record, against what the register alone says. The size 7 on the walk-in form is reported; the visit verified 6. Figures from labs/_tools/practice_figures.py (master_record).</p></aside>
 </section>
 
 <section class="slide" id="whole-row-fails" data-lo="LO3">
-  <div class="kicker">Lab 2.4, step 2</div>
-  <h2>Keeping one whole row suits no field: the first keeps old phones, the newest loses sizes</h2>
+  <div class="kicker">A simpler rule</div>
+  <h2>Keep one whole row per household: the first, or the newest?</h2>
   <table class="t small">
     <tr><th>Rule, on households whose sources disagree</th><th>Phone right</th><th>District right</th><th>Size right</th></tr>
-    <tr><td>the first registration</td><td>5.9%</td><td>0.0%</td><td>66.1%</td></tr>
-    <tr><td>the newest record, whatever its source</td><td>87.1%</td><td>100%</td><td>39.4%</td></tr>
+    <tr class="frag"><td>the first registration</td><td>5.9%</td><td>0.0%</td><td>66.1%</td></tr>
+    <tr class="frag"><td>the newest record, whatever its source</td><td>87.1%</td><td>100%</td><td>39.4%</td></tr>
   </table>
-  <p class="small mt-s">The newest record also leaves the size blank for 228 households: its call did not ask. A blank must never win over a value.</p>
-  <aside class="notes"><p>From the Lab 2.4 run, scored against the true values that the generator of the synthetic data knows. No real project has them; it has a sample checked by a person, which is how the network would test its rules before the pilot. The newest record is usually a call, and the call centre often counts relatives who stay for a while.</p></aside>
+  <p class="small mt-s frag">Neither suits every field. The newest record also leaves the size blank for 228 households: its call did not ask. A blank must never win over a value.</p>
+  <aside class="notes"><p>Step 2 of Lab 2.4. Ask which whole row the room would keep. Press: the first registration, old phones and districts. Press: the newest record, which loses sizes. Press: the verdict, and blanks. From the Lab 2.4 run, scored against the true values that the generator of the synthetic data knows. No real project has them; it has a sample checked by a person, which is how the network would test its rules before the pilot. The newest record is usually a call, and the call centre often counts relatives who stay for a while.</p></aside>
 </section>
 
 <section class="slide" id="rank-vs-recency" data-lo="LO3">
-  <div class="kicker">Lab 2.4, step 3</div>
-  <h2>Recency suits a value that changes; source rank suits a value one source measures better</h2>
+  <div class="kicker">One rule per field</div>
+  <h2>Recency or source rank, field by field</h2>
   <table class="t small">
     <tr><th>Field, on households whose sources disagree</th><th>Recency</th><th>Rank: visit, register, call</th></tr>
-    <tr><td>phone</td><td><b>93.6%</b></td><td>5.9%</td></tr>
-    <tr><td>district</td><td><b>100%</b></td><td>38.0%</td></tr>
-    <tr><td>size</td><td>42.2%</td><td><b>89.0%</b></td></tr>
+    <tr class="frag" data-frag="a"><td>phone</td><td><b>93.6%</b></td><td>5.9%</td></tr>
+    <tr class="frag" data-frag="a"><td>district</td><td><b>100%</b></td><td>38.0%</td></tr>
+    <tr class="frag" data-frag="b"><td>size</td><td>42.2%</td><td><b>89.0%</b></td></tr>
   </table>
-  <div class="callout note mt"><b>The network's rules:</b> phone and district by recency, size by rank. Over all 900 households: 79.9%, 94.3% and 95.7% right. One phone in five is still wrong, because no source holds the new number.</div>
-  <aside class="notes"><p>From the Lab 2.4 run. A visit is the best source of a size and a poor source of a district: a household seen in March may have moved by September. That is why the rule is chosen per field and never per source. The stretch of the lab treats a phone last confirmed before 2025 as unknown and sends it to the branch.</p></aside>
+  <div class="callout note mt frag" data-frag="c"><b>The network's rules:</b> phone and district by recency, size by rank. Over all 900 households: 79.9%, 94.3% and 95.7% right. One phone in five is still wrong, because no source holds the new number.</div>
+  <aside class="notes"><p>Step 3 of Lab 2.4. Ask which rule each field should get before the presses. Press: phone and district, where recency wins: values that change. Press: size, where rank wins: one source measures it better. Press: the rules, and what they still get wrong. From the Lab 2.4 run. A visit is the best source of a size and a poor source of a district: a household seen in March may have moved by September. That is why the rule is chosen per field and never per source. The stretch of the lab treats a phone last confirmed before 2025 as unknown and sends it to the branch.</p></aside>
 </section>
 
 <section class="slide" id="survivorship-log" data-lo="LO3">
   <div class="kicker">Lineage</div>
-  <h2>Every value names its source and date; the survivorship log counts what each source supplied</h2>
+  <h2>The survivorship log counts what each source supplied</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Field</th><th>Rule</th><th>Values by source</th></tr>
@@ -441,11 +447,11 @@ forms.merge(slips, on="form_no",
       <tr><td>income</td><td>rank</td><td>register 900</td></tr>
     </table>
     <ul class="bullets small">
-      <li>Each field adds up to 900: every household has a value and its source</li>
-      <li>Ties go to the later date, then the source name, so shuffled input gives the same table</li>
+      <li class="frag">Each field adds up to 900: every household has a value and its source</li>
+      <li class="frag">Ties go to the later date, then the source name, so shuffled input gives the same table</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the Lab 2.4 run: the fingerprint of the golden table is the same when the input is shuffled, which is the test of a rule that does not depend on the order of the records. The survivorship log is a section of the quality report on Day 4, beside the parse log and the extraction log.</p></aside>
+  <aside class="notes"><p>Read the log as a reference, then ask how a reviewer would test it. Press: each field adds up. Press: the tie-break that makes the order of the input irrelevant. From the Lab 2.4 run: the fingerprint of the golden table is the same when the input is shuffled, which is the test of a rule that does not depend on the order of the records. The survivorship log is a section of the quality report on Day 4, beside the parse log and the extraction log.</p></aside>
 </section>
 
 <section class="slide" id="check-survivorship" data-lo="LO3">
@@ -473,11 +479,11 @@ forms.merge(slips, on="form_no",
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Complete, or a loud failure</h4><p class="small mb0">Four checks per window. A cap, a busy answer or an outage never becomes a quiet partial extract.</p></div>
-    <div class="card c-purple"><h4>Every row on one line of a log</h4><p class="small mb0">1,300 forms = 1,209 parsed + 53 blank + 38 set aside. A conversion without a count is a guess.</p></div>
-    <div class="card c-coral"><h4>A rule per field, with its source</h4><p class="small mb0">Recency for the phone, rank for the size, and a source and date beside every value.</p></div>
+    <div class="card c-teal frag"><h4>Complete, or a loud failure</h4><p class="small mb0">Four checks per window. A cap, a busy answer or an outage never becomes a quiet partial extract.</p></div>
+    <div class="card c-purple frag"><h4>Every row on one line of a log</h4><p class="small mb0">1,300 forms = 1,209 parsed + 53 blank + 38 set aside. A conversion without a count is a guess.</p></div>
+    <div class="card c-coral frag"><h4>A rule per field, with its source</h4><p class="small mb0">Recency for the phone, rank for the size, and a source and date beside every value.</p></div>
   </div>
-  <aside class="notes"><p>Ask which of the four logs of the day (extraction, parse, threshold, survivorship) they would least like to defend to an assessor, and why. That is the one to rehearse before the capstone.</p></aside>
+  <aside class="notes"><p>Press, three times: one card per idea, said in your own words first. Then ask which of the four logs of the day (extraction, parse, threshold, survivorship) they would least like to defend to an assessor, and why. That is the one to rehearse before the capstone.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Day 3">
@@ -485,9 +491,9 @@ forms.merge(slips, on="form_no",
   <h2>Missing data and measurement: how far can the headline move?</h2>
   <ul class="bullets">
     <li>Household size is blank for 18% of the population of the question</li>
-    <li>Three reasons for a blank, and an audit drawn at two rates</li>
-    <li>Three estimates of one number, then a range you can defend</li>
-    <li>Sizes that are recorded and wrong, and a scale that was replaced</li>
+    <li class="frag">Three reasons for a blank, and an audit drawn at two rates</li>
+    <li class="frag">Three estimates of one number, then a range you can defend</li>
+    <li class="frag">Sizes that are recorded and wrong, and a scale that was replaced</li>
   </ul>
-  <aside class="notes"><p>Nothing to prepare. Day 3 starts from a supplied household table, so a participant who struggled today is not behind tomorrow. Ask them to reread the limits in the source note of the register tonight: two of them explain tomorrow's first lab.</p></aside>
+  <aside class="notes"><p>Press, three times: the rest of tomorrow. Nothing to prepare. Day 3 starts from a supplied household table, so a participant who struggled today is not behind tomorrow. Ask them to reread the limits in the source note of the register tonight: two of them explain tomorrow's first lab.</p></aside>
 </section>
