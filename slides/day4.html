@@ -29,31 +29,31 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Day 2 parsed and reconciled what it found</li>
-      <li>The next extract arrives with faults nobody has seen yet</li>
-      <li>A <b>rule</b> states what must hold. A program checks it on every rebuild and says which rows break it</li>
+      <li class="frag">The next extract arrives with faults nobody has seen yet</li>
+      <li class="frag">A <b>rule</b> states what must hold. A program checks it on every rebuild and says which rows break it</li>
     </ul>
-    <div class="card c-teal"><h4>The evidence of LO4</h4><p class="small mb0">A rule suite that passes on the clean build and fails, readably, on a corrupted batch.</p></div>
+    <div class="card c-teal frag"><h4>What you will show</h4><p class="small mb0">A set of rules, a rule suite, that passes on the clean build and fails, readably, on a corrupted batch.</p></div>
   </div>
-  <aside class="notes"><p>Ask who has opened a dataset, looked at df.describe() and called that validation. Looking is not a rule: it is not written down, it does not run next time, and it finds only what the person thought of on that day.</p></aside>
+  <aside class="notes"><p>Press: the next extract. Press: what a rule is. Press: the evidence of LO4 by the end of the session. Ask who has opened a dataset, looked at df.describe() and called that validation. Looking is not a rule: it is not written down, it does not run next time, and it finds only what the person thought of on that day.</p></aside>
 </section>
 
 <section class="slide" id="dimensions" data-lo="LO4">
-  <div class="kicker">Quality dimensions</div>
-  <h2>Each dimension becomes a kind of rule</h2>
+  <div class="kicker">Kinds of rule</div>
+  <h2>Each <dfn data-term="quality dimension|quality dimensions|dimension|dimensions">quality dimension</dfn>, one question asked of the data, becomes a kind of rule</h2>
+  <div class="callout recap"><b>Recap.</b> The <dfn data-term="data dictionary|dictionary">data dictionary</dfn> gives each column's meaning, type and allowed values; the <dfn>grain</dfn> is what one row stands for.</div>
   <table class="t small">
     <tr><th>Dimension</th><th>The question</th><th>A rule for the joined table</th></tr>
     <tr><td><b>Type</b></td><td>Is it the kind of value the column holds?</td><td><code>handout_date</code> is written YYYY-MM-DD</td></tr>
-    <tr><td><b>Completeness</b></td><td>Is a required value there?</td><td><code>household_key</code> is never blank</td></tr>
-    <tr><td><b>Validity</b></td><td>Is it a value the dictionary allows?</td><td><code>parcels</code> between 1 and 3</td></tr>
-    <tr><td><b>Uniqueness</b></td><td>Does a key identify one row?</td><td><code>log_id</code> never repeats</td></tr>
-    <tr><td><b>Consistency</b></td><td>Do fields and sources agree?</td><td>weight is 9 to 15 kg per parcel</td></tr>
+    <tr class="frag"><td><b>Completeness</b></td><td>Is a required value there?</td><td><code>household_key</code> is never blank</td></tr>
+    <tr class="frag"><td><b>Validity</b></td><td>Is it a value the dictionary allows?</td><td><code>parcels</code> between 1 and 3</td></tr>
+    <tr class="frag"><td><b>Uniqueness</b></td><td>Does a key identify one row?</td><td><code>log_id</code> never repeats</td></tr>
+    <tr class="frag"><td><b>Consistency</b></td><td>Do fields and sources agree?</td><td>weight is 9 to 15 kg per parcel</td></tr>
   </table>
-  <p class="small mt-s">Frameworks name the dimensions differently; what matters is that every rule says which one it tests.</p>
-  <aside class="notes"><p>Session 1 covers the first four, which need one column each. Consistency needs two columns or two sources and is Session 2. Timeliness, which many frameworks add, belongs to the provenance record of Day 1 (the refresh date), not to a row rule.</p></aside>
+  <aside class="notes"><p>Read the recap line: both ideas are used all day. Press, four times: one dimension each; ask for a rule before each press. Frameworks name the dimensions differently; what matters is that every rule says which one it tests. Session 1 covers the first four, which need one column each. Consistency needs two columns or two sources and is Session 2. Timeliness, which many frameworks add, belongs to the provenance record of Day 1 (the refresh date), not to a row rule.</p></aside>
 </section>
 
 <section class="slide" id="dictionary-to-rules" data-lo="LO4">
-  <div class="kicker">Lab 4.1, steps 1 to 3</div>
+  <div class="kicker">Rules from the dictionary</div>
   <h2>The data dictionary, written so that a program can check it</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="Lab 4.1 · Pandera"><code class="language-python">schema = pa.DataFrameSchema({
@@ -69,16 +69,16 @@
 schema.validate(df, lazy=True)</code></pre>
     <ul class="bullets small">
       <li>"Required: yes" in the dictionary is <code>nullable=False</code>, the default: the completeness rule</li>
-      <li><code>strict=True</code>: a missing or an extra column fails</li>
-      <li><code>lazy=True</code>: every rule runs, and all failures come back together</li>
-      <li>Dates stay text with a pattern: a date in another layout fails; it is not guessed</li>
+      <li class="frag"><code>strict=True</code>: a missing or an extra column fails</li>
+      <li class="frag"><code>lazy=True</code>: every rule runs, and all failures come back together</li>
+      <li class="frag">Dates stay text with a pattern: a date in another layout fails; it is not guessed</li>
     </ul>
   </div>
-  <aside class="notes"><p>FN-104 (Lab 4.4) declared a Pandera schema on a daily file and reported failures lazily; treat the syntax as known. New here: the rules are written from the data dictionary of a joined table, each is named by its dimension, and each is shown to fail on a copy broken on purpose. The lab uses Pandera because the rules are plain Python next to the data frame. Great Expectations does the same job with a larger apparatus (suites, checkpoints, rendered documentation) and is the usual choice when a team shares the rules; name it and move on. Sources: Pandera documentation; Great Expectations documentation.</p></aside>
+  <aside class="notes"><p>Steps 1 to 3 of Lab 4.1. Read the schema line by line with the room; the first bullet is on screen. Press, three times: strict, lazy, dates. A Pandera schema is recalled here, not taught (depth is in FN-104); for anyone new to it, the code reads as the dictionary does. New here: the rules are written from the data dictionary of a joined table, each is named by its dimension, and each is shown to fail on a copy broken on purpose. The lab uses Pandera because the rules are plain Python next to the data frame. Great Expectations does the same job with a larger apparatus (suites, checkpoints, rendered documentation) and is the usual choice when a team shares the rules; name it and move on. Sources: Pandera documentation; Great Expectations documentation.</p></aside>
 </section>
 
 <section class="slide" id="readable-failure" data-lo="LO4">
-  <div class="kicker">Lab 4.1, step 4</div>
+  <div class="kicker">Failures people can act on</div>
   <h2>A failure that reads like a sentence</h2>
   <table class="t small">
     <tr><th>Rule</th><th>Column</th><th>Rows</th><th>Examples</th></tr>
@@ -89,7 +89,7 @@ schema.validate(df, lazy=True)</code></pre>
     <tr><td>type: handout_date is a date written YYYY-MM-DD</td><td>handout_date</td><td>5</td><td>03/07/2026</td></tr>
   </table>
   <p class="small mt-s">2,000 rows of the clean build, broken on purpose in five places.</p>
-  <aside class="notes"><p>Each rule is given a name: the dimension, then what must hold. Without the name the library reports the check in its own words, which the owner of the data cannot read. The repeated log_id counts two rows because both copies fail.</p></aside>
+  <aside class="notes"><p>Step 4 of Lab 4.1, a reference table: read two lines aloud, then ask who could act on each. Each rule is given a name: the dimension, then what must hold. Without the name the library reports the check in its own words, which the owner of the data cannot read. The repeated log_id counts two rows because both copies fail.</p></aside>
 </section>
 
 <section class="slide" id="never-failed" data-lo="LO4">
@@ -98,13 +98,13 @@ schema.validate(df, lazy=True)</code></pre>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The suite passes on all 73,264 rows of the clean build. That proves little</li>
-      <li>A typing mistake in a pattern, or a range that is too wide, passes every build for ever</li>
-      <li>Break a copy on purpose, one fault per rule, and watch each rule fail</li>
-      <li>Decide in advance, per rule: does a failure <b>stop</b> the build, or <b>warn</b>?</li>
+      <li class="frag">A mistyped pattern, or a range too wide, passes every build for ever</li>
+      <li class="frag">Break a copy on purpose, one fault per rule, and watch each rule fail</li>
+      <li class="frag">Decide in advance, per rule: does a failure <b>stop</b> the build, or <b>warn</b>?</li>
     </ul>
-    <div class="callout warn"><b>What goes wrong.</b> A suite written from the cleaned data, so that it passes, describes this file and protects nothing.</div>
+    <div class="callout warn frag"><b>What goes wrong.</b> A suite written from the cleaned data, so that it passes, describes this file and protects nothing.</div>
   </div>
-  <aside class="notes"><p>Stop or warn is the stretch of Lab 4.1. A repeated key or an unknown district corrupts every count: stop. An odd weight leaves the parcel count intact: warn, and count it in the log. The decision is the network's, and it is written down before the failure happens.</p></aside>
+  <aside class="notes"><p>Ask why a passing suite proves little. Press: two faults that always pass. Press: the remedy. Press: stop or warn. Press: the suite written to pass. Stop or warn is the stretch of Lab 4.1. A repeated key or an unknown district corrupts every count: stop. An odd weight leaves the parcel count intact: warn, and count it in the log. The decision is the network's, and it is written down before the failure happens.</p></aside>
 </section>
 
 <section class="slide" id="valid-not-true" data-lo="LO4">
@@ -115,12 +115,12 @@ schema.validate(df, lazy=True)</code></pre>
       <div class="stat"><div class="big">0</div><div class="lbl">rows of the clean build fail "household_size between 1 and 20"</div></div>
     </div>
     <ul class="bullets">
-      <li>Lab 3.4: the audit found recorded sizes that differ from verified ones</li>
-      <li>Every one of those sizes is a whole number between 1 and 20</li>
-      <li>A rule tests what a value <b>may be</b>. Whether it <b>is</b> so needs a second measurement</li>
+      <li class="frag">Day 3: the audit found recorded sizes that differ from verified ones</li>
+      <li class="frag">Every one of those sizes is a whole number between 1 and 20</li>
+      <li class="frag">A rule tests what a value <b>may be</b>. Whether it <b>is</b> so needs a second measurement</li>
     </ul>
   </div>
-  <aside class="notes"><p>Keep this slide short: it prevents the most common overclaim of a quality report, "the data passed validation", read by a manager as "the data is correct". The report of Session 4 lists self-reported size under limits for this reason.</p></aside>
+  <aside class="notes"><p>Press, three times: the audit, the sizes, the lesson. Keep this slide short: it prevents the most common overclaim of a quality report, "the data passed validation", read by a manager as "the data is correct". The report of Session 4 lists self-reported size under limits for this reason.</p></aside>
 </section>
 
 <section class="slide" id="check-dimension" data-lo="LO4">
@@ -147,7 +147,7 @@ schema.validate(df, lazy=True)</code></pre>
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" id="october-batch" data-lo="LO4">
-  <div class="kicker">Lab 4.2, step 1</div>
+  <div class="kicker">The first week of October</div>
   <h2>A new batch arrives, and seven column rules fail</h2>
   <div class="cols cols-2">
     <table class="t small">
@@ -161,33 +161,33 @@ schema.validate(df, lazy=True)</code></pre>
       <tr><td>validity: household_size</td><td>12</td></tr>
     </table>
     <ul class="bullets small">
-      <li>The first week of October: 4,180 rows, built as the quarter was</li>
-      <li>Each line names what somebody can fix</li>
-      <li>Look again at the first line: 278 handouts above 50 kg. Is that all that is wrong with those rows?</li>
+      <li>4,180 rows, built as the quarter was</li>
+      <li class="frag">Each line names what somebody can fix</li>
+      <li class="frag">Look again at the first line: 278 handouts above 50 kg. Is that all that is wrong with those rows?</li>
     </ul>
   </div>
-  <aside class="notes"><p>The batch is supplied: data/raw/batches/joined_2026-10-w1_corrupted.csv, with a clean twin of 4,155 rows. Let participants answer the question on the slide before moving on. The 278 rows are all from one branch, which is the clue.</p></aside>
+  <aside class="notes"><p>Step 1 of Lab 4.2. Press: who can act on the lines. Press: the question to answer before the next slide. The batch is supplied: data/raw/batches/joined_2026-10-w1_corrupted.csv, with a clean twin of 4,155 rows. Let participants answer the question on the slide before moving on. The 278 rows are all from one branch, which is the clue.</p></aside>
 </section>
 
 <section class="slide" id="pounds-inside-range" data-lo="LO4">
   <div class="kicker">What a column rule cannot see</div>
-  <h2>B05 sent pounds. Most of its rows pass the range rule</h2>
+  <h2>What else is wrong at B05?</h2>
   <div class="cols cols-2">
     <div class="stack">
-      <div class="stat"><div class="big">278 · 377</div><div class="lbl">rows of B05 caught by "5 to 50 kg", and rows of B05 that are wrong</div></div>
+      <div class="stat frag"><div class="big">278 · 377</div><div class="lbl">rows of B05 caught by "5 to 50 kg", and rows of B05 that are wrong</div></div>
     </div>
     <ul class="bullets">
-      <li>A parcel weighs about 12 kg: about 26 in pounds</li>
-      <li>One parcel in pounds: 26, <b>inside</b> 5 to 50. Passes</li>
-      <li>Two or three parcels in pounds: 53 or 79. Fails</li>
-      <li>The value is fine on its own. It is wrong <b>for its number of parcels</b></li>
+      <li class="frag">B05 sent pounds: a parcel of about 12 kg weighs about 26 in pounds</li>
+      <li class="frag">One parcel in pounds: 26, <b>inside</b> 5 to 50. Passes</li>
+      <li class="frag">Two or three parcels in pounds: 53 or 79. Fails</li>
+      <li class="frag">The value is fine on its own. It is wrong <b>for its number of parcels</b></li>
     </ul>
   </div>
-  <aside class="notes"><p>The median weight per parcel at B05 in this batch is 26.4, against about 12 at every other branch. Tightening the range to catch 26 would reject honest two-parcel handouts of 24 kg. No range on one column separates the two cases.</p></aside>
+  <aside class="notes"><p>Take the room's answers to the question of the last slide. Press: caught against wrong. Press: the cause. Press, twice: one parcel passes, two or three fail. Press: the lesson. The median weight per parcel at B05 in this batch is 26.4, against about 12 at every other branch. Tightening the range to catch 26 would reject honest two-parcel handouts of 24 kg. No range on one column separates the two cases.</p></aside>
 </section>
 
 <section class="slide" id="cross-field" data-lo="LO4">
-  <div class="kicker">Lab 4.2, step 2</div>
+  <div class="kicker">Consistency</div>
   <h2>Two rules across fields</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="Lab 4.2"><code class="language-python">def not_per_parcel(df):
@@ -200,31 +200,31 @@ def before_registration(df):
     return df[date(df.handout_date)
               &lt; date(df.registered_on)]</code></pre>
     <ul class="bullets small">
-      <li>9 to 15 kg per parcel: all <b>377</b> rows of B05, and no row of any other branch</li>
-      <li>Handout before registration: <b>30</b> rows in 12 branches: a wrong key or a wrong date</li>
-      <li>Each rule skips rows that another rule already reports, so one fault gives one line</li>
+      <li class="frag">9 to 15 kg per parcel: all <b>377</b> rows of B05, and no row of any other branch</li>
+      <li class="frag">Handout before registration: <b>30</b> rows in 12 branches: a wrong key or a wrong date</li>
+      <li class="frag">Each rule skips rows that another rule already reports, so one fault gives one line</li>
     </ul>
   </div>
-  <aside class="notes"><p>The functions return the failing rows, not True or False: the rows are what the branch needs. Rows whose parcels are outside 1 to 3 are left to the validity rule; otherwise 40 rows with parcels of 30 would appear under two rules and the report would count one fault twice.</p></aside>
+  <aside class="notes"><p>Step 2 of Lab 4.2. Read the two functions. Press: what the first finds. Press: what the second finds. Press: one fault, one line. The functions return the failing rows, not True or False: the rows are what the branch needs. Rows whose parcels are outside 1 to 3 are left to the validity rule; otherwise 40 rows with parcels of 30 would appear under two rules and the report would count one fault twice.</p></aside>
 </section>
 
 <section class="slide" id="cross-source" data-lo="LO4">
-  <div class="kicker">Lab 4.2, step 3</div>
+  <div class="kicker">Rules across sources</div>
   <h2>A branch cannot hand out more food than it received</h2>
   <div class="bars">
     <div class="row"><span>B05 · received in the week</span><div class="bar c-teal" style="--w:48%"></div><span class="val">9,574 kg</span></div>
-    <div class="row"><span>B05 · handed out, as recorded</span><div class="bar c-coral" style="--w:100%"></div><span class="val">20,005 kg</span></div>
+    <div class="row frag"><span>B05 · handed out, as recorded</span><div class="bar c-coral" style="--w:100%"></div><span class="val">20,005 kg</span></div>
   </div>
   <ul class="bullets small mt">
-    <li>The logs say what went out; the donations source says what came in. No single table holds both</li>
-    <li>Compare in one unit, per week, one row per branch</li>
-    <li>It catches a whole class of faults that leave every row plausible</li>
+    <li class="frag">The logs say what went out; the donations source says what came in. No single table holds both</li>
+    <li class="frag">Compare in one unit, per week, one row per branch</li>
+    <li class="frag">It catches a whole class of faults that leave every row plausible</li>
   </ul>
-  <aside class="notes"><p>Every other branch handed out less than it received that week. The rule is coarse: stock carried over from earlier weeks could make an honest branch fail, so in production it would compare over a longer window or include opening stock. Say so: a cross-source rule encodes an assumption about the world, and the assumption belongs in the rule's description.</p></aside>
+  <aside class="notes"><p>Step 3 of Lab 4.2. Ask what B05 handed out that week. Press: twice what it received. Press: where each side comes from. Press: how to compare. Press: why it matters. Every other branch handed out less than it received that week. The rule is coarse: stock carried over from earlier weeks could make an honest branch fail, so in production it would compare over a longer window or include opening stock. Say so: a cross-source rule encodes an assumption about the world, and the assumption belongs in the rule's description.</p></aside>
 </section>
 
 <section class="slide" id="failure-report" data-lo="LO4">
-  <div class="kicker">Lab 4.2, step 4</div>
+  <div class="kicker">Reporting failures</div>
   <h2>A failure report says whose rows, and what to look at</h2>
   <table class="t small">
     <tr><th>Rule</th><th>Rows</th><th>Whose</th><th>What to look at</th></tr>
@@ -232,8 +232,8 @@ def before_registration(df):
     <tr><td>consistency: handout on or after registration</td><td>30</td><td>12 branches</td><td>the household id or the date of these handouts</td></tr>
     <tr><td>consistency across sources: handed out no more than received</td><td>1</td><td>B05</td><td>handed 20,005 kg, received 9,574 kg</td></tr>
   </table>
-  <div class="callout tip mt"><b>Ten lines:</b> seven from column rules, three from yours. A line that names the branch gets fixed.</div>
-  <aside class="notes"><p>Without the three new rules, a week of pounds would have entered every weight total, and 30 misattributed handouts every household count, with seven failures reported and a feeling that validation had done its job.</p></aside>
+  <div class="callout tip mt frag"><b>Ten lines:</b> seven from column rules, three from yours. A line that names the branch gets fixed.</div>
+  <aside class="notes"><p>Step 4 of Lab 4.2. Read the three new lines, then ask how many lines the whole report has. Press: ten. Without the three new rules, a week of pounds would have entered every weight total, and 30 misattributed handouts every household count, with seven failures reported and a feeling that validation had done its job.</p></aside>
 </section>
 
 <section class="slide" id="check-cross-field" data-lo="LO4">
@@ -265,33 +265,33 @@ def before_registration(df):
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Branches now send their logs every week; the register is copied every night</li>
-      <li>Loading only what is new is fast, and easy to get wrong</li>
-      <li>A file arrives twice, a week comes back corrected, a scheduler re-runs a load after a time-out</li>
+      <li class="frag">Loading only what is new, an <dfn data-term="incremental load|incremental loads|incremental loading">incremental load</dfn>, is fast, and easy to get wrong</li>
+      <li class="frag">A file arrives twice, a week comes back corrected, a scheduler re-runs a load after a time-out</li>
     </ul>
-    <div class="card c-teal"><h4>Idempotent</h4><p class="small mb0">A load is idempotent when running it twice gives the same table as running it once: the only safe kind for a scheduler that retries.</p></div>
+    <div class="card c-teal frag"><h4>Safe to re-run</h4><p class="small mb0">A load is <dfn>idempotent</dfn> when running it twice gives the same table as once: the only safe kind for a scheduler that retries.</p></div>
   </div>
-  <aside class="notes"><p>The week of B02 uploaded twice in the third quarter (380 rows in the join log) is what a non-idempotent load leaves behind. This session is the basic form of incremental loading; DS-405 takes it to scale (backfills, late data, reprocessing). Every file of Lab 4.3 is synthetic and small: 58 weekly files and a change feed of 476 events.</p></aside>
+  <aside class="notes"><p>Press: the name of loading only what is new. Press: three ways it goes wrong. Press: the property that protects against all three. The week of B02 uploaded twice in the third quarter (380 rows in the join log) is what a non-idempotent load leaves behind. This session is the basic form of incremental loading; DS-405 takes it to scale (backfills, late data, reprocessing). Every file of Lab 4.3 is synthetic and small: 58 weekly files and a change feed of 476 events.</p></aside>
 </section>
 
 <section class="slide" id="append-twice" data-lo="LO6">
-  <div class="kicker">Lab 4.3, step 1</div>
+  <div class="kicker">Appending</div>
   <h2>An append load adds whatever it is given, and no error appears anywhere</h2>
   <div class="cols cols-2">
     <div class="stack">
       <div class="stat"><div class="big">6,947 · 7,238 · 8,976</div><div class="lbl">rows of October: right; appended once; appended again after a re-run</div></div>
     </div>
     <ul class="bullets small">
-      <li>Once: B07's week 2 arrived twice and B11's week 3 sits beside its correction</li>
-      <li>After the re-run: 3,907 rows carry a log id that appears more than once</li>
-      <li>Every October count is too high, by an amount the scheduler decides</li>
+      <li class="frag">Once: B07's week 2 arrived twice and B11's week 3 sits beside its correction</li>
+      <li class="frag">After the re-run: 3,907 rows carry a log id that appears more than once</li>
+      <li class="frag">Every October count is too high, by an amount the scheduler decides</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the Lab 4.3 run. Dropping exact duplicates afterwards does not repair it: the corrected week differs from its first version, so both stay. The fix belongs in the load, not after it.</p></aside>
+  <aside class="notes"><p>Step 1 of Lab 4.3. Read the three counts. Press: why once is already wrong. Press: the re-run. Press: who decides the error. From the Lab 4.3 run. Dropping exact duplicates afterwards does not repair it: the corrected week differs from its first version, so both stay. The fix belongs in the load, not after it.</p></aside>
 </section>
 
 <section class="slide" id="partition-overwrite" data-lo="LO6">
-  <div class="kicker">Lab 4.3, step 2</div>
-  <h2>Overwrite by partition: delete the branch and week, then insert the file</h2>
+  <div class="kicker">Replacing, not adding</div>
+  <h2>Delete the branch and week, then insert the file</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="Lab 4.3 · overwrite"><code class="language-python">def overwrite_partition(table, path):
     branch, week = partition_of(path)
@@ -299,17 +299,17 @@ def before_registration(df):
                    &amp; (table.week == week))]
     return pd.concat([keep, read(path)])</code></pre>
     <ul class="bullets small">
-      <li>A second arrival of a partition replaces the first; it never adds to it</li>
-      <li>Loaded once, twice, or with one day re-run: the same fingerprint, 6,947 rows in 56 partitions</li>
-      <li>B11's corrected week has 147 rows; a merge on log id would keep the 3 rows the branch removed</li>
+      <li>The unit the source delivers, here a branch and week, is a <dfn data-term="partition|partitions">partition</dfn>: a second arrival replaces the first</li>
+      <li class="frag">Loaded once, twice, or with one day re-run: the same table, 6,947 rows in 56 partitions</li>
+      <li class="frag">B11's corrected week has 147 rows; updating rows by log id would keep the 3 rows the branch removed</li>
     </ul>
   </div>
-  <aside class="notes"><p>The partition is the unit the source delivers: here a file per branch and week. Delete and insert must happen together, in one transaction in a database, or a crash between them leaves a hole. Table formats and warehouses offer the same operation as an overwrite of a partition; the idea does not depend on the tool.</p></aside>
+  <aside class="notes"><p>Step 2 of Lab 4.3. Read the function. Press: the same table however often it runs; the lab compares a fingerprint, a hash of the table's content. Press: why updating rows by key is not enough. The partition is the unit the source delivers: here a file per branch and week. Delete and insert must happen together, in one transaction in a database, or a crash between them leaves a hole. Table formats and warehouses offer the same operation as an overwrite of a partition; the idea does not depend on the tool.</p></aside>
 </section>
 
 <section class="slide" id="cdc-feed" data-lo="LO6">
   <div class="kicker">The register, every night</div>
-  <h2>Change data capture: copy the changes, deletes included, in order</h2>
+  <h2><dfn data-term="change data capture|CDC">Change data capture</dfn>: copy the changes, deletes included, in order</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>seq</th><th>op</th><th>row</th></tr>
@@ -320,29 +320,29 @@ def before_registration(df):
       <tr><td>…</td><td>…</td><td>…</td></tr>
     </table>
     <ul class="bullets small">
-      <li>October: 476 events, 140 inserts, 300 updates, 36 deletes</li>
-      <li>Apply in <code>seq</code> order; the <b>watermark</b> is the last seq applied, and anything at or below it is skipped</li>
-      <li>The second file repeated 40 events, as an "at least once" feed may: skipped</li>
-      <li>The copy equals the register of 31 October: 3,104 households</li>
+      <li>The <dfn data-term="change feed|change feeds">change feed</dfn> numbers every insert, update and delete. October: 476 events, 140 inserts, 300 updates, 36 deletes</li>
+      <li class="frag">Apply in <code>seq</code> order; the last seq applied is the <dfn data-term="watermark|watermarks">watermark</dfn>, and anything at or below it is skipped</li>
+      <li class="frag">The second file repeated 40 events, as an "at least once" feed may: skipped</li>
+      <li class="frag">The copy equals the register of 31 October: 3,104 households</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the Lab 4.3 run. Change data capture usually reads the database's own log of changes, so the source system does no extra work. The watermark is stored with the table and moves only after the events are applied; a run that dies halfway resumes from it. Applying the second file again leaves the copy and the watermark unchanged.</p></aside>
+  <aside class="notes"><p>Step 3 of Lab 4.3. Press: the order, and the watermark. Press: a repeated event. Press: the check against the register. From the Lab 4.3 run. Change data capture usually reads the database's own log of changes, so the source system does no extra work. The watermark is stored with the table and moves only after the events are applied; a run that dies halfway resumes from it. Applying the second file again leaves the copy and the watermark unchanged.</p></aside>
 </section>
 
 <section class="slide" id="updated-since-misses" data-lo="LO6">
-  <div class="kicker">Lab 4.3, step 4</div>
+  <div class="kicker">Copying what changed</div>
   <h2>A copy of the rows "updated since" cannot see a deleted row</h2>
   <div class="cols cols-2">
     <div class="stack">
       <div class="stat"><div class="big">36 of 36</div><div class="lbl">households deleted at the source in October that stay in the copy</div></div>
     </div>
     <ul class="bullets small">
-      <li>A deleted row has no "updated" row to send</li>
-      <li>These households withdrew their consent: keeping them breaks a promise and inflates every count</li>
-      <li>Use a change feed with deletes, a delete flag at the source, or a periodic full reload compared by key</li>
+      <li class="frag">A deleted row has no "updated" row to send</li>
+      <li class="frag">These households withdrew their consent: keeping them breaks a promise and inflates every count</li>
+      <li class="frag">Use a change feed with deletes, a delete flag at the source, or a periodic full reload compared by key</li>
     </ul>
   </div>
-  <aside class="notes"><p>"Updated since" extracts are the most common incremental load, because any table with an updated_at column offers one. They are fine for inserts and updates. Write the limit into the provenance record when it is the only route, and schedule the full reload. The load log of the lab records both tables: the method, the rows, and the watermark or the last arrival.</p></aside>
+  <aside class="notes"><p>Step 4 of Lab 4.3. Ask why the 36 stay. Press: no row to send. Press: what keeping them costs. Press: three remedies. "Updated since" extracts are the most common incremental load, because any table with an updated_at column offers one. They are fine for inserts and updates. Write the limit into the provenance record when it is the only route, and schedule the full reload. The load log of the lab records both tables: the method, the rows, and the watermark or the last arrival.</p></aside>
 </section>
 
 <section class="slide" id="check-load" data-lo="LO6">
@@ -373,28 +373,29 @@ def before_registration(df):
   <h2>One command: raw files in, the dataset and its evidence out</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Read</b>the raw sources, exactly as they arrived</div>
-    <div class="arrow">→</div><div class="step c-cyan"><b>2 · Clean and join</b>each step counts its rows; rows without a household are set aside</div>
-    <div class="arrow">→</div><div class="step c-purple"><b>3 · Check</b>every rule runs on the result</div>
-    <div class="arrow">→</div><div class="step c-coral"><b>4 · Write</b>tables with pseudonyms, the join log, the rule results, the report</div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Clean and join</b>each step counts its rows; rows without a household are set aside</div>
+    <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Check</b>every rule runs on the result</div>
+    <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>4 · Write</b>tables without names, the join log, the rule results, the report</div>
   </div>
   <ul class="bullets small mt">
-    <li><code>uv run python build_dataset.py</code>: under a minute on a laptop for 40,000 registrations and 210,000 log rows</li>
-    <li>Nothing is edited by hand between raw files and outputs</li>
-    <li>A rebuild is compared with the last one: the same rows, the same content</li>
+    <li class="frag" data-frag="e"><code>uv run python build_dataset.py</code>: under a minute on a laptop for 40,000 registrations and 210,000 log rows</li>
+    <li class="frag" data-frag="e">Nothing is edited by hand between raw files and outputs</li>
+    <li class="frag" data-frag="e">Each rebuild is compared with the last: same rows, same content</li>
   </ul>
-  <aside class="notes"><p>The reference build does what the labs of Days 2 to 4 practised, on the full sources, in one file of about 300 lines. Open it and scroll once: participants recognise their own functions. A notebook is where a step is worked out; the build is where it lives afterwards. In the lab, the fingerprint of the rebuilt table equals that of the reference table.</p></aside>
+  <aside class="notes"><p>Press, three times: one step each. Press: the command, and what makes it trustworthy. The reference build does what the labs of Days 2 to 4 practised, on the full sources, in one file of about 300 lines. Open it and scroll once: participants recognise their own functions. A notebook is where a step is worked out; the build is where it lives afterwards. In the lab, the fingerprint of the rebuilt table equals that of the reference table.</p></aside>
 </section>
 
 <section class="slide" id="keyed-hash" data-lo="LO6">
-  <div class="kicker">Applying FN-106 in the build</div>
-  <h2>Minimise, replace identifiers with a keyed pseudonym, generalise what travels</h2>
+  <div class="kicker">Personal data in the build</div>
+  <h2>Minimise, replace identifiers, generalise what travels</h2>
+  <div class="callout recap"><b>Recap.</b> A <dfn data-term="pseudonym|pseudonyms|pseudonymised|pseudonymisation">pseudonym</dfn> replaces an identifier with a code; made by a <dfn data-term="keyed hash|keyed hashes">keyed hash</dfn>, only the key's holder can link it back.</div>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Minimise</h4><p class="small mb0">Name, phone and ID number serve matching, then leave. The dataset keeps a household key.</p></div>
-    <div class="card c-purple"><h4>Keyed hash</h4><p class="small mb0">HMAC with a key kept outside the repository. A plain hash falls to a list of known ID numbers.</p></div>
-    <div class="card c-coral"><h4>Generalise</h4><p class="small mb0">Exact date, district and size single out most households; the year and a size band, almost none.</p></div>
+    <div class="card c-teal frag"><h4>Minimise</h4><p class="small mb0">Name, phone and ID number serve matching, then leave. The dataset keeps a household key.</p></div>
+    <div class="card c-purple frag"><h4>Replace</h4><p class="small mb0">HMAC (hash-based message authentication code), its key outside the repository. A plain hash falls to a list of known ID numbers.</p></div>
+    <div class="card c-coral frag"><h4>Generalise</h4><p class="small mb0">Exact date, district and size single out most households; the year and a size band, almost none.</p></div>
   </div>
-  <p class="small mt">Pseudonymised data is still personal data: a household table travels only under an agreement.</p>
-  <aside class="notes"><p>FN-106 taught pseudonymisation, the keyed hash and quasi-identifiers; this slide places them in the build. pseudonym() in build_dataset.py is HMAC-SHA256 with the key read from DS202_KEY; the reference build falls back to a teaching key plainly labelled as not a secret, which a capstone repository must not do. On the 37,333 active households, district, exact registration date and exact size are unique for more than nine in ten. Sources: Personal Data Destruction, Anonymization and Pseudonymisation Guideline; Python documentation, hmac.</p></aside>
+  <p class="small mt frag">Pseudonymised data is still personal data: a household table travels only under an agreement.</p>
+  <aside class="notes"><p>Read the recap line. Press, three times: one step each. Press: what pseudonymised data still is. Pseudonymisation, the keyed hash and quasi-identifiers are recalled here, not taught (depth is in FN-106); this slide places them in the build. pseudonym() in build_dataset.py is HMAC-SHA256 with the key read from DS202_KEY; the reference build falls back to a teaching key plainly labelled as not a secret, which a capstone repository must not do. On the 37,333 active households, district, exact registration date and exact size are unique for more than nine in ten. Sources: Personal Data Destruction, Anonymization and Pseudonymisation Guideline; Python documentation, hmac.</p></aside>
 </section>
 
 <section class="slide" id="report-parts" data-lo="LO6">
@@ -407,13 +408,13 @@ def before_registration(df):
     <tr><td>3 · Sources</td><td>owner, refresh date, classification</td><td>the provenance records</td></tr>
     <tr><td>4 · Row counts per step</td><td>what went in, what was set aside and why</td><td>the join log</td></tr>
     <tr><td>5 · Rules</td><td>how many ran, which failed</td><td>the rule results</td></tr>
-    <tr><td>6 · Limits</td><td>what the dataset cannot support</td><td>you</td></tr>
+    <tr class="frag"><td>6 · Limits</td><td>what the dataset cannot support</td><td>you</td></tr>
   </table>
-  <aside class="notes"><p>The first five parts are assembled by a program. The sixth is the analyst's work and the part the programmes director reads most closely. The structure follows the idea of a datasheet for a dataset, cut to one page for one question. Sources: Gebru and others, Datasheets for Datasets.</p></aside>
+  <aside class="notes"><p>Read parts 1 to 5 and where each comes from, then ask where the sixth comes from. Press: you. The first five parts are assembled by a program. The sixth is the analyst's work and the part the programmes director reads most closely. The structure follows the idea of a datasheet for a dataset, cut to one page for one question. Sources: Gebru and others, Datasheets for Datasets.</p></aside>
 </section>
 
 <section class="slide" id="no-typed-number" data-lo="LO6">
-  <div class="kicker">Lab 4.4, step 2</div>
+  <div class="kicker">Numbers from the build</div>
   <h2>No number in the report is typed by hand</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="Lab 4.4"><code class="language-python">def headline(facts):
@@ -425,11 +426,11 @@ def before_registration(df):
             f"standard {facts['standard']})")</code></pre>
     <ul class="bullets small">
       <li>A typed number stays when the next rebuild changes the data</li>
-      <li>The lab checks it: every number in your headline must occur in the facts the build wrote</li>
-      <li>An AI-assistant may improve the wording after your draft exists. The numbers still come from the build</li>
+      <li class="frag">The lab checks it: every number in your headline must occur in the facts the build wrote</li>
+      <li class="frag">An AI-assistant may improve the wording after your draft exists. The numbers still come from the build</li>
     </ul>
   </div>
-  <aside class="notes"><p>The AI-use rule for this lab: AI-assistant, after the participant's own draft, for wording only; the participant records what was asked and what was kept. A model that rewrites a sentence can also change 2.06 into 2.6. The check that compares the numbers of the text with the facts catches that.</p></aside>
+  <aside class="notes"><p>Step 2 of Lab 4.4. Press: how the lab checks it. Press: where an assistant fits. The AI-use rule for this lab: AI-assistant, after the participant's own draft, for wording only; the participant records what was asked and what was kept. A model that rewrites a sentence can also change 2.06 into 2.6. The check that compares the numbers of the text with the facts catches that.</p></aside>
 </section>
 
 <section class="slide" id="limits" data-lo="LO6">
@@ -437,45 +438,45 @@ def before_registration(df):
   <h2>Limits: what this dataset cannot support</h2>
   <ul class="bullets">
     <li>Household size is missing for <b>18.1%</b> of the 35,665 households, and more often for large ones</li>
-    <li>For D09, D17 and D24 the verdict against the standard depends on the assumption: <b>undecided</b></li>
-    <li>B12 sent no rows for 10 to 18 August: its districts look less served than they were</li>
-    <li>811 log rows could not be tied to a household; they are set aside, not counted</li>
-    <li>D29 and D30 have no row in the open table of 2022: coverage of need cannot be stated there</li>
-    <li>Sizes are reported by households and not verified</li>
+    <li class="frag">For D09, D17 and D24 the verdict against the standard depends on the assumption: <b>undecided</b></li>
+    <li class="frag">B12 sent no rows for 10 to 18 August: its districts look less served than they were</li>
+    <li class="frag">811 log rows could not be tied to a household; they are set aside, not counted</li>
+    <li class="frag">D29 and D30 have no row in the open table of 2022: coverage of need cannot be stated there</li>
+    <li class="frag">Sizes are reported by households and not verified</li>
   </ul>
-  <aside class="notes"><p>Each limit is a sentence with a number and a consequence. Compare with "the data has some quality issues", which is true of every dataset and tells the reader nothing. Ask participants which limit changes what the programmes director does on Monday; most say the three undecided districts, and that one goes first.</p></aside>
+  <aside class="notes"><p>Press, five times: one limit each; ask which day found it before each press. Each limit is a sentence with a number and a consequence. Compare with "the data has some quality issues", which is true of every dataset and tells the reader nothing. Ask participants which limit changes what the programmes director does on Monday; most say the three undecided districts, and that one goes first.</p></aside>
 </section>
 
 <section class="slide" id="what-may-leave" data-lo="LO2">
-  <div class="kicker">Lab 4.4, step 3</div>
+  <div class="kicker">What may leave</div>
   <h2>Before a file is committed or attached, a program looks at it</h2>
   <table class="t small">
     <tr><th>Build output</th><th>Grain</th><th>Decision</th></tr>
-    <tr><td>join_log.csv, rule_results.csv, the report</td><td>aggregate</td><td>may leave</td></tr>
-    <tr><td>households.csv, handouts_q3.csv</td><td>household, pseudonymised</td><td>only under an agreement, generalised</td></tr>
-    <tr class="hl"><td>set_aside.csv</td><td>log row, keys as typed</td><td>stays inside</td></tr>
+    <tr><td>join_log.csv, rule_results.csv, the report</td><td>counts and totals</td><td>may leave</td></tr>
+    <tr class="frag"><td>households.csv, handouts_q3.csv</td><td>household, pseudonymised</td><td>only under an agreement, generalised</td></tr>
+    <tr class="hl frag"><td>set_aside.csv</td><td>log row, keys as typed</td><td>stays inside</td></tr>
   </table>
   <ul class="bullets small mt-s">
-    <li>Set-aside rows keep each key as typed, so the branch can repair it: useful inside, unfit to travel</li>
-    <li>A scan for identifier patterns in every output is one more rule of the build</li>
+    <li class="frag">Set-aside rows keep each key as typed, so the branch can repair it: useful inside, unfit to travel</li>
+    <li class="frag">A scan for identifier patterns in every output is one more rule of the build</li>
   </ul>
-  <aside class="notes"><p>The lab's scan searches each column for a household id, a ten-digit number starting with 1 and a mobile number, and finds them in one file only. In a capstone repository the set-aside rows appear as log id, branch and reason; the key as typed stays out. The classification of each output follows the provenance record of its sources (LO2).</p></aside>
+  <aside class="notes"><p>Step 3 of Lab 4.4. Ask, row by row, whether each output may leave. Press: the household tables. Press: the set-aside rows. Press: why. Press: the scan that enforces it. The lab's scan searches each column for a household id, a ten-digit number starting with 1 and a mobile number, and finds them in one file only. In a capstone repository the set-aside rows appear as log id, branch and reason; the key as typed stays out. The classification of each output follows the provenance record of its sources (LO2).</p></aside>
 </section>
 
 <section class="slide" id="capstone-questions" data-lo="LO6">
   <div class="kicker">The capstone</div>
   <h2>A second city, the same four kinds of source, other faults</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Question A</h4><p class="small mb0">Parcels per eligible household per month, by district, in the second quarter of 2026.</p></div>
-    <div class="card c-purple"><h4>Question B</h4><p class="small mb0">Kilograms handed out per household member, by branch, against kilograms received.</p></div>
-    <div class="card c-coral"><h4>Question C</h4><p class="small mb0">Share of eligible households that received no parcel in the quarter, by registration channel.</p></div>
+    <div class="card c-teal frag"><h4>Question A</h4><p class="small mb0">Parcels per eligible household per month, by district, in the second quarter of 2026.</p></div>
+    <div class="card c-purple frag"><h4>Question B</h4><p class="small mb0">Kilograms handed out per household member, by branch, against kilograms received.</p></div>
+    <div class="card c-coral frag"><h4>Question C</h4><p class="small mb0">Share of eligible households that received no parcel in the quarter, by registration channel.</p></div>
   </div>
   <ul class="bullets small mt">
-    <li>You deliver a public repository that rebuilds with one command, and defend it in eight minutes</li>
-    <li>During the defence the assessor corrupts one input file; you show which rule fails and why</li>
-    <li>No raw personal field is committed, synthetic or not</li>
+    <li class="frag" data-frag="r">You deliver a public repository that rebuilds with one command, and defend it in eight minutes</li>
+    <li class="frag" data-frag="r">During the defence the assessor corrupts one input file; you show which rule fails and why</li>
+    <li class="frag" data-frag="r">No raw personal field is committed, synthetic or not</li>
   </ul>
-  <aside class="notes"><p>The brief is labs/capstone/README.md; the data is made by prepare_data.py --capstone with another seed, smaller volumes and its faults in other branches. Participants choose a question in the lab and may change it. The reference build may be reused as a starting point. What is assessed is what they understand, change and add: their own provenance records, the population of their question, the range of their estimate, and a suite that answers a corrupted input with a readable failure. AI assistance is allowed in full in the capstone, but no row of personal data, synthetic or real, goes to an external assistant.</p></aside>
+  <aside class="notes"><p>Press, three times: one question each. Press: what is delivered and how it is assessed. The brief is labs/capstone/README.md; the data is made by prepare_data.py --capstone with another seed, smaller volumes and its faults in other branches. Participants choose a question in the lab and may change it. The reference build may be reused as a starting point. What is assessed is what they understand, change and add: their own provenance records, the population of their question, the range of their estimate, and a suite that answers a corrupted input with a readable failure. AI assistance is allowed in full in the capstone, but no row of personal data, synthetic or real, goes to an external assistant.</p></aside>
 </section>
 
 <section class="slide" id="check-report" data-lo="LO6">
@@ -503,11 +504,11 @@ def before_registration(df):
   <div class="kicker">Day 4 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Rules run every time</h4><p class="small mb0">Written from the dictionary, named by dimension, tested on a broken copy. Some faults show only between two fields or two sources.</p></div>
-    <div class="card c-purple"><h4>Load twice, same table</h4><p class="small mb0">Overwrite a partition; apply a change feed in order from a watermark. An "updated since" copy cannot see a delete.</p></div>
-    <div class="card c-coral"><h4>The report is built, the limits are written</h4><p class="small mb0">Numbers from the build. Limits from you: the fault, its size, what it does to the decision.</p></div>
+    <div class="card c-teal frag"><h4>Rules run every time</h4><p class="small mb0">Written from the dictionary, named by dimension, tested on a broken copy. Some faults show only between two fields or two sources.</p></div>
+    <div class="card c-purple frag"><h4>Load twice, same table</h4><p class="small mb0">Overwrite a partition; apply a change feed in order from a watermark. An "updated since" copy cannot see a delete.</p></div>
+    <div class="card c-coral frag"><h4>The report is built, the limits are written</h4><p class="small mb0">Numbers from the build. Limits from you: the fault, its size, what it does to the decision.</p></div>
   </div>
-  <aside class="notes"><p>Go back over the four days in one sentence each: describe the sources before touching them; repair with rules and counts; say why a value is missing and how far the answer can move; make it rebuildable, safe to re-run and safe to share. The capstone asks for all four on data nobody has cleaned for them.</p></aside>
+  <aside class="notes"><p>Press, three times: one card per idea, said in your own words first. Then go back over the four days in one sentence each: describe the sources before touching them; repair with rules and counts; say why a value is missing and how far the answer can move; make it rebuildable, safe to re-run and safe to share. The capstone asks for all four on data nobody has cleaned for them.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Capstone">
@@ -515,9 +516,8 @@ def before_registration(df):
   <h2>Your repository, rebuilt live</h2>
   <ul class="bullets">
     <li>Choose question A, B or C and build from the raw files of the second city</li>
-    <li>One command; a provenance file; a rule suite; a README with row counts, rule results and the range of your estimate</li>
-    <li>Eight minutes of defence, four of questions, and one input file corrupted by the assessor</li>
-    <li>Keep every raw personal field out of the repository</li>
+    <li class="frag">One command; a provenance file; a rule suite; a README with row counts, rule results and the range of your estimate</li>
+    <li class="frag">Eight minutes of defence, four of questions, and one input file corrupted by the assessor</li>
   </ul>
-  <aside class="notes"><p>Hand out the brief (labs/capstone/README.md) and the rubric: provenance 15, joins and reconciliation 25, cleaning and validation 25, missing data and sensitivity 20, personal data and reproducibility 15. Tell participants to run their build from a fresh clone before they submit: a build that works only on its author's machine is the most common reason for a failed defence.</p></aside>
+  <aside class="notes"><p>Press: what to deliver. Press: the defence; repeat that no raw personal field goes into the repository. Hand out the brief (labs/capstone/README.md) and the rubric: provenance 15, joins and reconciliation 25, cleaning and validation 25, missing data and sensitivity 20, personal data and reproducibility 15. Tell participants to run their build from a fresh clone before they submit: a build that works only on its author's machine is the most common reason for a failed defence.</p></aside>
 </section>
