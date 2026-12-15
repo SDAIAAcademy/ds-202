@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-202/index.html"
@@ -15,7 +15,7 @@ Data Science Track · 4 teaching days + capstone day · 26 hours · Level 200
 
 Turn four raw sources into an analysis dataset that rebuilds with one command, with its provenance, its rules and an honest account of what is missing
 
-Participants assemble an analysis dataset for a fictional food bank network from four sources: registrations with personal data, branch logs, a donations API and open population data. They record provenance, join with key and cardinality checks, clean Arabic and English text, dates and units, write validation rules that rerun on every build, and measure how missing data and measurement error move a headline estimate. Personal data are minimised and pseudonymised, and the dataset rebuilds from raw sources with one command.
+Participants assemble an analysis dataset for a fictional food bank network from four sources: registrations with personal data, branch logs, a donations API and open population data. They record provenance, licences and the lawful basis of outside data, prove a paged extract complete, parse files written with different conventions, match records without a key and build golden records by survivorship rules, write validation rules that rerun on every build, load increments that can run twice, and measure how missing data and measurement error move a headline estimate. Personal data are minimised and pseudonymised, and the dataset rebuilds from raw sources with one command.
 
 **Who it is for:** Practitioners. Graduates and early-career analysts who have completed the FN courses or passed the placement test, and analysts moving into data science.
 
@@ -23,7 +23,7 @@ Participants assemble an analysis dataset for a fictional food bank network from
 
 ## The case study
 
-**Ghilal Food Bank Network.** Ghilal Food Bank Network (شبكة غِلال لبنوك الطعام) is a fictional network of 14 branches serving the 30 districts of a fictional city, Madinat Al-Sidr. Its programmes director asks how many parcels an eligible household received per month in each district in the third quarter of 2026; participants assemble the answer from 40,000 registrations with personal data, 210,000 branch log rows, a local donations API and an open district population table. All data is synthetic and generated with a fixed seed, with planted encoding faults, duplicate and mistyped keys, gaps, unit errors and missing household sizes that each lab finds.
+**A charity food bank network.** The case organisation is a fictional charity food bank network (شبكة خيرية لبنوك الطعام) with 14 branches serving the 30 districts of a fictional city. Its programmes director asks how many parcels an eligible household received per month in each district in the third quarter of 2026; participants assemble the answer from 40,000 registrations with personal data, 210,000 branch log rows, a local donations API and an open district population table. Day 2 and day 4 add a stock API with a page cap, intake forms from three collection systems, call-centre and home-visit records, and weekly delivery files with a register change feed. All data is synthetic and generated with a fixed seed, with planted encoding faults, duplicate and mistyped keys, amounts written three ways, gaps, unit errors, repeated weekly files and missing household sizes that the labs find.
 
 ## The course
 
@@ -40,11 +40,10 @@ Slides: https://sdaiaacademy.github.io/ds-202/slides/day1.md
   - Load files as text whatever their encoding
   - Page through an API and reconcile with its total
   - Query a register in SQL and build a source inventory
-  - Prove a paged retrieval complete; retry with a limit, then alert
   - [Lab 1.2: Three ways in (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_2_load_logs_page.ipynb)
 - **Session 3: Provenance and sharing basis**
   - Write a provenance record with its six fields and a classification level
-  - State the sharing basis and its purpose
+  - State the sharing basis, licence or lawful basis, and its purpose
   - Pass and apply a reviewer checklist
   - [Lab 1.3: Two provenance records (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_3_write_provenance_records.ipynb)
 - **Session 4: Coverage and sampling frames**
@@ -53,31 +52,31 @@ Slides: https://sdaiaacademy.github.io/ds-202/slides/day1.md
   - Flag under-covered districts and word the caveat
   - [Lab 1.4: Who is not in the register (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_4_compare_registrations_open.ipynb)
 
-### Day 2: Join and clean
+### Day 2: Extract, parse and reconcile
 
 Slides: https://sdaiaacademy.github.io/ds-202/slides/day2.md
 
-- **Session 1: Encodings and Arabic text**
-  - Decode a file line by line and count each encoding
-  - Repair names that were decoded twice
-  - Normalise Arabic letters and digits into a key and log every repair
-  - [Lab 2.1: One file, three encodings (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_repair_mixed_encodings.ipynb)
-- **Session 2: Keys and cardinality**
-  - Repair mistyped keys by stated rules
-  - Test many-to-one before joining
-  - Reconcile rows in with rows out plus rows set aside
-  - [Lab 2.2: A join that loses nothing (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_join_logs_registrations.ipynb)
+- **Session 1: Paging, retries and complete extracts**
+  - Prove a paged extract complete with four checks
+  - Retry only what may pass, with backoff, a limit and Retry-After
+  - Split a window the service caps, and stop with an alert when retries run out
+  - [Lab 2.1: A complete extract, or a loud failure (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_page_api_complete.ipynb)
+- **Session 2: Parsing traps in forms and CSV files**
+  - Count the fields of every row and set aside rows a comma broke
+  - Parse amounts written with three conventions and Arabic-Indic digits, tested against known values
+  - Keep identifiers as text and test the cardinality of a join
+  - Write a parse log that adds up to the rows read
+  - [Lab 2.2: 1,300 forms, every value accounted for (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_parse_intake_forms.ipynb)
 - **Session 3: Matching without a clean key**
   - Block and score candidate pairs
   - Measure false matches and missed matches on labelled pairs
   - Choose a threshold and state its cost
-  - Build a master record field by field from records that disagree
   - [Lab 2.3: 300 records without a key (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_3_match_300_records.ipynb)
-- **Session 4: Types, units and dates**
-  - Decide a date layout per source from evidence
-  - Bring weights in two units to one, and catch mislabelled ones
-  - Write a change log with a count per rule
-  - [Lab 2.4: One calendar, one unit (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_standardise_three_date.ipynb)
+- **Session 4: Golden records and survivorship rules**
+  - Stack sources with their source and date, and find the conflicts
+  - Choose source rank or recency field by field, with a tie-break
+  - Keep the source and date of every surviving value, and log what each source supplied
+  - [Lab 2.4: One record per household, and the reason for every value (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_build_golden_records.ipynb)
 
 ### Day 3: Missing data and measurement
 
@@ -87,12 +86,12 @@ Slides: https://sdaiaacademy.github.io/ds-202/slides/day3.md
   - Tabulate missingness against observed fields
   - Tell the three mechanisms apart with evidence
   - Give the direction of bias each one causes
+  - Estimate from a stratified sample with its recorded rates
   - [Lab 3.1: Six gaps, six mechanisms (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_1_classify_six_missingness.ipynb)
 - **Session 2: Imputation and its cost**
   - Compute a complete-case estimate and say what it assumes
   - Impute a single value and a value within groups
   - Compare the estimates overall and by district
-  - Weight a survey for nonresponse after a follow-up of nonrespondents
   - [Lab 3.2: Three estimates of one number (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_2_estimate_parcels_per.ipynb)
 - **Session 3: Sensitivity ranges**
   - Compute the logical bounds of an estimate
@@ -103,10 +102,10 @@ Slides: https://sdaiaacademy.github.io/ds-202/slides/day3.md
   - Measure reporting error against an audit
   - Simulate random and one-directional error
   - Say what a proxy measures and what it does not
-  - Link a series across a changed question, or report the break
+  - Harmonise a measurement across a calibration change, or report the break
   - [Lab 3.4: When the answer itself is wrong (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_4_simulate_self_report.ipynb)
 
-### Day 4: Validate and protect
+### Day 4: Validate, load and report
 
 Slides: https://sdaiaacademy.github.io/ds-202/slides/day4.md
 
@@ -120,11 +119,11 @@ Slides: https://sdaiaacademy.github.io/ds-202/slides/day4.md
   - Write a rule across two sources
   - Produce a failure report a data owner can act on
   - [Lab 4.2: Three rules across fields and sources (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_2_add_three_consistency.ipynb)
-- **Session 3: Minimise and pseudonymise**
-  - Re-link a plain hash with a list and by enumeration
-  - Replace identifiers with a keyed hash
-  - Measure uniqueness on quasi-identifiers and reduce it by generalising
-  - [Lab 4.3: A pseudonym that holds (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_replace_national_id.ipynb)
+- **Session 3: Incremental loads and change capture**
+  - Show why an append load is not safe to re-run
+  - Overwrite a partition so that a re-run changes nothing
+  - Apply a change feed in order from a watermark, deletes included
+  - [Lab 4.3: Load it twice, get the same table (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_load_batches_idempotent.ipynb)
 - **Session 4: A data-quality report**
   - Rebuild a dataset from raw sources with one command
   - Draft a data-quality report from the build outputs
@@ -151,12 +150,12 @@ A rebuildable dataset for one of three synthetic questions, in a public reposito
 
 ## Outcomes
 
-- **LO1** Describe missing-data mechanisms and kinds of measurement error and the bias each can introduce, given six scenarios from the case (Awareness) Evidence: mechanism and bias direction for each, at least five of six correct
-- **LO2** Prepare a provenance record per source covering origin, owner, coverage, sharing basis, refresh date and limits, given the four sources and their documentation (Applied) Evidence: a provenance file that passes a reviewer's checklist
-- **LO3** Implement joins with key checks, cardinality tests and reconciliation counts so that no row is silently lost or duplicated, given tables with seeded duplicate, missing and mistyped keys (Applied) Evidence: a join log of row counts per step and set-aside rows with reasons
-- **LO4** Configure validation rules for types, ranges, uniqueness, completeness and cross-field consistency that run on every rebuild, given the joined table and its data dictionary (Applied) Evidence: a rule suite that passes on the clean build and fails readably on a corrupted batch
+- **LO1** Describe missing-data mechanisms, including values missing because of their own size, and kinds of measurement error, including a change of instrument, and the bias each can introduce, given six scenarios from the case (Awareness) Evidence: mechanism and bias direction for each, at least five of six correct
+- **LO2** Prepare a provenance record per source covering origin, owner, coverage, sharing basis or licence, refresh date and limits, given the four sources and their documentation (Applied) Evidence: a provenance file that passes a reviewer's checklist
+- **LO3** Reconcile sources so that no row is silently lost or duplicated: a paged extract proven complete, records matched without a clean key, and golden records built by survivorship rules, with counts at every step, given an API, records without a shared key and sources that disagree (Applied) Evidence: an extraction log, a match threshold table and golden records with the source of every value, each with counts per step
+- **LO4** Configure parsing and validation rules for types, separators, ranges, uniqueness, completeness and cross-field consistency that run on every rebuild, given raw files and the data dictionary (Applied) Evidence: a parse log that adds up, and a rule suite that passes on the clean build and fails readably on a corrupted batch
 - **LO5** Analyse how complete-case analysis, imputation and a sensitivity range change a headline estimate, given parcels per eligible household by district, with 18% of household sizes missing (Applied) Evidence: a comparison table and a recommended estimate with its reason
-- **LO6** Build a rebuildable analysis dataset from raw sources with personal data minimised and pseudonymised, given a question set by the food bank and the four raw sources (Performance) Evidence: a repository that rebuilds with one command, with provenance, rules and quality report, defended live
+- **LO6** Build a rebuildable analysis dataset from raw sources, loaded incrementally so that a re-run gives the same table, with personal data minimised and pseudonymised, given a question set by the food bank and the four raw sources (Performance) Evidence: a repository that rebuilds with one command, with provenance, rules and quality report, defended live
 
 ## Tools
 
@@ -164,6 +163,7 @@ A rebuildable dataset for one of three synthetic questions, in a public reposito
 - **Dataframes and analytical SQL engine:** DuckDB, Polars, pandas
 - **Data validation rules:** Pandera, Great Expectations, SQL assertions
 - **Record matching:** Splink, RapidFuzz, rules written in SQL
+- **Incremental loads:** partition overwrite in SQL or a table format, change data capture from the database log, SQL MERGE
 
 ## Prerequisites
 
@@ -183,12 +183,14 @@ A rebuildable dataset for one of three synthetic questions, in a public reposito
 - [Data Classification Policy](https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf)
 - [Data Sharing Policy](https://sdaia.gov.sa/en/SDAIA/about/Documents/DataSharingPolicyEN.pdf)
 - [Open Data Policy](https://sdaia.gov.sa/en/SDAIA/about/Documents/OpenDataPolicy.pdf)
+- [Creative Commons Attribution 4.0 International, legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en)
 
 ### Missing data and documentation
 
 - [Stef van Buuren, Flexible Imputation of Missing Data, second edition (online book)](https://stefvanbuuren.name/fimd/)
 - [Donald B. Rubin, Inference and missing data, Biometrika 63(3), 1976](https://www.jstor.org/stable/2335739)
 - [Gebru and others, Datasheets for Datasets](https://arxiv.org/abs/1803.09010)
+- [Sharon L. Lohr, Sampling: Design and Analysis, third edition, chapter 3 (stratified sampling)](https://www.routledge.com/Sampling-Design-and-Analysis/Lohr/p/book/9780367279509)
 
 ### Tools and standards
 
@@ -203,9 +205,15 @@ A rebuildable dataset for one of three synthetic questions, in a public reposito
 - [Unicode Standard Annex 15: Unicode Normalization Forms](https://unicode.org/reports/tr15/)
 - [Python documentation: hmac](https://docs.python.org/3/library/hmac.html)
 - [RFC 2104: HMAC, Keyed-Hashing for Message Authentication](https://datatracker.ietf.org/doc/html/rfc2104)
+- [RFC 4180: Common Format and MIME Type for Comma-Separated Values (CSV) Files](https://www.rfc-editor.org/rfc/rfc4180)
+- [RFC 9110: HTTP Semantics (503 and Retry-After)](https://www.rfc-editor.org/rfc/rfc9110)
+- [RFC 6585: Additional HTTP Status Codes (429 Too Many Requests)](https://www.rfc-editor.org/rfc/rfc6585)
+- [Python documentation: csv](https://docs.python.org/3/library/csv.html)
+- [pandas documentation: read_csv, dtype and on_bad_lines](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)
+- [PostgreSQL documentation: logical decoding concepts (change data capture from the write-ahead log)](https://www.postgresql.org/docs/current/logicaldecoding-explanation.html)
 
 ---
 
 SDAIA Academy · Data Science Track · Data Acquisition, Preparation and Quality
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit df9ed5d
+Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit be899e6

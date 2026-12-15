@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -23,16 +23,16 @@ Day 3: Why values are missing, what each remedy assumes, and how far the headlin
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-202
 
-#### [day3#review-day-2] Rows that could not be joined
+#### [day3#review-day-2] Blanks that a loader made
 
 *Review of Day 2*
 
-**Question:** After key repair, 732 log rows have no household: 421 carry an id that is not in the register and 311 are blank. What happens to them?
+**Question:** 53 intake forms had no income on paper. A quick conversion turned 871 more written amounts into blanks, uncounted. Had it run, what would today's analysis see?
 
-- A. They drop out in the join; no action is needed
-- B. Each gets the most similar id in the register
-- C. They go to a set-aside file with a reason, and the join log counts them
-- D. They stay in the joined table with blank household fields
+- A. 924 missing incomes, most of them made by the loader
+- B. 53 missing incomes, and 871 conversion errors
+- C. No missing incomes: the loader fills what it cannot read
+- D. 871 incomes missing at random, and 53 for a reason
 
 #### [day3#agenda] Missing data and measurement
 
@@ -52,14 +52,14 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Tabulate missingness against observed fields
 - Tell the three mechanisms apart with evidence
 - Give the direction of bias each one causes
+- Estimate from a stratified sample with its recorded rates
 
 #### [day3#why-before-what] Ask why a value is missing before deciding what to do about it
 
 *The first question*
 
 - Household size is blank for **18.1%** of the 35,665 households of the question
-- Without a size, a household cannot be classified as eligible or not
-- Dropping them, filling them, or reporting a range: each is right under one reason for the blank and wrong under another
+- Dropping, filling or a range: each is right under one reason for the blank and wrong under another
 
 - **Where reasons come from.** From the people who produced the data, the source note, and data from outside. Rarely from the column itself.
 
@@ -73,7 +73,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | **MAR** · at random given what is recorded | fields you can see: a branch, a date | biased, unless you work within those fields |
 | **MNAR** · not at random | the missing value itself | biased, and the recorded data cannot show by how much |
 
-The names are Rubin's (1976). They describe the relation between a blank and the data, not a property of a column: one column can hold all three.
+Rubin's terms (1976): a relation between a blank and the data, not a property of a column.
 
 #### [day3#two-patterns] One column, two patterns: a paper form and a list that stops at 6
 
@@ -87,30 +87,50 @@ The names are Rubin's (1976). They describe the relation between a blank and the
 | B03, at the desk, before March 2025 | 43.4% |
 | B03, at the desk, from March 2025 | 4.1% |
 
-- The source note of Day 1 holds both reasons: the old paper form of B03 and B11 had no size field; the online form and the call script offer sizes 1 to 6
+- The source note holds both reasons: an old paper form with no size field; online and phone lists that stop at 6
 - A missing rate that differs between groups rules out MCAR. It does not tell MAR from MNAR
 
 #### [day3#audit-evidence] The audit shows what the register cannot: blank sizes are large sizes
 
 *Data from outside*
 
-**7.2 · 5.3** verified members on average: households with a blank size, and households with a recorded one
+**7.2 · 5.3** verified members on average: blank size, recorded size
 
-- 600 home visits in September 2026; the size was verified
 - Of the households with a blank size, 68% have 7 members or more; of the others, 25%
 - The value itself decided whether it was recorded: **MNAR**
-- No table of the register alone could have shown this
+
+#### [day3#audit-strata] The audit is a stratified sample: 300 from each group, at very different rates
+
+*How the audit was drawn*
+
+| Stratum, active households | Households | Visited | Rate | Verified mean size |
+| --- | --- | --- | --- | --- |
+| size blank | 6,704 | 300 | 4.5% | 7.22 |
+| size recorded | 30,629 | 300 | 1.0% | 5.26 |
+
+> **What goes wrong.** Pooling the 600 visits gives 6.24 members. Weighted by 1 ÷ rate, the mean is 5.61: half the visits come from the 18% with a blank size.
+
+#### [day3#recorded-rates] A sample can be used only if each row says its stratum and its rate
+
+*Keep the design with the data*
+
+- The audit file holds 600 verified sizes and nothing about how they were drawn
+- The design had to be rebuilt from the register
+- Record for every row: stratum, households in the stratum, number drawn, weight
+- Estimate within strata, then combine with the stratum shares; never pool
+
+- **In the provenance record.** Coverage: "600 visits, 300 per stratum (size blank, size recorded)". Limits: "strata rebuilt from the register of 31 August".
 
 #### [day3#rows-not-cells] B12 sent no rows for nine days of August
 
 *Missing data is not only blank cells*
 
-- 10 to 18 August 2026: not one log row from B12, and rows on every other day of nine months
+- 10 to 18 August 2026: not one log row from B12
 - No blank cell marks it. You find it only by counting rows per branch per day
 - The households of its districts show fewer parcels than they received
-- No field to impute: the remedy is to ask the branch operations lead for the file, or to report the gap
+- Nothing to impute: ask the branch for the file, or report the gap
 
-- **A blank with a known cause.** 734 weights at B09 are blank from 4 to 17 May: the scale was away. Cause and dates are recorded, so it is MAR. Parcels were counted as usual.
+- **A blank with a known cause.** 734 weights at B09 are blank from 4 to 17 May: the scale was away for repair. A recorded cause and dates: MAR.
 
 #### [day3#six-scenarios] Six gaps: the mechanism, and where it pushes a number
 
@@ -159,7 +179,6 @@ Tabulate where household sizes are missing, read the audit of home visits, inspe
 - Compute a complete-case estimate and say what it assumes
 - Impute a single value and a value within groups
 - Compare the estimates overall and by district
-- Weight a survey for nonresponse after a follow-up of nonrespondents
 
 #### [day3#no-neutral-option] Every way of handling a blank is an assumption about the households behind it
 
@@ -175,10 +194,10 @@ Tabulate where household sizes are missing, read the audit of home visits, inspe
 
 - 29,204 households take part; 6,461 do not
 - The 6,461 are larger, more often eligible, and receive 2 or 3 parcels per visit
-- Remove them, and the average of the eligible households that remain is too low
+- Without them, the average of the eligible households is too low
 - 1.985 is below the standard of 2: the network "fails"
 
-> **What goes wrong.** The code runs, no value was changed, and the result is reported as "the data". The assumption was never written down.
+> **What goes wrong.** No value changed, and the result is reported as "the data": the assumption was never written down.
 
 #### [day3#median-cost] The median gives every blank household five members
 
@@ -188,7 +207,7 @@ Tabulate where household sizes are missing, read the audit of home visits, inspe
 - But most blank households have 7 members or more: 6,000 SAR over 7 is 857, eligible; over the imputed 5 it is 1,200, "not eligible"
 - Their parcels leave the numerator with them
 
-- **And the spread shrinks.** 6,461 households at exactly one size: the distribution of sizes gets a spike that was never there.
+- **And the spread shrinks.** 6,461 households at one size: a spike that was never there.
 
 #### [day3#within-groups] Use a recorded field that carries information about the missing one
 
@@ -215,49 +234,13 @@ Tabulate where household sizes are missing, read the audit of home visits, inspe
 | median imputed | 2.003 | 11 |
 | imputed within groups | 2.060 | 7 |
 
-> **Six districts change side.** D04, D08, D09, D12, D17 and D24 are below the standard by one method and above it by another. A director who acts on the first table sends help to the wrong places.
-
-#### [day3#synthetic-reveal] With no size missing, the estimate would have been 2.062
-
-*What only synthetic data can show*
-
-| Item | Value |
-| --- | --- |
-| complete case | −0.077 |
-| median imputed | −0.059 |
-| imputed within groups | −0.002 |
-
-Distance from the value that complete data would have given. The generator knows the size every household would have reported; in real work this cell does not exist.
-
-#### [day3#unit-nonresponse] A survey's nonrespondents are not filled in: you go back for a sample of them
-
-*When whole answers are missing*
-
-1. **Phase 1 · phone** 1,200 households sampled; 639 answer (53%)
-2. **Phase 2 · follow-up** a random 1 in 4 of the 561 who did not: 140 visited at home, 123 answer
-3. **Weight** each phase 2 answer stands for 561 ÷ 123 = 4.56 nonrespondents
-
-> **Unit nonresponse** is a whole household with no answer, not a blank field. A small follow-up, chased hard, beats a large one chased lightly: it is the only evidence about the people who do not answer.
-
-#### [day3#nonresponse-weights] Weights for distance help a little; only the follow-up sees that nonrespondents differ
-
-*Three estimates of one share*
-
-| Method | "Parcels lasted" | Assumes |
-| --- | --- | --- |
-| phone respondents only | 64.8% | nonrespondents answer like respondents |
-| weighted by distance class | 63.4% | alike within near and far |
-| two-phase, with the follow-up | 55.4% | the 123 speak for the 561 |
-
-- Class weights: near households answered 63% of the time (weight 1.58), far ones 42% (weight 2.40)
-- They fix the share of far households, not who answers within a class
-- The follow-up shows nonrespondents in difficulty more often: MNAR, measured
+> **Six districts change side.** D04, D08, D09, D12, D17 and D24 are below the standard by one method and above it by another: act on the first table and help goes to the wrong places.
 
 #### [day3#check-imputation] Which estimate do you put first?
 
 *Checkpoint*
 
-**Question:** Sizes are blank mostly for large households, and branches hand out more parcels per visit to large households. Three estimates are on your desk. Which one do you present first, and why?
+**Question:** Sizes are blank mostly for large households, which receive more parcels per visit. Which of the three estimates do you present first?
 
 - A. Complete case: it changes no value
 - B. Median: simple and easy to explain
@@ -288,16 +271,6 @@ Estimate parcels per eligible household with complete cases, with the median siz
 - Build a plausible range by shifting the imputed values
 - Recommend one estimate with its range and its reason
 
-#### [day3#answerable-question] "Which estimate is right?" cannot be answered. "How far can it move?" can
-
-*Change the question*
-
-1. **1 · Logical bounds** assume nothing about the blank households
-2. **2 · A plausible range** assumptions you can defend, stated
-3. **3 · A recommendation** one estimate, its range, its reason
-
-> **A sensitivity analysis** varies what you assumed and reports what happens to the conclusion. It does not make the missing data less missing.
-
 #### [day3#logical-bounds] Whatever the 6,461 households are, the estimate lies between 1.775 and 2.133
 
 *Lab 3.3, step 1*
@@ -307,7 +280,7 @@ Estimate parcels per eligible household with complete cases, with the median siz
 - **Highest:** exactly those that collected many are eligible
 - No assumption about sizes can leave this interval
 
-- **Honest, and too wide.** The bounds straddle the standard of 2. They take "every blank household that collected nothing is eligible" as seriously as anything else.
+- **Honest, and too wide.** The bounds straddle the standard of 2: they treat the most extreme case as seriously as any other.
 
 #### [day3#plausible-range] Shift the imputed sizes: the estimate stays between 2.02 and 2.07
 
@@ -321,7 +294,7 @@ Estimate parcels per eligible household with complete cases, with the median siz
 | imputed size + 2 | 2.020 |
 | phone and online blanks are at least 7 | 2.040 |
 
-Recorded sizes never change. Only the guess is varied, by amounts the audit makes believable: blank households were about two members larger.
+Only the guesses vary, by amounts the audit makes believable.
 
 #### [day3#district-verdicts] Seven districts are below the standard under every scenario; three depend on it
 
@@ -331,7 +304,7 @@ Recorded sizes never change. Only the guess is varied, by amounts the audit make
 - **Depends · 3.** D09, D17, D24: between 1.98 and 2.02. Reported as "cannot be classified with these data".
 - **At or above · 20.** Above the standard whichever scenario is taken.
 
-> **Three verdicts, not two.** "Depends on the assumption" is a finding. It tells the director where one more audit would change a decision.
+> **Three verdicts, not two.** "Depends" is a finding: it shows where one more audit would change a decision.
 
 #### [day3#what-range-misses] D23 is "below" under every assumption about sizes, and is not below
 
@@ -348,7 +321,7 @@ Recorded sizes never change. Only the guess is varied, by amounts the audit make
 
 *Lab 3.3, step 4*
 
-- **The paragraph.** About 2.06 parcels per eligible household per month (2.02 to 2.07 under different assumptions about the 18% of households with no recorded size). Seven districts are below the standard under every assumption; for three the answer depends on it. We recommend filling blank sizes from similar households, because blank sizes are mostly large households.
+- **The paragraph.** About 2.06 parcels per eligible household per month (2.02 to 2.07 under different assumptions about the 18% with no recorded size). Seven districts are below the standard under every assumption; three depend on it. Blank sizes are filled from similar households, because they are mostly large households.
 
 - **An estimate**, not a list of three
 - **Its range**, and what was varied
@@ -389,14 +362,14 @@ Bound the estimate under best-case and worst-case assumptions about the househol
 - Measure reporting error against an audit
 - Simulate random and one-directional error
 - Say what a proxy measures and what it does not
-- Link a series across a changed question, or report the break
+- Harmonise a measurement across a calibration change, or report the break
 
 #### [day3#recorded-and-wrong] A value can be present, valid, and wrong
 
 *The other half of data quality*
 
 - Household size is **reported by the household** at registration and is not verified
-- It passes every rule, an integer between 1 and 20, and no rule can see that 7 should have been 5
+- It passes every rule; no rule can see that 7 should have been 5
 - Only a second measurement can: here, 289 audited households with a recorded size
 
 - **Two kinds of error.** **Random:** up as often as down, for anybody.
@@ -442,7 +415,7 @@ With the verified size none is eligible; with the reported size all five are. A 
 | over-report, 2.6% | −0.055 |
 | over-report, 5.2% | −0.107 |
 
-Shift of the headline from 2.060, averaged over 200 simulated registers. Over-reporters enter the denominator as eligible and collect almost nothing: the desk hands out by the family card.
+Shift of the headline from 2.060, averaged over 200 simulated registers.
 
 #### [day3#measurement-reveal] The recorded sizes already contain the error: the headline is about 0.07 too low
 
@@ -450,7 +423,6 @@ Shift of the headline from 2.060, averaged over 200 simulated registers. Over-re
 
 **2.062 → 2.131** the estimate with every size as reported, and with every size as it truly is
 
-- The direction was predictable from the audit; the size needed the simulation
 - Missing sizes cost up to 0.077; mis-reported sizes cost 0.069
 - Only the first had a column of blanks to warn you
 
@@ -462,33 +434,33 @@ Shift of the headline from 2.060, averaged over 200 simulated registers. Over-re
 - It disagrees with the recorded size for 1.5% of households that collected: a list for review
 - It is silent about households that never collected: 323 eligible by the register, none in nine months
 
-> **What goes wrong.** Defining "eligible" as "collected regularly". Every eligible household that was not served leaves the denominator, and every district looks well served.
+> **What goes wrong.** Defining "eligible" as "collected regularly": unserved households leave the denominator, and every district looks well served.
 
-#### [day3#instrument-change] Ask the old and the new question side by side for a while, and link the series with the ratio
+#### [day3#instrument-change] Weigh on the old and the new scale side by side, and put the old readings on the new basis
 
-*When the question itself changes*
+*When the instrument changes*
 
-| Month | Old: last month | New: last 7 days | Ratio |
+| Weighed on both, 14 days | Old | New | Ratio |
 | --- | --- | --- | --- |
-| 2026-01 | 31.5% | 24.8% | 0.787 |
-| 2026-02 | 32.1% | 24.8% | 0.773 |
-| 2026-03 | 32.7% | 25.1% | 0.768 |
+| dry goods, 54 parcels | 12.49 kg | 12.02 kg | 0.962 |
+| rice, 53 parcels | 10.45 kg | 10.05 kg | 0.962 |
+| dates, 53 parcels | 8.39 kg | 8.06 kg | 0.960 |
 
-- Share of households at the desk who say someone skipped a meal for lack of food; the wording changed in January 2026
-- Three months of overlap, half the households asked each version
-- Linking factor 0.776: October 2025 at 32.9% on the old question reads 25.5% on the new basis
+- B05 replaced its platform scale on 1 August 2026; the old one read about 4% high
+- Without the overlap, dry goods fall from 12.47 to 12.01 kg per parcel in August: the scale's drop
+- Factor 0.962: July reads 12.00 kg on the new basis, level with August
 
-#### [day3#comparability-break] If the ratio is not stable across months or groups, the series breaks: report two
+#### [day3#comparability-break] If the ratio differs by group or drifts, one factor distorts: report the break
 
 *When not to link*
 
-| A partner network's overlap | Old | New | Ratio |
+| B09's overlap | Old | New | Ratio |
 | --- | --- | --- | --- |
-| at the desk, on a card | 33.4% | 30.1% | 0.90 |
-| by phone, read aloud | 29.6% | 16.8% | 0.57 |
+| light parcels, under 8 kg | 6.12 kg | 6.06 kg | 0.99 |
+| heavy parcels, 12 kg and over | 13.41 kg | 12.49 kg | 0.93 |
 
-- One factor would move desk and phone households by different amounts
-- Break the series when the ratio drifts, differs by group, the reference period or definition changes, or there is no overlap
+- One factor would over-correct light parcels and under-correct heavy ones
+- Break the series when the ratio drifts, differs by group, or there is no overlap
 - Then: two series with a marked break, and no trend drawn across it
 
 #### [day3#check-direction] Which way does the headline move?
@@ -520,15 +492,15 @@ Measure the reporting error of household size in the audit, simulate random erro
 
 *Day 3 · wrap-up*
 
-- **Why, before what.** The reason for a blank comes from the source note and from outside data, and it decides which remedy is honest.
+- **Why, before what.** The reason for a blank, from the source note and outside data, decides which remedy is honest.
 - **An estimate, a range, a reason.** 2.06, between 2.02 and 2.07; seven districts below under every assumption, three undecided.
 - **A range covers what you varied.** Not the nine days of B12, and not sizes that were recorded wrong.
 
-#### [day3#next] Validate and protect, then choose your capstone question
+#### [day3#next] Validate, load and report, then choose your capstone question
 
 *Next · Day 4*
 
 - Rules that run on every rebuild, and a batch that breaks them
-- ID numbers replaced by a keyed hash, and an attempt to link them back
+- Loads that give the same table when they run twice, and a change feed with deletes
 - The quality report, written from the outputs of one command
 - Three capstone questions on a second extract with other faults

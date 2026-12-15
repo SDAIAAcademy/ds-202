@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,20 +12,20 @@ source: "https://sdaiaacademy.github.io/ds-202/"
 
 Turn four raw sources into an analysis dataset that rebuilds with one command, with its provenance, its rules and an honest account of what is missing
 
-Participants assemble an analysis dataset for a fictional food bank network from four sources: registrations with personal data, branch logs, a donations API and open population data. They record provenance, join with key and cardinality checks, clean Arabic and English text, dates and units, write validation rules that rerun on every build, and measure how missing data and measurement error move a headline estimate. Personal data are minimised and pseudonymised, and the dataset rebuilds from raw sources with one command.
+Participants assemble an analysis dataset for a fictional food bank network from four sources: registrations with personal data, branch logs, a donations API and open population data. They record provenance, licences and the lawful basis of outside data, prove a paged extract complete, parse files written with different conventions, match records without a key and build golden records by survivorship rules, write validation rules that rerun on every build, load increments that can run twice, and measure how missing data and measurement error move a headline estimate. Personal data are minimised and pseudonymised, and the dataset rebuilds from raw sources with one command.
 
 - **Audience:** Practitioners. Graduates and early-career analysts who have completed the FN courses or passed the placement test, and analysts moving into data science.
 - **Prerequisites:** FN-101 Python for Data and AI Work; FN-104 SQL and Data Wrangling; FN-106 Responsible Data and AI Practice in the Kingdom; Writes SQL joins and group-by queries without assistance; Setup: a laptop CPU with uv, or Google Colab. No key, account or model is needed. Run 00_setup_check and the two-hour pre-work notebook before Day 1; see labs/README.md.
-- **Case study:** Ghilal Food Bank Network: Ghilal Food Bank Network (شبكة غِلال لبنوك الطعام) is a fictional network of 14 branches serving the 30 districts of a fictional city, Madinat Al-Sidr. Its programmes director asks how many parcels an eligible household received per month in each district in the third quarter of 2026; participants assemble the answer from 40,000 registrations with personal data, 210,000 branch log rows, a local donations API and an open district population table. All data is synthetic and generated with a fixed seed, with planted encoding faults, duplicate and mistyped keys, gaps, unit errors and missing household sizes that each lab finds.
+- **Case study:** A charity food bank network: The case organisation is a fictional charity food bank network (شبكة خيرية لبنوك الطعام) with 14 branches serving the 30 districts of a fictional city. Its programmes director asks how many parcels an eligible household received per month in each district in the third quarter of 2026; participants assemble the answer from 40,000 registrations with personal data, 210,000 branch log rows, a local donations API and an open district population table. Day 2 and day 4 add a stock API with a page cap, intake forms from three collection systems, call-centre and home-visit records, and weekly delivery files with a register change feed. All data is synthetic and generated with a fixed seed, with planted encoding faults, duplicate and mistyped keys, amounts written three ways, gaps, unit errors, repeated weekly files and missing household sizes that the labs find.
 
 ## Outcomes
 
-- LO1 (Awareness): Describe missing-data mechanisms and kinds of measurement error and the bias each can introduce, given six scenarios from the case
-- LO2 (Applied): Prepare a provenance record per source covering origin, owner, coverage, sharing basis, refresh date and limits, given the four sources and their documentation
-- LO3 (Applied): Implement joins with key checks, cardinality tests and reconciliation counts so that no row is silently lost or duplicated, given tables with seeded duplicate, missing and mistyped keys
-- LO4 (Applied): Configure validation rules for types, ranges, uniqueness, completeness and cross-field consistency that run on every rebuild, given the joined table and its data dictionary
+- LO1 (Awareness): Describe missing-data mechanisms, including values missing because of their own size, and kinds of measurement error, including a change of instrument, and the bias each can introduce, given six scenarios from the case
+- LO2 (Applied): Prepare a provenance record per source covering origin, owner, coverage, sharing basis or licence, refresh date and limits, given the four sources and their documentation
+- LO3 (Applied): Reconcile sources so that no row is silently lost or duplicated: a paged extract proven complete, records matched without a clean key, and golden records built by survivorship rules, with counts at every step, given an API, records without a shared key and sources that disagree
+- LO4 (Applied): Configure parsing and validation rules for types, separators, ranges, uniqueness, completeness and cross-field consistency that run on every rebuild, given raw files and the data dictionary
 - LO5 (Applied): Analyse how complete-case analysis, imputation and a sensitivity range change a headline estimate, given parcels per eligible household by district, with 18% of household sizes missing
-- LO6 (Performance): Build a rebuildable analysis dataset from raw sources with personal data minimised and pseudonymised, given a question set by the food bank and the four raw sources
+- LO6 (Performance): Build a rebuildable analysis dataset from raw sources, loaded incrementally so that a re-run gives the same table, with personal data minimised and pseudonymised, given a question set by the food bank and the four raw sources
 
 ## Day 1: Find and document the sources
 
@@ -45,7 +45,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - **Session 1 · Start from the question, not the files**: The question fixes the unit, the population and the period; the variables follow
 - **Session 2 · Files, APIs and databases**: Files, an API and a database each fail differently: count what arrived against what was sent
-- **Session 3 · Provenance and sharing basis**: A record per source: origin, owner, coverage, sharing basis, refresh date and limits
+- **Session 3 · Provenance and sharing basis**: A record per source: origin, owner, coverage, sharing basis or licence, refresh date and limits
 - **Session 4 · Coverage and sampling frames**: A register lists who registered, not who is in need; an outside frame shows the gap
 
 ### Session 1: Start from the question, not the files
@@ -58,7 +58,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - List the fields a question needs, with a source for each
 - Name the fields left out and the gaps no source fills
 
-#### [day1#the-request] Ghilal Food Bank Network asks one question of four sources
+#### [day1#the-request] A charity food bank network asks one question of four sources
 
 *The case*
 
@@ -89,7 +89,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - The same income with 7 members: 857 per member, eligible
 - A household with no recorded size cannot be classified at all
 
-- **Why this matters on Day 3.** Household size is blank for 18% of the population of the question. The denominator of the headline depends on a field that is often missing.
+- **Why this matters on Day 3.** Size is blank for 18% of the population: the denominator depends on a field that is often missing.
 
 #### [day1#variables-first] From the answer to variables, from variables to fields, and only then to files
 
@@ -100,7 +100,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 3. **3 · Fields** one source field for each variable
 4. **4 · Files** request only those fields
 
-> **What goes wrong.** Starting from the files: every column looks useful, all of them are taken, and the question is bent to fit what happened to be there.
+> **What goes wrong.** Starting from the files: every column looks useful, all are taken, and the question bends to fit them.
 
 #### [day1#nine-fields] The answer needs 9 of the 34 fields
 
@@ -130,7 +130,7 @@ Two more, from the open table, are justified by the coverage check of Session 4.
 | collected_by | does not change a count of parcels |
 | note | free text can hold anything |
 
-> **The law, in one line.** The Personal Data Protection Law limits the content of personal data to the minimum necessary for the purpose. The cheapest moment to apply it is before the extract is requested.
+> **The law, in one line.** The Personal Data Protection Law limits personal data to the minimum the purpose needs. Apply it before the extract is requested.
 
 #### [day1#gaps] Three things the question needs are in no source
 
@@ -146,7 +146,7 @@ Two more, from the open table, are justified by the coverage check of Session 4.
 
 *Checkpoint*
 
-**Question:** The registration supervisor offers to add any register field to your extract. The headline is parcels per eligible household per month, by district. Which one do you ask her to include?
+**Question:** The registration supervisor offers any register field for your extract. The headline is parcels per eligible household per month, by district. Which field do you ask for?
 
 - A. household_size, because eligibility is income per member
 - B. national_id, to be sure of linking the right household
@@ -176,22 +176,21 @@ Take the question of the programmes director apart, list the variables it needs 
 - Load files as text whatever their encoding
 - Page through an API and reconcile with its total
 - Query a register in SQL and build a source inventory
-- Prove a paged retrieval complete; retry with a limit, then alert
 
 #### [day1#three-doors] Files, an API and a database fail in three different ways
 
 *How data arrive*
 
-- **Files.** Nothing describes them. Encoding, date layout and units are in nobody's head but the sender's. A file can come twice or not at all.
+- **Files.** Nothing describes them: encoding, layout and units are known only to the sender. A file can come twice or not at all.
 - **An API.** Data come in pages, the service can be busy, and records change while you read. It usually states a total.
 - **A database.** Types and keys are declared, but only the ones somebody declared. Your query decides what you see.
 
 #### [day1#text-first] Load every column as text first; decide types later, in steps you can count
 
-*Recap of FN-104, one step further*
+*Recap of FN-101, one step further*
 
 - B01 reads as UTF-8. **B03 fails** at its first Arabic name: it is in Windows-1256
-- B08 opens, but begins with three extra bytes, `EF BB BF`: a byte order mark that a spreadsheet wrote
+- B08 opens, but begins with `EF BB BF`: a byte order mark a spreadsheet wrote
 - As text, nothing is lost: 14 files, **210,000 rows**, every repair still ahead and countable
 
 > **What goes wrong.** The mark becomes part of the first column name, and `log_id` is "not found" in one file of fourteen.
@@ -210,7 +209,7 @@ while url:
 ```
 
 - The address of the next page comes from the answer; do not compute it
-- 503 means "busy, ask again"; how often, and then what, follows the paging proof
+- 503 means "busy, ask again"; how often, and then what, is Day 2
 - Keep the `total` the service reports: it is its claim about itself
 
 #### [day1#api-total] The API sent 12 records more than its own total
@@ -222,54 +221,6 @@ while url:
 - Donations kept arriving while the 26 pages were read
 - Four pages begin with records the page before ended with: 12 ids arrive twice; distinct ids are exactly 5,125
 - The inventory records the distinct count **and** the 12 that were dropped
-
-#### [day1#cursor-proof] A page number shifts while records arrive; a cursor does not, and four checks prove you read it all
-
-*Proving the end*
-
-- **Page numbers.** "Rows 401 to 600" of a table that grows. A new record shifts the rows after it: rows repeat across pages, or are skipped.
-- **A cursor.** The answer says "continue after this record". New arrivals do not move what is left to read.
-
-1. **Chain:** every request sent the cursor the answer before returned
-2. **End:** the last answer's next cursor is null
-3. **Keys:** no id twice, or the repeats counted and dropped
-4. **Count:** distinct ids equal the total the source states, or a count from a second route
-
-#### [day1#paging-log] The stock-movements API reports 2,346 records: was the retrieval complete?
-
-*Read the log, then decide*
-
-| Request | Cursor sent | Records (ids) | Next cursor |
-| --- | --- | --- | --- |
-| 1 | none | 500 (1 to 500) | c1 |
-| 2 | c1 | 500 (501 to 1,000) | c2 |
-| 3 | c2 | 500 (1,001 to 1,500) | c3 |
-| 4 | c4 | 346 (2,001 to 2,346) | null |
-
-> **No.** The end check passes and the keys are unique, but request 4 sent `c4` where the answer before returned `c3`. Ids 1,501 to 2,000 were never asked for: 1,846 received of 2,346.
-
-#### [day1#retry-backoff] Retry only what may pass next time, wait longer each time, and stop at a limit
-
-*When the source is busy*
-
-| Attempt | Answer | Wait before the next |
-| --- | --- | --- |
-| 1 | 503 busy | 1 s |
-| 2 | 503 busy | 2 s |
-| 3 | timeout | 4 s |
-| 4 | 429 too many | 8 s, the cap |
-| 5 | 503 busy | none: give up |
-
-- **Retry:** 503, 429 and timeouts. **Never:** 400, 401, 404; asking again gives the same answer
-- The wait doubles up to a cap, with a little random jitter so many clients do not retry in step
-- Five attempts and 15 seconds of waiting, then the run stops
-
-#### [day1#retry-alert] A failed ingestion stops the build and tells a person; it never continues with what it has
-
-*When retries run out*
-
-- **What goes wrong.** The loop catches the last error, logs "warning" and moves on. The build finishes green with a page missing, and the paging log that would show it is what nobody reads.
-- **The alert.** Source, request and cursor, attempts and the last answer, the time of the last good extract, and the owner to call, by role. The build keeps yesterday's extract and says so.
 
 #### [day1#register-sql] 40,000 rows describe 39,820 households
 
@@ -333,7 +284,7 @@ Load the 14 branch log files whatever their encoding, page through the donations
 *Session 3*
 
 - Write a provenance record with its six fields and a classification level
-- State the sharing basis and its purpose
+- State the sharing basis, licence or lawful basis, and its purpose
 - Pass and apply a reviewer checklist
 
 #### [day1#why-provenance] Somebody will ask where a number came from, and you will not be in the room
@@ -395,23 +346,36 @@ The national policy has four levels: Top Secret, Secret, Restricted and Public. 
 
 > **And the gap between them is a limit.** A table about 2022 used in 2026 describes a city that has since grown, unevenly.
 
+#### [day1#licence] Record the licence of external data, and meet its conditions
+
+*Open is a licence, and a licence has conditions*
+
+| Record | For the open district table |
+| --- | --- |
+| licence and version | open licence with attribution, as stated on the portal |
+| attribution text | publisher, title, release |
+| conditions | say that values were changed; no endorsement implied |
+
+- A table found online with no licence is not open: the publisher keeps its rights
+- Share-alike or non-commercial terms travel with every derived table
+- A licence covers the data; it does not make personal data in it free to use
+
+#### [day1#lawful-basis] Personal data from another organisation needs a lawful basis of its own
+
+*Applying FN-106 to an outside source*
+
+- A partner charity offers its list of 2,100 households, with phones, to find households missing from the register
+- The register's approval does not cover it: another source, another purpose
+- The law lists the cases in which personal data may come from someone other than the person
+
+- **Before the file arrives.** The basis and who confirmed it · a sharing agreement · the purpose · the fields, no more · retention.
+
 #### [day1#weak-record] A record written in a hurry fails eight checks
 
 *Lab 1.3, step 3*
 
 - **The draft.** origin: "files" · owner: "operations" · coverage: "this year" · sharing basis: "internal" · refresh date: "October" · limits: "messy" · classification: "Internal"
 - **Repaired from the source note.** One row per handout, 1 January to 30 September 2026, all 14 branches. Copy of 2026-10-03. Four limits, among them: a week can be uploaded twice or be missing, and no file says so.
-
-"Internal" is not one of the four levels. "This year" will be false in January.
-
-#### [day1#limits-feed-later] A limit written on Day 1 is an explanation on Day 3
-
-*Why limits earn their place*
-
-- "The online form and the call script offer sizes 1 to 6 only": why sizes are missing for large households
-- "No size field on the paper form of B03 and B11 before March 2025": why they are missing at two branches
-- "Sizes are reported, not verified": why an audit was needed
-- "A week can be missing, and no file says so": why a district can look under-served
 
 #### [day1#check-provenance] Which coverage line passes a reviewer?
 
@@ -474,12 +438,12 @@ With an inner join the table has 28 tidy rows, and 2,523 households leave the an
 
 | Item | Value |
 | --- | --- |
-| D07 Al-Mahjar | 0.31 |
-| D22 Al-Jabal | 0.34 |
-| D26 Wadi Al-Sidr | 0.34 |
-| D15 Al-Sahil | 0.36 |
+| District D07 | 0.31 |
+| District D22 | 0.34 |
+| District D26 | 0.34 |
+| District D15 | 0.36 |
 | 23 other districts | 0.71 to 0.90 |
-| D03 Al-Waha | 1.18 |
+| District D03 | 1.18 |
 
 #### [day1#over-100] Coverage of 118% says the frame is old, not that the register is wrong
 
@@ -496,7 +460,7 @@ With an inner join the table has 28 tidy rows, and 2,523 households leave the an
 
 *A first kind of missing data*
 
-- Missing **values**: the household is there, a field is blank. Day 3, Sessions 1 to 3
+- Missing **values**: the household is there, a field is blank (Day 3)
 - Missing **units**: the household is not in the data at all
 - Households far from a branch register less; they are also the ones served least
 - The headline is therefore too kind to exactly the districts it is meant to find
@@ -546,24 +510,24 @@ Count registered households per district in SQL, join them to the open table wit
 - **Count before you read.** What arrived against what the source says: 5,125 of 5,125, 40,000 rows for 39,820 households, and logs that say nothing.
 - **Write down what a source cannot do.** Six fields per source, and a coverage table that keeps four districts from looking well served.
 
-#### [day1#next] Join and clean: every repair counted
+#### [day1#next] Extract, parse and reconcile: every row counted
 
 *Next · Day 2*
 
-- One register file in three states of encoding, and names that must match
-- 210,000 log rows joined to the register without losing or adding a row
+- An API that caps, throttles and fails: a complete extract or a loud failure
+- 1,300 intake forms with quoted commas, three ways of writing money and leading zeros
 - 300 walk-in records with no key at all
-- Three date layouts and two weight units that no file declares
+- Three sources that disagree about the same households
 
-## Day 2: Join and clean
+## Day 2: Extract, parse and reconcile
 
-Bytes, keys, people without keys, dates and units, each repair counted
+A complete extract, forms parsed without a lost value, records matched without a key, one record per household
 
-#### [day2#title] Join and clean
+#### [day2#title] Extract, parse and reconcile
 
 *SDAIA Academy · Data Acquisition, Preparation and Quality*
 
-Day 2: Bytes, keys, people without keys, dates and units, each repair counted
+Day 2: A complete extract, forms parsed without a lost value, records matched without a key, one record per household
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-202
 
@@ -571,233 +535,262 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 1*
 
-**Question:** The inventory of Day 1 shows 210,000 log rows from 14 files, and the logs state no total of their own. What does that line of the inventory allow you to say?
+**Question:** The inventory shows 210,000 log rows from 14 files; the logs state no total. What may you say?
 
 - A. The logs are complete: 210,000 rows arrived
 - B. 210,000 rows arrived; whether any are missing or doubled is unknown
 - C. The logs are wrong: a round number is suspicious
 - D. The logs cannot be used until the branches state totals
 
-#### [day2#agenda] Join and clean
+#### [day2#agenda] Extract, parse and reconcile
 
 *Today*
 
-- **Session 1 · Encodings and Arabic text**: One file, several encodings: decide line by line, repair, and match on a normalised key
-- **Session 2 · Keys and cardinality**: Repair keys by rule, test the cardinality, and make the row counts add up
+- **Session 1 · Paging, retries and complete extracts**: Four checks prove a paged extract complete; retries have a limit, and a failure stops the build loudly
+- **Session 2 · Parsing traps in forms and CSV files**: The separator, the quoting and the type of a key belong to the source: decide per system, test, count
 - **Session 3 · Matching without a clean key**: Block, score and choose a threshold on labelled pairs: a false match costs most
-- **Session 4 · Types, units and dates**: Layout and unit belong to the source, not the value: decide per branch, convert, log
+- **Session 4 · Golden records and survivorship rules**: Source rank for what one source measures better, recency for what changes, and a source for every value
 
-### Session 1: Encodings and Arabic text
+### Session 1: Paging, retries and complete extracts
 
-#### [day2#s1] Encodings and Arabic text
+#### [day2#s1] Paging, retries and complete extracts
 
 *Session 1*
 
-- Decode a file line by line and count each encoding
-- Repair names that were decoded twice
-- Normalise Arabic letters and digits into a key and log every repair
+- Prove a paged extract complete with four checks
+- Retry only what may pass, with backoff, a limit and Retry-After
+- Split a window the service caps, and stop with an alert when retries run out
 
-#### [day2#three-states] A line of the register is in one of three states, and no encoding reads them all
+#### [day2#cap-per-window] One request for the quarter returns 2,500 records of 6,893, and no error
 
-*One file, appended from 14 exports*
-
-| State | What you see | Lines |
-| --- | --- | --- |
-| UTF-8, correct | علان-واحد فلان-ست الفلاني-س | most |
-| Windows-1256 bytes (B03, B11) | fails as UTF-8 | 5,458 |
-| UTF-8 that was decoded twice (B06) | ظپظ„ط§ظ†-ط§ط«ظ†ط§ظ† …: valid UTF-8, wrong letters | 2,732 names |
-
-> **What goes wrong.** Reading the whole file as Windows-1256 raises no error: every byte is a letter in that code page. The 34,542 UTF-8 lines become nonsense, quietly.
-
-#### [day2#line-by-line] Decide per line: valid UTF-8 is UTF-8; what is not is the legacy code page
-
-*The decision rule*
+*The stock-movements API, third quarter*
 
 ```python
-# file: Lab 2.1 · decode
-def decode(b: bytes):
-    try:
-        return b.decode("utf-8"), "utf-8"
-    except UnicodeDecodeError:
-        return b.decode("cp1256"), "cp1256"
+# file: Lab 2.1 · the fifth page
+{"data": [... 500 records],
+ "next": None,
+ "total": 6893,
+ "truncated": True}
 ```
 
-- Arabic in Windows-1256 is almost never valid UTF-8, so the test is safe in this direction
-- Return the encoding with the text and **count** it
-- The count has a shape: all 5,458 lines are from two branches. A scatter over all branches would mean the rule is wrong
+- The service returns at most 2,500 records per window: five pages of 500
+- The last page says `next` is null, so a loop ends cleanly
+- Only the count fails: 2,500 distinct ids against a total of 6,893
+- Split the window by month: 2,310 + 2,196 + 2,387 = 6,893, each under the cap
 
-#### [day2#decoded-twice] Undo the wrong step, and prove the rule leaves correct text alone
+#### [day2#cursor-proof] A page number shifts while records arrive; a cursor does not. Four checks prove the end
 
-*The state that raises no error anywhere*
+*Proving the end*
 
-1. **1 · Typed** فلان-اثنان stored as UTF-8 bytes
-2. **2 · Misread** the branch system read the bytes as Windows-1256 and saved the result
-3. **3 · Repair** `s.encode("cp1256").decode("utf-8")`
+- **Page numbers.** "Rows 401 to 600" of a table that grows. A new record shifts the rows after it: rows repeat across pages, or are skipped.
+- **A cursor.** The answer says "continue after this record". New arrivals do not move what is left to read.
 
-- Correct Arabic does not survive that round trip: the decode fails and the function returns the text unchanged
-- So the function is safe on all 40,000 names, and changes 2,732, every one at B06
+1. **Chain:** every request sent the cursor the answer before returned
+2. **End:** the last answer's next cursor is null
+3. **Keys:** no id twice, or the repeats counted and dropped
+4. **Count:** distinct ids equal the total the source states, or a count from a second route
 
-#### [day2#letters-and-keys] A key is a normalised copy for matching; the stored name is never replaced
+#### [day2#paging-log] The stock-movements API reports 2,346 records: was the retrieval complete?
 
-*After the bytes, the letters*
+*Read the log, then decide*
 
-| Rule | Example |
-| --- | --- |
-| drop marks and the stretch mark | عِلّان → علان |
-| one alef; ى → ي; ة → ه | أحد → احد |
-| join عبد to the next word | عبد الفلان → عبدالفلان |
-| one space between words | trailing and double spaces go |
+| Request | Cursor sent | Records (ids) | Next cursor |
+| --- | --- | --- | --- |
+| 1 | none | 500 (1 to 500) | c1 |
+| 2 | c1 | 500 (501 to 1,000) | c2 |
+| 3 | c2 | 500 (1,001 to 1,500) | c3 |
+| 4 | c4 | 346 (2,001 to 2,346) | null |
 
-24,391 distinct Arabic names as typed are 21,252 distinct keys: about one "different" name in eight was a spelling variant.
+> **No.** The end check passes and the keys are unique, but request 4 sent `c4` where the answer before returned `c3`. Ids 1,501 to 2,000 were never asked for: 1,846 received of 2,346.
 
-#### [day2#digits-hide] An ID number typed in Arabic-Indic digits is a different string
+#### [day2#retry-backoff] Retry only what may pass next time, wait longer each time, and stop at a limit
 
-*Digits are text too*
+*When the source is busy*
 
-**39,851 → 39,820** distinct national ids, before and after the digit rule
+| Attempt | Answer | Wait before the next |
+| --- | --- | --- |
+| 1 | 503 busy | 1 s |
+| 2 | 503 busy | 2 s |
+| 3 | timeout | 4 s |
+| 4 | 429 too many | 8 s, the cap |
+| 5 | 503 busy | none: give up |
 
-- One branch typed 2,784 ID numbers as ١٠٩٠…
-- 31 households registered there and again elsewhere: one person, two strings
-- A count of distinct people, or a join on the id, was wrong with no error
-- Normalise digits in every key before you compare it with anything
+- **Retry:** 503, 429 and timeouts. **Never:** 400, 401, 404; asking again gives the same answer
+- The wait doubles up to a cap, with random jitter so clients do not retry in step
+- A 429 with `Retry-After: 4`: wait at least 4 s, whatever your own schedule says
+- Five attempts and 15 seconds of waiting, then the run stops
 
-#### [day2#repair-log] A repair that is not counted cannot be checked, repeated or reversed
+#### [day2#retry-alert] A failed ingestion stops the build and tells a person; it never continues with what it has
 
-*The habit of the day*
+*When retries run out*
 
-- **A rule.** Written as code, applied to every row, never by hand to a few.
-- **A count.** One line per rule in a log: how many rows it changed, and where.
-- **The original.** Kept beside the repaired value, so a reviewer can disagree.
+- **What goes wrong.** The loop catches the last error, logs a warning and moves on. The build finishes green with a page missing.
+- **The alert.** Source, request and cursor, attempts and the last answer, the time of the last good extract, and the owner to call, by role. The build keeps yesterday's extract and says so.
 
-> **The same three in every lab today:** a repair log, a join log, a threshold table, a change log.
+#### [day2#extraction-log] The extraction log: one line per window, with its four checks, retries and waits
 
-#### [day2#check-encoding] Which loader do you trust?
+*Lab 2.1, step 4*
+
+| Window | Pages | Records | Total | Four checks | Retries | Waited |
+| --- | --- | --- | --- | --- | --- | --- |
+| July | 5 | 2,310 | 2,310 | pass | 2 × 429 | 8.0 s |
+| August | 5 | 2,196 | 2,196 | pass | 503, timeout, 503 | 2.3 s |
+| September | 5 | 2,387 | 2,387 | pass | 2 × 503 | 1.4 s |
+| Quarter | 15 | 6,893 | 6,893 | pass | 7 | 11.7 s |
+
+On a night of outage, September answers 503 five times: the run stops, an alert goes to the warehouse systems engineer, and the build keeps the last good extract.
+
+#### [day2#check-extract] Five pages, a null cursor, and a count that does not match
 
 *Checkpoint*
 
-**Question:** A file was appended from several systems. Four loaders are proposed. Which one do you run?
+**Question:** A quarter's extract returns five pages, the last with a null next cursor, no id twice: 2,500 records. The API states a total of 6,893. What do you do?
 
-- A. Read it all as Windows-1256: it raises no error
-- B. Read it as UTF-8 and replace undecodable bytes with a mark
-- C. Let a detection library pick the encoding of the file
-- D. Decode line by line, UTF-8 first, and count the lines of each encoding
+- A. Accept it: the chain and the end check pass
+- B. Retry the same request with longer waits
+- C. Split the window under the cap, and accept each part only when its count equals its total
+- D. Ignore the total: the service reports it wrongly
 
-#### [day2#lab-2-1] One file, three encodings
+#### [day2#lab-2-1] A complete extract, or a loud failure
 
 Lab 2.1 · 25 min
 
-Decode the register extract line by line, repair the names that were decoded twice, normalise Arabic letters and digits into matching keys, and write the repair log that shows what the digits were hiding.
+Chain the cursors of a simulated stock-movements API and prove each window complete, write a retry policy with backoff, jitter and Retry-After, split a quarter that the service caps, and stop with an alert for a person when retries run out.
 
-[D2_1_repair_mixed_encodings.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_repair_mixed_encodings.ipynb)
+[D2_1_page_api_complete.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_page_api_complete.ipynb)
 
-- [ ] Decode the extract line by line and count (6 min)
-- [ ] Repair the names that were decoded twice (6 min)
-- [ ] Normalise letters and digits into keys (8 min)
-- [ ] The repair log, and what the digits were hiding (5 min)
-- [ ] ✱ Stretch: Names in Latin letters: case and hyphens
+- [ ] Chain the cursors and run the four checks (6 min)
+- [ ] A retry policy: what to retry, how long to wait, when to stop (7 min)
+- [ ] Find the cap and split the window (6 min)
+- [ ] The extraction log, and a night that must fail loudly (6 min)
+- [ ] ✱ Stretch: Retry-After against your own wait
 
-### Session 2: Keys and cardinality
+### Session 2: Parsing traps in forms and CSV files
 
-#### [day2#s2] Keys and cardinality
+#### [day2#s2] Parsing traps in forms and CSV files
 
 *Session 2*
 
-- Repair mistyped keys by stated rules
-- Test many-to-one before joining
-- Reconcile rows in with rows out plus rows set aside
+- Count the fields of every row and set aside rows a comma broke
+- Parse amounts written with three conventions and Arabic-Indic digits, tested against known values
+- Keep identifiers as text and test the cardinality of a join
+- Write a parse log that adds up to the rows read
 
-#### [day2#three-silent-failures] A join can lose rows, add rows, and report neither
+#### [day2#three-states] Bytes first: the register extract mixes encodings, so it is decoded line by line
 
-*Many handouts, one household*
+*Recap of FN-101, on the register*
 
-- **Lost.** A key typed by hand does not match. In an inner join the handout disappears.
-- **Added.** A household that is in the register twice gets every handout twice.
-- **Unnoticed.** The result is a table of plausible size. Nothing compares it with what went in.
-
-The remedy has three parts, in this order: repair keys by rule, test the cardinality, count rows at every step.
-
-#### [day2#key-repair] A repair is safe when it cannot change which household is meant
-
-*Lab 2.2, step 1*
-
-| As typed | Rule | Safe because |
+| State of a line | Lines | Rule |
 | --- | --- | --- |
-| `h482913` | upper-case | case carries no information in this id |
-| ` H482913 ` | strip spaces | nor do spaces |
-| `H-482913` | remove the hyphen | nor a separator |
-| `H48O913` | letter O to digit 0 | after the H only digits are possible |
+| UTF-8, correct | 34,542 | keep |
+| Windows-1256 bytes (B03, B11) | 5,458 | UTF-8 fails, so decode as Windows-1256 |
+| UTF-8 decoded twice (B06) | 2,732 names | undo the wrong step |
 
-> **Never a repair:** replacing an id by "the most similar one in the register". That picks a household, and it can pick the wrong one.
+> **What goes wrong.** Reading it all as Windows-1256 raises no error: every byte is a letter there. `G.registry_text()` decodes line by line and counts each state.
 
-#### [day2#cardinality-test] Without the test, 209,620 rows went in and 210,585 came out
+#### [day2#quoted-commas] A comma inside a field is safe only inside quotes
 
-*Lab 2.2, step 2*
+*1,300 intake forms from three collection systems*
 
-```python
-# file: Lab 2.2
-logs.merge(reg, on="household_id",
-           how="left",
-           validate="many_to_one")
-# MergeError: Merge keys are not unique
-# in right dataset
+```
+# file: intake_2026-10.csv
+000192,A,…,D14,6,,"lives alone, cannot carry"
+00008,C,…,D22,4,٣٬٤٥٠ ر.س,lives alone, cannot carry
 ```
 
-- A left join never loses a left row; it **adds** one for every extra match on the right
-- 180 household ids are in the register twice: +965 rows, every one a handout counted double
-- `validate` turns the assumption "one row per household" into a test that stops the join
+- A field that holds a comma, a quote or a line break is enclosed in quotes (RFC 4180). Systems A and B quote; C does not: 38 rows have 10 fields
+- pandas stops at line 30; told to skip bad lines it returns 1,262 rows and no count of the 38
+- Read with the `csv` module, count the fields of every row, and set the 38 aside with a reason
 
-#### [day2#set-aside] Rows without a household are set aside with a reason, not deleted
+#### [day2#separators] 2.400,50 and 2,400.50 are the same income: the separator belongs to the system, not the value
 
-*What cannot be joined*
+*One amount, three ways of writing it*
 
-| Reason | Rows |
-| --- | --- |
-| key not in the register | 421 |
-| blank key | 311 |
-| set aside | 732 |
-
-- They are handouts that happened: deleting them is an undercount with no trace
-- The file goes to the owner of the logs; a corrected key enters the next build
-- Unknown keys are spread over every branch: well-formed typing errors
-
-#### [day2#join-log] The join log: every row that came in is on one of its lines
-
-*The evidence of LO3*
-
-| Step | Rows | Note |
+| System | Writes | Thousands · decimals |
 | --- | --- | --- |
-| log rows read | 210,000 | 14 branch files |
-| exact copies dropped | 209,620 | 380 rows: a week of B02 uploaded twice |
-| keys repaired | 209,620 | 2,446 keys by four rules |
-| set aside | 732 | 421 unknown, 311 blank |
-| joined to a household | 208,888 | many to one, tested |
+| A · tablet app, English settings | `SAR 2,400` · `2,400.50` · `2400` | comma · dot |
+| B · spreadsheet, European settings | `2.400,50` · `3.650` | dot · comma |
+| C · forms typed in Arabic | ٢٬٤٠٠ ر.س · `2٬400` | ٬ · ٫ |
 
-210,000 = 380 copies + 732 set aside + 208,888 joined.
+Decide per system from its own rows, as for a date layout: in B a comma is always followed by two digits and a dot by three, so the comma is the decimal mark.
 
-#### [day2#check-join] More rows out than in
+#### [day2#currency-text] One line of code blanked 871 written amounts and created 109 incomes under 100 SAR
+
+*What a quick conversion does*
+
+```python
+# file: the quick way
+pd.to_numeric(forms.monthly_income,
+              errors="coerce")
+```
+
+- `SAR 2,400` and every amount in Arabic-Indic digits become blank, with no count
+- B's `3.650` becomes 3.65 SAR: plausible, and enough to make any household eligible
+- The rule: remove the currency text, map digits and separators for the system, convert, and test against amounts you know
+
+#### [day2#digits-hide] A number typed in Arabic-Indic digits is a different string until a rule maps it
+
+*Digits are text too*
+
+**39,851 → 39,820** distinct national IDs in the register, before and after the digit rule
+
+- One branch typed 2,784 ID numbers as ١٠٩٠…: 31 households counted twice
+- System C writes six amounts in ten, and some phones, in the same digits
+- Map ٠ to ٩ to 0 to 9 in every key and amount before you compare or convert
+
+#### [day2#leading-zeros] Read as a number, form 000123 and form 00123 become the same form
+
+*Lab 2.2, step 3*
+
+```python
+# file: Lab 2.2 · keys
+pd.read_csv(f)             # 930 distinct of 1,262
+pd.read_csv(f, dtype=str)  # 1,262 distinct
+forms.merge(slips, on="form_no",
+            validate="one_to_one")
+```
+
+- System A numbers its forms 000001 onwards, system C 00001 onwards: as numbers they collide
+- The join to the delivery slips then returns 1,964 rows for 1,262 forms
+- An identifier made of digits is still text: form numbers, phones, national IDs
+
+#### [day2#parse-log] The parse log: every form is on one line, with a reason
+
+*The evidence of the session*
+
+| System | Amount parsed | Blank on the form | Row set aside |
+| --- | --- | --- | --- |
+| A | 501 | 19 | 0 |
+| B | 390 | 20 | 0 |
+| C | 318 | 14 | 38: unquoted comma |
+| All | 1,209 | 53 | 38 |
+
+1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 732 set aside + 208,888 joined.
+
+#### [day2#check-parse] A conversion without an error
 
 *Checkpoint*
 
-**Question:** A left join of 209,620 log rows to the register returns 210,585 rows and no error. What is the first thing you check?
+**Question:** System B writes amounts such as `2.400,50` and `3.650`. A loader runs `pd.to_numeric` on the column and reports no error. What did `3.650` become, and what is the fix?
 
-- A. Whether household_id is unique in the register
-- B. How many log keys have no match in the register
-- C. Whether a branch file was loaded twice
-- D. Nothing: drop duplicate rows from the result
+- A. 3,650 SAR; nothing needs fixing
+- B. 3.65 SAR; swap B's separators before converting, then test against known amounts
+- C. Nothing: the loader would have stopped
+- D. A blank; fill it with the median income
 
-#### [day2#lab-2-2] A join that loses nothing
+#### [day2#lab-2-2] 1,300 forms, every value accounted for
 
 Lab 2.2 · 25 min
 
-Repair the household ids of the logs, test the join against the register for one-to-many breaks, join, and write a join log in which rows in equal rows out plus rows set aside, each with a reason.
+Read 1,300 intake forms from three collection systems, set aside the rows an unquoted comma broke, parse incomes written with different separators, currency text and Arabic-Indic digits, keep form numbers and phones as text, and write a parse log that adds up.
 
-[D2_2_join_logs_registrations.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_join_logs_registrations.ipynb)
+[D2_2_parse_intake_forms.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_parse_intake_forms.ipynb)
 
-- [ ] Repair the keys and name what cannot be repaired (8 min)
-- [ ] Test the cardinality before joining (5 min)
-- [ ] Join and reconcile (7 min)
-- [ ] The join log and the set-aside file (5 min)
-- [ ] ✱ Stretch: Handouts dated before the registration
+- [ ] Count the fields of every line; set aside the lines a comma broke (6 min)
+- [ ] Parse amounts per system (8 min)
+- [ ] Keys stay text (5 min)
+- [ ] The parse log (6 min)
+- [ ] ✱ Stretch: Repair the lines whose extra comma is in the note
 
 ### Session 3: Matching without a clean key
 
@@ -808,7 +801,6 @@ Repair the household ids of the logs, test the join against the register for one
 - Block and score candidate pairs
 - Measure false matches and missed matches on labelled pairs
 - Choose a threshold and state its cost
-- Build a master record field by field from records that disagree
 
 #### [day2#no-key] 300 handouts were written on paper, with a name and no id
 
@@ -837,9 +829,9 @@ Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs s
 
 | Rule | Accepted | False | False-match rate | Missed of 255 |
 | --- | --- | --- | --- | --- |
-| name score ≥ 70 | 331 | 101 | 30.5% | 25 |
-| name score ≥ 85 | 146 | 12 | 8.2% | 121 |
-| name score ≥ 95 | 126 | 5 | 4.0% | 134 |
+| name score ≥ 70 | 331 | 102 | 30.8% | 26 |
+| name score ≥ 85 | 145 | 16 | 11.0% | 126 |
+| name score ≥ 95 | 125 | 5 | 4.0% | 135 |
 
 > **No threshold gives both.** Even at 95, five accepted pairs are the wrong household, and more than half of the true pairs are missed.
 
@@ -863,41 +855,11 @@ Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs s
 
 > **Report it like a join:** 300 records in, so many matched by rule, so many by review, so many unmatched.
 
-#### [day2#master-record-rules] A match joins records that disagree: decide field by field which value survives
-
-*After the match*
-
-| Field | Trusted first | Then |
-| --- | --- | --- |
-| phone | the most recent the household gave | the older one |
-| district | seen at a home visit | the latest form |
-| size | verified at a visit | the register |
-| income | the register | nothing else asks |
-
-- **Precedence:** per field, the most trusted source that has a value; a blank never wins
-- **Tie:** two sources of equal trust that disagree go to the most recent, or to review
-- **Lineage:** every surviving value keeps its source and date
-
-> **What goes wrong.** Keeping one whole row, the first or the newest: an old phone survives a new one.
-
-#### [day2#master-record-example] Each field of the master record comes from a different source
-
-*One household, three records*
-
-| Field | Register, 2023 | Walk-in form, March 2026 | Home visit, Sept. 2026 |
-| --- | --- | --- | --- |
-| phone | ending 870 | **ending 225** | blank |
-| district | D11 | D12 | **D12** |
-| size | 5 | 7 | **6** |
-| income | **4,800** | blank | blank |
-
-The register alone says 5 members in D11 on an old phone. The master record says 6 members in D12 on the phone ending 225, and names the source of each value.
-
 #### [day2#check-threshold] Which rule goes into the build?
 
 *Checkpoint*
 
-**Question:** A false match credits one family with another's parcels. On labelled pairs: name ≥ 70 accepts 331 with 101 false; name ≥ 95 accepts 126 with 5 false; name and phone accepts 173 with 0 false. Which do you automate?
+**Question:** A false match credits one family with another's parcels. On labelled pairs: name ≥ 70 accepts 331 with 102 false; name ≥ 95 accepts 125 with 5 false; name and phone accepts 173 with 0 false. Which do you automate?
 
 - A. Name ≥ 70: it finds the most matches
 - B. Name ≥ 95: 4.0% false is good enough
@@ -918,128 +880,135 @@ Match 300 walk-in records to the register of two branches by normalised name, me
 - [ ] Add the phone, measure again, choose (7 min)
 - [ ] ✱ Stretch: The review queue
 
-### Session 4: Types, units and dates
+### Session 4: Golden records and survivorship rules
 
-#### [day2#s4] Types, units and dates
+#### [day2#s4] Golden records and survivorship rules
 
 *Session 4*
 
-- Decide a date layout per source from evidence
-- Bring weights in two units to one, and catch mislabelled ones
-- Write a change log with a count per rule
+- Stack sources with their source and date, and find the conflicts
+- Choose source rank or recency field by field, with a tie-break
+- Keep the source and date of every surviving value, and log what each source supplied
 
-#### [day2#value-has-no-evidence] 03/07/2026 is 3 July at one branch and 7 March at another
+#### [day2#golden-why] Three sources hold the same 900 households, and they disagree
 
-*The same string, two days*
+*Before a home-delivery pilot*
 
-- 8 branches write `2026-07-03`
-- 4 branches write day first: `03/07/2026`
-- 2 branches, on donated software, write month first: `07/03/2026`
-- No file says which
+| Source | What it holds | Rows |
+| --- | --- | --- |
+| register | what the household reported when it registered | 900 |
+| call centre | updates of 2026: phone, district, sometimes a size | 662 |
+| home visits | a size counted in the home, a district seen | 318 |
 
-**36,002 of 91,403** slash dates in which both parts are 12 or less: the value alone cannot be read
+Linked by household id, they disagree on the phone for 202 households, the district for 79, the size for 109.
 
-#### [day2#layout-per-source] A layout belongs to the source: one unambiguous date settles the whole file
+#### [day2#master-record-rules] Decide field by field which value survives, and write down why
 
-*Where the evidence is*
+*Survivorship rules*
 
-1. **1 · Group by branch** a branch uses one layout
-2. **2 · Look for a part above 12** if the first part ever exceeds 12 it is the day
-3. **3 · Parse strictly** with that one format; a value that does not fit is an error
+| Field | Rule | Because |
+| --- | --- | --- |
+| phone | recency | it changes; the latest is the best guess |
+| district | recency | households move |
+| size | rank: visit, register, call | counted at a visit, reported on a call |
+| income | rank: register | nothing else asks |
 
-> **And then test the result.** Every branch has handouts in every month. A branch read with the wrong layout would have none after day 12.
+- **Source rank:** the most trusted source with a value wins, whatever its date
+- **Recency:** the most recent value wins
+- A blank never wins; a tie goes to the later date, or to review
+- **Lineage:** every surviving value keeps its source and date
 
-#### [day2#guessing-cost] Guessing day first for a month-first branch loses 61% and corrupts 36%
+#### [day2#master-record-example] Each field of the master record comes from a different source
 
-*The stretch of Lab 2.4*
+*One household, three records*
 
-| Item | Value |
-| --- | --- |
-| lost: no such date | 11,625 |
-| wrong, silently | 6,960 |
-| right by luck | 620 |
+| Field | Register, 2023 | Walk-in form, March 2026 | Home visit, Sept. 2026 |
+| --- | --- | --- | --- |
+| phone | ending 870 | **ending 225** | blank |
+| district | D11 | D12 | **D12** |
+| size | 5 | 7 | **6** |
+| income | **4,800** | blank | blank |
 
-The 19,205 handouts of B05, parsed day first with unreadable values turned into "no date". The 6,960 are the dangerous ones: a real-looking date, in the wrong month.
+The register alone says 5 members in D11 on an old phone. The master record says 6 members in D12 on the phone ending 225, and names the source of each value.
 
-#### [day2#units-evidence] The weight per parcel shows which unit a number is in
+#### [day2#whole-row-fails] Keeping one whole row suits no field: the first keeps old phones, the newest loses sizes
+
+*Lab 2.4, step 2*
+
+| Rule, on households whose sources disagree | Phone right | District right | Size right |
+| --- | --- | --- | --- |
+| the first registration | 5.9% | 0.0% | 66.1% |
+| the newest record, whatever its source | 87.1% | 100% | 39.4% |
+
+The newest record also leaves the size blank for 228 households: its call did not ask. A blank must never win over a value.
+
+#### [day2#rank-vs-recency] Recency suits a value that changes; source rank suits a value one source measures better
 
 *Lab 2.4, step 3*
 
-| Branch, unit as labelled | Median per parcel | Reading |
+| Field, on households whose sources disagree | Recency | Rank: visit, register, call |
 | --- | --- | --- |
-| B01, kg | 12.0 | kilograms: the packing standard |
-| B05, lb | 26.4 | pounds, labelled as pounds |
-| B13, kg (1,312 rows) | 26.4 | pounds labelled as kilograms |
-| B09, kg (150 rows) | above 9,000 | grams typed into a kilogram field |
+| phone | **93.6%** | 5.9% |
+| district | **100%** | 38.0% |
+| size | 42.2% | **89.0%** |
 
-Between 15 and 19.8 per parcel there is no value at all: the two clouds do not touch, so a rule can separate them.
+> **The network's rules:** phone and district by recency, size by rank. Over all 900 households: 79.9%, 94.3% and 95.7% right. One phone in five is still wrong, because no source holds the new number.
 
-#### [day2#blanks-stay] 734 blank weights stay blank
+#### [day2#survivorship-log] Every value names its source and date; the survivorship log counts what each source supplied
 
-*What cleaning must not do*
+*Lineage*
 
-- All at B09, 4 to 17 May: the scale was away for repair
-- A blank is not zero and is not 12 kg per parcel
-- Filling it is a decision about missing data, with consequences for every average of weight
-- The change log says "left missing", with the count
-
-- **Tomorrow.** Day 3 asks why a value is missing before deciding what to do about it. This one has a known cause and a recorded date range.
-
-#### [day2#change-log] The change log names every rule, its rows and its branches
-
-*Lab 2.4, step 4*
-
-| Change | Rows | Branches |
+| Field | Rule | Values by source |
 | --- | --- | --- |
-| dates read as ISO | 118,217 | 8 branches |
-| dates read day first | 52,731 | B03, B08, B10, B11 |
-| dates read month first | 38,672 | B05, B13 |
-| pounds to kilograms | 37,360 | B05, B13 |
-| pounds labelled kg | 1,312 | B13 |
-| grams to kilograms | 150 | B09 |
-| weight missing, left missing | 734 | B09 |
+| phone | recency | call 506 · register 394 |
+| district | recency | call 476 · register 256 · visit 168 |
+| size | rank | register 582 · visit 318 |
+| income | rank | register 900 |
 
-#### [day2#check-date] A date that could be two days
+- Each field adds up to 900: every household has a value and its source
+- Ties go to the later date, then the source name, so shuffled input gives the same table
+
+#### [day2#check-survivorship] Which rule for the household size?
 
 *Checkpoint*
 
-**Question:** A branch file holds `05/06/2026` and, further down, `09/27/2026`. How do you read the first date?
+**Question:** The register has a size for every household; the call centre for about half, newer and often counting relatives who stay for a while; home visits for a third, counted in the home. Which rule do you write for the size?
 
-- A. 5 June: day first is the convention here
-- B. 6 May: the file holds a second part above 12, so the month comes first
-- C. It cannot be known: set it aside as ambiguous
-- D. Either: let the date parser infer it
+- A. Visit first, then register, then call centre, whatever the dates
+- B. The most recent value wins
+- C. The register's value: it is complete
+- D. The average of the sources that have a value
 
-#### [day2#lab-2-4] One calendar, one unit
+#### [day2#lab-2-4] One record per household, and the reason for every value
 
 Lab 2.4 · 25 min
 
-Find the date layout of each branch from its own rows, parse every date with it, bring pounds, grams and mislabelled weights to kilograms, and write the change log.
+Stack the register, call-centre updates and home visits of 900 households, measure two whole-row rules, write survivorship rules field by field, and keep the source and date of every value in a survivorship log that does not depend on the order of the input.
 
-[D2_4_standardise_three_date.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_standardise_three_date.ipynb)
+[D2_4_build_golden_records.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_build_golden_records.ipynb)
 
-- [ ] Find the date layout of each branch (7 min)
-- [ ] Parse every date with the layout of its branch (5 min)
-- [ ] Bring every weight to kilograms (8 min)
-- [ ] The change log (5 min)
-- [ ] ✱ Stretch: What guessing value by value would have done
+- [ ] Stack the records and find the conflicts (5 min)
+- [ ] Two whole-row rules (5 min)
+- [ ] Field by field: source rank or recency (9 min)
+- [ ] Lineage, the survivorship log, and the same table twice (6 min)
+- [ ] ✱ Stretch: A phone too old to trust
 
 #### [day2#wrap-up] Three things to keep
 
 *Day 2 · wrap-up*
 
-- **No error is not correct.** The wrong encoding, the wrong date order and a doubled household all run without a message.
-- **Rows in = rows out + rows set aside.** 210,000 = 380 + 732 + 208,888. Each line has a reason.
-- **Evidence lives in the source.** The layout, the unit and the encoding are decided per file or per line, and measured before they are trusted.
+- **Complete, or a loud failure.** Four checks per window. A cap, a busy answer or an outage never becomes a quiet partial extract.
+- **Every row on one line of a log.** 1,300 forms = 1,209 parsed + 53 blank + 38 set aside. A conversion without a count is a guess.
+- **A rule per field, with its source.** Recency for the phone, rank for the size, and a source and date beside every value.
 
 #### [day2#next] Missing data and measurement: how far can the headline move?
 
 *Next · Day 3*
 
 - Household size is blank for 18% of the population of the question
-- Three reasons for a blank, and what each does to the estimate
+- Three reasons for a blank, and an audit drawn at two rates
 - Three estimates of one number, then a range you can defend
-- Sizes that are recorded, and wrong
+- Sizes that are recorded and wrong, and a scale that was replaced
 
 ## Day 3: Missing data and measurement
 
@@ -1053,16 +1022,16 @@ Day 3: Why values are missing, what each remedy assumes, and how far the headlin
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-202
 
-#### [day3#review-day-2] Rows that could not be joined
+#### [day3#review-day-2] Blanks that a loader made
 
 *Review of Day 2*
 
-**Question:** After key repair, 732 log rows have no household: 421 carry an id that is not in the register and 311 are blank. What happens to them?
+**Question:** 53 intake forms had no income on paper. A quick conversion turned 871 more written amounts into blanks, uncounted. Had it run, what would today's analysis see?
 
-- A. They drop out in the join; no action is needed
-- B. Each gets the most similar id in the register
-- C. They go to a set-aside file with a reason, and the join log counts them
-- D. They stay in the joined table with blank household fields
+- A. 924 missing incomes, most of them made by the loader
+- B. 53 missing incomes, and 871 conversion errors
+- C. No missing incomes: the loader fills what it cannot read
+- D. 871 incomes missing at random, and 53 for a reason
 
 #### [day3#agenda] Missing data and measurement
 
@@ -1082,14 +1051,14 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Tabulate missingness against observed fields
 - Tell the three mechanisms apart with evidence
 - Give the direction of bias each one causes
+- Estimate from a stratified sample with its recorded rates
 
 #### [day3#why-before-what] Ask why a value is missing before deciding what to do about it
 
 *The first question*
 
 - Household size is blank for **18.1%** of the 35,665 households of the question
-- Without a size, a household cannot be classified as eligible or not
-- Dropping them, filling them, or reporting a range: each is right under one reason for the blank and wrong under another
+- Dropping, filling or a range: each is right under one reason for the blank and wrong under another
 
 - **Where reasons come from.** From the people who produced the data, the source note, and data from outside. Rarely from the column itself.
 
@@ -1103,7 +1072,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | **MAR** · at random given what is recorded | fields you can see: a branch, a date | biased, unless you work within those fields |
 | **MNAR** · not at random | the missing value itself | biased, and the recorded data cannot show by how much |
 
-The names are Rubin's (1976). They describe the relation between a blank and the data, not a property of a column: one column can hold all three.
+Rubin's terms (1976): a relation between a blank and the data, not a property of a column.
 
 #### [day3#two-patterns] One column, two patterns: a paper form and a list that stops at 6
 
@@ -1117,30 +1086,50 @@ The names are Rubin's (1976). They describe the relation between a blank and the
 | B03, at the desk, before March 2025 | 43.4% |
 | B03, at the desk, from March 2025 | 4.1% |
 
-- The source note of Day 1 holds both reasons: the old paper form of B03 and B11 had no size field; the online form and the call script offer sizes 1 to 6
+- The source note holds both reasons: an old paper form with no size field; online and phone lists that stop at 6
 - A missing rate that differs between groups rules out MCAR. It does not tell MAR from MNAR
 
 #### [day3#audit-evidence] The audit shows what the register cannot: blank sizes are large sizes
 
 *Data from outside*
 
-**7.2 · 5.3** verified members on average: households with a blank size, and households with a recorded one
+**7.2 · 5.3** verified members on average: blank size, recorded size
 
-- 600 home visits in September 2026; the size was verified
 - Of the households with a blank size, 68% have 7 members or more; of the others, 25%
 - The value itself decided whether it was recorded: **MNAR**
-- No table of the register alone could have shown this
+
+#### [day3#audit-strata] The audit is a stratified sample: 300 from each group, at very different rates
+
+*How the audit was drawn*
+
+| Stratum, active households | Households | Visited | Rate | Verified mean size |
+| --- | --- | --- | --- | --- |
+| size blank | 6,704 | 300 | 4.5% | 7.22 |
+| size recorded | 30,629 | 300 | 1.0% | 5.26 |
+
+> **What goes wrong.** Pooling the 600 visits gives 6.24 members. Weighted by 1 ÷ rate, the mean is 5.61: half the visits come from the 18% with a blank size.
+
+#### [day3#recorded-rates] A sample can be used only if each row says its stratum and its rate
+
+*Keep the design with the data*
+
+- The audit file holds 600 verified sizes and nothing about how they were drawn
+- The design had to be rebuilt from the register
+- Record for every row: stratum, households in the stratum, number drawn, weight
+- Estimate within strata, then combine with the stratum shares; never pool
+
+- **In the provenance record.** Coverage: "600 visits, 300 per stratum (size blank, size recorded)". Limits: "strata rebuilt from the register of 31 August".
 
 #### [day3#rows-not-cells] B12 sent no rows for nine days of August
 
 *Missing data is not only blank cells*
 
-- 10 to 18 August 2026: not one log row from B12, and rows on every other day of nine months
+- 10 to 18 August 2026: not one log row from B12
 - No blank cell marks it. You find it only by counting rows per branch per day
 - The households of its districts show fewer parcels than they received
-- No field to impute: the remedy is to ask the branch operations lead for the file, or to report the gap
+- Nothing to impute: ask the branch for the file, or report the gap
 
-- **A blank with a known cause.** 734 weights at B09 are blank from 4 to 17 May: the scale was away. Cause and dates are recorded, so it is MAR. Parcels were counted as usual.
+- **A blank with a known cause.** 734 weights at B09 are blank from 4 to 17 May: the scale was away for repair. A recorded cause and dates: MAR.
 
 #### [day3#six-scenarios] Six gaps: the mechanism, and where it pushes a number
 
@@ -1189,7 +1178,6 @@ Tabulate where household sizes are missing, read the audit of home visits, inspe
 - Compute a complete-case estimate and say what it assumes
 - Impute a single value and a value within groups
 - Compare the estimates overall and by district
-- Weight a survey for nonresponse after a follow-up of nonrespondents
 
 #### [day3#no-neutral-option] Every way of handling a blank is an assumption about the households behind it
 
@@ -1205,10 +1193,10 @@ Tabulate where household sizes are missing, read the audit of home visits, inspe
 
 - 29,204 households take part; 6,461 do not
 - The 6,461 are larger, more often eligible, and receive 2 or 3 parcels per visit
-- Remove them, and the average of the eligible households that remain is too low
+- Without them, the average of the eligible households is too low
 - 1.985 is below the standard of 2: the network "fails"
 
-> **What goes wrong.** The code runs, no value was changed, and the result is reported as "the data". The assumption was never written down.
+> **What goes wrong.** No value changed, and the result is reported as "the data": the assumption was never written down.
 
 #### [day3#median-cost] The median gives every blank household five members
 
@@ -1218,7 +1206,7 @@ Tabulate where household sizes are missing, read the audit of home visits, inspe
 - But most blank households have 7 members or more: 6,000 SAR over 7 is 857, eligible; over the imputed 5 it is 1,200, "not eligible"
 - Their parcels leave the numerator with them
 
-- **And the spread shrinks.** 6,461 households at exactly one size: the distribution of sizes gets a spike that was never there.
+- **And the spread shrinks.** 6,461 households at one size: a spike that was never there.
 
 #### [day3#within-groups] Use a recorded field that carries information about the missing one
 
@@ -1245,49 +1233,13 @@ Tabulate where household sizes are missing, read the audit of home visits, inspe
 | median imputed | 2.003 | 11 |
 | imputed within groups | 2.060 | 7 |
 
-> **Six districts change side.** D04, D08, D09, D12, D17 and D24 are below the standard by one method and above it by another. A director who acts on the first table sends help to the wrong places.
-
-#### [day3#synthetic-reveal] With no size missing, the estimate would have been 2.062
-
-*What only synthetic data can show*
-
-| Item | Value |
-| --- | --- |
-| complete case | −0.077 |
-| median imputed | −0.059 |
-| imputed within groups | −0.002 |
-
-Distance from the value that complete data would have given. The generator knows the size every household would have reported; in real work this cell does not exist.
-
-#### [day3#unit-nonresponse] A survey's nonrespondents are not filled in: you go back for a sample of them
-
-*When whole answers are missing*
-
-1. **Phase 1 · phone** 1,200 households sampled; 639 answer (53%)
-2. **Phase 2 · follow-up** a random 1 in 4 of the 561 who did not: 140 visited at home, 123 answer
-3. **Weight** each phase 2 answer stands for 561 ÷ 123 = 4.56 nonrespondents
-
-> **Unit nonresponse** is a whole household with no answer, not a blank field. A small follow-up, chased hard, beats a large one chased lightly: it is the only evidence about the people who do not answer.
-
-#### [day3#nonresponse-weights] Weights for distance help a little; only the follow-up sees that nonrespondents differ
-
-*Three estimates of one share*
-
-| Method | "Parcels lasted" | Assumes |
-| --- | --- | --- |
-| phone respondents only | 64.8% | nonrespondents answer like respondents |
-| weighted by distance class | 63.4% | alike within near and far |
-| two-phase, with the follow-up | 55.4% | the 123 speak for the 561 |
-
-- Class weights: near households answered 63% of the time (weight 1.58), far ones 42% (weight 2.40)
-- They fix the share of far households, not who answers within a class
-- The follow-up shows nonrespondents in difficulty more often: MNAR, measured
+> **Six districts change side.** D04, D08, D09, D12, D17 and D24 are below the standard by one method and above it by another: act on the first table and help goes to the wrong places.
 
 #### [day3#check-imputation] Which estimate do you put first?
 
 *Checkpoint*
 
-**Question:** Sizes are blank mostly for large households, and branches hand out more parcels per visit to large households. Three estimates are on your desk. Which one do you present first, and why?
+**Question:** Sizes are blank mostly for large households, which receive more parcels per visit. Which of the three estimates do you present first?
 
 - A. Complete case: it changes no value
 - B. Median: simple and easy to explain
@@ -1318,16 +1270,6 @@ Estimate parcels per eligible household with complete cases, with the median siz
 - Build a plausible range by shifting the imputed values
 - Recommend one estimate with its range and its reason
 
-#### [day3#answerable-question] "Which estimate is right?" cannot be answered. "How far can it move?" can
-
-*Change the question*
-
-1. **1 · Logical bounds** assume nothing about the blank households
-2. **2 · A plausible range** assumptions you can defend, stated
-3. **3 · A recommendation** one estimate, its range, its reason
-
-> **A sensitivity analysis** varies what you assumed and reports what happens to the conclusion. It does not make the missing data less missing.
-
 #### [day3#logical-bounds] Whatever the 6,461 households are, the estimate lies between 1.775 and 2.133
 
 *Lab 3.3, step 1*
@@ -1337,7 +1279,7 @@ Estimate parcels per eligible household with complete cases, with the median siz
 - **Highest:** exactly those that collected many are eligible
 - No assumption about sizes can leave this interval
 
-- **Honest, and too wide.** The bounds straddle the standard of 2. They take "every blank household that collected nothing is eligible" as seriously as anything else.
+- **Honest, and too wide.** The bounds straddle the standard of 2: they treat the most extreme case as seriously as any other.
 
 #### [day3#plausible-range] Shift the imputed sizes: the estimate stays between 2.02 and 2.07
 
@@ -1351,7 +1293,7 @@ Estimate parcels per eligible household with complete cases, with the median siz
 | imputed size + 2 | 2.020 |
 | phone and online blanks are at least 7 | 2.040 |
 
-Recorded sizes never change. Only the guess is varied, by amounts the audit makes believable: blank households were about two members larger.
+Only the guesses vary, by amounts the audit makes believable.
 
 #### [day3#district-verdicts] Seven districts are below the standard under every scenario; three depend on it
 
@@ -1361,7 +1303,7 @@ Recorded sizes never change. Only the guess is varied, by amounts the audit make
 - **Depends · 3.** D09, D17, D24: between 1.98 and 2.02. Reported as "cannot be classified with these data".
 - **At or above · 20.** Above the standard whichever scenario is taken.
 
-> **Three verdicts, not two.** "Depends on the assumption" is a finding. It tells the director where one more audit would change a decision.
+> **Three verdicts, not two.** "Depends" is a finding: it shows where one more audit would change a decision.
 
 #### [day3#what-range-misses] D23 is "below" under every assumption about sizes, and is not below
 
@@ -1378,7 +1320,7 @@ Recorded sizes never change. Only the guess is varied, by amounts the audit make
 
 *Lab 3.3, step 4*
 
-- **The paragraph.** About 2.06 parcels per eligible household per month (2.02 to 2.07 under different assumptions about the 18% of households with no recorded size). Seven districts are below the standard under every assumption; for three the answer depends on it. We recommend filling blank sizes from similar households, because blank sizes are mostly large households.
+- **The paragraph.** About 2.06 parcels per eligible household per month (2.02 to 2.07 under different assumptions about the 18% with no recorded size). Seven districts are below the standard under every assumption; three depend on it. Blank sizes are filled from similar households, because they are mostly large households.
 
 - **An estimate**, not a list of three
 - **Its range**, and what was varied
@@ -1419,14 +1361,14 @@ Bound the estimate under best-case and worst-case assumptions about the househol
 - Measure reporting error against an audit
 - Simulate random and one-directional error
 - Say what a proxy measures and what it does not
-- Link a series across a changed question, or report the break
+- Harmonise a measurement across a calibration change, or report the break
 
 #### [day3#recorded-and-wrong] A value can be present, valid, and wrong
 
 *The other half of data quality*
 
 - Household size is **reported by the household** at registration and is not verified
-- It passes every rule, an integer between 1 and 20, and no rule can see that 7 should have been 5
+- It passes every rule; no rule can see that 7 should have been 5
 - Only a second measurement can: here, 289 audited households with a recorded size
 
 - **Two kinds of error.** **Random:** up as often as down, for anybody.
@@ -1472,7 +1414,7 @@ With the verified size none is eligible; with the reported size all five are. A 
 | over-report, 2.6% | −0.055 |
 | over-report, 5.2% | −0.107 |
 
-Shift of the headline from 2.060, averaged over 200 simulated registers. Over-reporters enter the denominator as eligible and collect almost nothing: the desk hands out by the family card.
+Shift of the headline from 2.060, averaged over 200 simulated registers.
 
 #### [day3#measurement-reveal] The recorded sizes already contain the error: the headline is about 0.07 too low
 
@@ -1480,7 +1422,6 @@ Shift of the headline from 2.060, averaged over 200 simulated registers. Over-re
 
 **2.062 → 2.131** the estimate with every size as reported, and with every size as it truly is
 
-- The direction was predictable from the audit; the size needed the simulation
 - Missing sizes cost up to 0.077; mis-reported sizes cost 0.069
 - Only the first had a column of blanks to warn you
 
@@ -1492,33 +1433,33 @@ Shift of the headline from 2.060, averaged over 200 simulated registers. Over-re
 - It disagrees with the recorded size for 1.5% of households that collected: a list for review
 - It is silent about households that never collected: 323 eligible by the register, none in nine months
 
-> **What goes wrong.** Defining "eligible" as "collected regularly". Every eligible household that was not served leaves the denominator, and every district looks well served.
+> **What goes wrong.** Defining "eligible" as "collected regularly": unserved households leave the denominator, and every district looks well served.
 
-#### [day3#instrument-change] Ask the old and the new question side by side for a while, and link the series with the ratio
+#### [day3#instrument-change] Weigh on the old and the new scale side by side, and put the old readings on the new basis
 
-*When the question itself changes*
+*When the instrument changes*
 
-| Month | Old: last month | New: last 7 days | Ratio |
+| Weighed on both, 14 days | Old | New | Ratio |
 | --- | --- | --- | --- |
-| 2026-01 | 31.5% | 24.8% | 0.787 |
-| 2026-02 | 32.1% | 24.8% | 0.773 |
-| 2026-03 | 32.7% | 25.1% | 0.768 |
+| dry goods, 54 parcels | 12.49 kg | 12.02 kg | 0.962 |
+| rice, 53 parcels | 10.45 kg | 10.05 kg | 0.962 |
+| dates, 53 parcels | 8.39 kg | 8.06 kg | 0.960 |
 
-- Share of households at the desk who say someone skipped a meal for lack of food; the wording changed in January 2026
-- Three months of overlap, half the households asked each version
-- Linking factor 0.776: October 2025 at 32.9% on the old question reads 25.5% on the new basis
+- B05 replaced its platform scale on 1 August 2026; the old one read about 4% high
+- Without the overlap, dry goods fall from 12.47 to 12.01 kg per parcel in August: the scale's drop
+- Factor 0.962: July reads 12.00 kg on the new basis, level with August
 
-#### [day3#comparability-break] If the ratio is not stable across months or groups, the series breaks: report two
+#### [day3#comparability-break] If the ratio differs by group or drifts, one factor distorts: report the break
 
 *When not to link*
 
-| A partner network's overlap | Old | New | Ratio |
+| B09's overlap | Old | New | Ratio |
 | --- | --- | --- | --- |
-| at the desk, on a card | 33.4% | 30.1% | 0.90 |
-| by phone, read aloud | 29.6% | 16.8% | 0.57 |
+| light parcels, under 8 kg | 6.12 kg | 6.06 kg | 0.99 |
+| heavy parcels, 12 kg and over | 13.41 kg | 12.49 kg | 0.93 |
 
-- One factor would move desk and phone households by different amounts
-- Break the series when the ratio drifts, differs by group, the reference period or definition changes, or there is no overlap
+- One factor would over-correct light parcels and under-correct heavy ones
+- Break the series when the ratio drifts, differs by group, or there is no overlap
 - Then: two series with a marked break, and no trend drawn across it
 
 #### [day3#check-direction] Which way does the headline move?
@@ -1550,28 +1491,28 @@ Measure the reporting error of household size in the audit, simulate random erro
 
 *Day 3 · wrap-up*
 
-- **Why, before what.** The reason for a blank comes from the source note and from outside data, and it decides which remedy is honest.
+- **Why, before what.** The reason for a blank, from the source note and outside data, decides which remedy is honest.
 - **An estimate, a range, a reason.** 2.06, between 2.02 and 2.07; seven districts below under every assumption, three undecided.
 - **A range covers what you varied.** Not the nine days of B12, and not sizes that were recorded wrong.
 
-#### [day3#next] Validate and protect, then choose your capstone question
+#### [day3#next] Validate, load and report, then choose your capstone question
 
 *Next · Day 4*
 
 - Rules that run on every rebuild, and a batch that breaks them
-- ID numbers replaced by a keyed hash, and an attempt to link them back
+- Loads that give the same table when they run twice, and a change feed with deletes
 - The quality report, written from the outputs of one command
 - Three capstone questions on a second extract with other faults
 
-## Day 4: Validate and protect
+## Day 4: Validate, load and report
 
-Rules that run on every rebuild, identifiers that hold, and a report that says what the dataset is good for
+Rules that run on every rebuild, loads that can run twice, and a report that says what the dataset is good for
 
-#### [day4#title] Validate and protect
+#### [day4#title] Validate, load and report
 
 *SDAIA Academy · Data Acquisition, Preparation and Quality*
 
-Day 4: Rules that run on every rebuild, identifiers that hold, and a report that says what the dataset is good for
+Day 4: Rules that run on every rebuild, loads that can run twice, and a report that says what the dataset is good for
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-202
 
@@ -1579,20 +1520,20 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 3*
 
-**Question:** Complete cases give 1.985 parcels per eligible household per month; imputing within groups gives 2.060; scenarios about the missing sizes run from 2.02 to 2.07. The standard is 2. What goes to the programmes director?
+**Question:** Complete cases give 1.985 parcels per eligible household per month; imputing within groups, 2.060; scenarios, 2.02 to 2.07. The standard is 2. What goes to the programmes director?
 
 - A. 1.985: it uses only values that were recorded
 - B. 2.060: it is the best estimate, so it is the answer
 - C. 2.06, between 2.02 and 2.07, with the reason and the districts that stay below
 - D. 2.02: the mean of the two methods, to be fair to both
 
-#### [day4#agenda] Validate and protect
+#### [day4#agenda] Validate, load and report
 
 *Today*
 
 - **Session 1 · Quality dimensions as rules**: Completeness, validity, uniqueness and type, written from the data dictionary
 - **Session 2 · Cross-field and cross-source checks**: Faults that show only between two fields or two sources, reported so a branch can act
-- **Session 3 · Minimise and pseudonymise**: A plain hash falls to a list; a keyed hash holds; quasi-identifiers still single people out
+- **Session 3 · Incremental loads and change capture**: Load only what is new, and make a second run change nothing
 - **Session 4 · A data-quality report**: Row counts, rule results, what is missing, how far the estimate moves, what may leave
 
 ### Session 1: Quality dimensions as rules
@@ -1609,8 +1550,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Two different things*
 
-- Day 2 repaired what was found: encodings, keys, date layouts, units
-- The next extract arrives in three months, from the same 14 branches, with faults nobody has seen yet
+- Day 2 parsed and reconciled what it found
+- The next extract arrives with faults nobody has seen yet
 - A **rule** states what must hold. A program checks it on every rebuild and says which rows break it
 
 - **The evidence of LO4.** A rule suite that passes on the clean build and fails, readably, on a corrupted batch.
@@ -1627,7 +1568,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | **Uniqueness** | Does a key identify one row? | `log_id` never repeats |
 | **Consistency** | Do fields and sources agree? | weight is 9 to 15 kg per parcel |
 
-Frameworks name and count the dimensions differently. The names matter less than this: every rule in your suite says which one it tests.
+Frameworks name the dimensions differently; what matters is that every rule says which one it tests.
 
 #### [day4#dictionary-to-rules] The data dictionary, written so that a program can check it
 
@@ -1665,7 +1606,7 @@ schema.validate(df, lazy=True)
 | validity: district_id is one of the 30 districts | district_id | 2 | D99 |
 | type: handout_date is a date written YYYY-MM-DD | handout_date | 5 | 03/07/2026 |
 
-The first 2,000 rows of the clean build, broken on purpose in five places. The same table, without the suite, raises no error anywhere.
+2,000 rows of the clean build, broken on purpose in five places.
 
 #### [day4#never-failed] A suite that has never failed has never been tested
 
@@ -1676,7 +1617,7 @@ The first 2,000 rows of the clean build, broken on purpose in five places. The s
 - Break a copy on purpose, one fault per rule, and watch each rule fail
 - Decide in advance, per rule: does a failure **stop** the build, or **warn**?
 
-> **What goes wrong.** A suite is written after the cleaning, from the cleaned data, so that it passes. It then describes this file and protects nothing.
+> **What goes wrong.** A suite written from the cleaned data, so that it passes, describes this file and protects nothing.
 
 #### [day4#valid-not-true] Valid is not the same as true
 
@@ -1684,7 +1625,7 @@ The first 2,000 rows of the clean build, broken on purpose in five places. The s
 
 **0** rows of the clean build fail "household_size between 1 and 20"
 
-- Lab 3.4: the audit found recorded sizes that differ from the verified size, more often above than below
+- Lab 3.4: the audit found recorded sizes that differ from verified ones
 - Every one of those sizes is a whole number between 1 and 20
 - A rule tests what a value **may be**. Whether it **is** so needs a second measurement
 
@@ -1770,7 +1711,7 @@ def before_registration(df):
 ```
 
 - 9 to 15 kg per parcel: all **377** rows of B05, and no row of any other branch
-- Handout on or after registration: **30** rows in 12 branches. A household cannot collect before it exists: a wrong key or a wrong date
+- Handout before registration: **30** rows in 12 branches: a wrong key or a wrong date
 - Each rule skips rows that another rule already reports, so one fault gives one line
 
 #### [day4#cross-source] A branch cannot hand out more food than it received
@@ -1783,7 +1724,7 @@ def before_registration(df):
 | B05 · handed out, as recorded | 20,005 kg |
 
 - The logs say what went out; the donations source says what came in. No single table holds both
-- To compare them: the same unit, the same week, one row per branch. A small pipeline of its own
+- Compare in one unit, per week, one row per branch
 - It catches a whole class of faults that leave every row plausible
 
 #### [day4#failure-report] A failure report says whose rows, and what to look at
@@ -1796,16 +1737,7 @@ def before_registration(df):
 | consistency: handout on or after registration | 30 | 12 branches | the household id or the date of these handouts |
 | consistency across sources: handed out no more than received | 1 | B05 | handed 20,005 kg, received 9,574 kg |
 
-> **Ten lines in all.** Seven from the column rules, three from the rules you add. "Validation failed" helps nobody; a line that names the branch gets fixed.
-
-#### [day4#reject-or-quarantine] Reject the file, or set the rows aside?
-
-*Recap of FN-104, as a rule of the build*
-
-- **Reject the file.** The fault is in how the file was made: a wrong unit, a wrong layout, a missing column. Every row of B05 is suspect. Send it back.
-- **Quarantine the rows.** The fault is in single rows: a blank key, a date before registration. Load the rest; set these aside with a reason and count them in the log.
-
-Either way the decision is made per rule, in advance, and the log shows it: rows in equal rows loaded plus rows set aside.
+> **Ten lines:** seven from column rules, three from yours. A line that names the branch gets fixed.
 
 #### [day4#check-cross-field] Which rule finds it?
 
@@ -1832,115 +1764,104 @@ Run the column rules on a corrupted October batch, add two cross-field rules and
 - [ ] A failure report a branch can act on (5 min)
 - [ ] ✱ Stretch: Reject the batch or quarantine the rows?
 
-### Session 3: Minimise and pseudonymise
+### Session 3: Incremental loads and change capture
 
-#### [day4#s3] Minimise and pseudonymise
+#### [day4#s3] Incremental loads and change capture
 
 *Session 3*
 
-- Re-link a plain hash with a list and by enumeration
-- Replace identifiers with a keyed hash
-- Measure uniqueness on quasi-identifiers and reduce it by generalising
+- Show why an append load is not safe to re-run
+- Overwrite a partition so that a re-run changes nothing
+- Apply a change feed in order from a watermark, deletes included
 
-#### [day4#minimise-first] The safest field is the one that never entered the dataset
+#### [day4#weekly-deliveries] Load only what is new, and make a second run change nothing
 
-*Before any technique*
+*From October, every week*
 
-- Lab 1.1 listed the fields the question needs. A name, a phone number and an ID number are not among them
-- They were needed for **one step**: matching the 300 walk-in records of Day 2
-- After that step they are dropped, and the dataset keeps a key that says "the same household" and nothing else
+- Branches now send their logs every week; the register is copied every night
+- Loading only what is new is fast, and easy to get wrong
+- A file arrives twice, a week comes back corrected, a scheduler re-runs a load after a time-out
 
-- **Minimise, then pseudonymise.** First ask whether the field is needed at all. Only for what remains: how to replace the identifier so that tables still join.
+- **Idempotent.** A load is idempotent when running it twice gives the same table as running it once: the only safe kind for a scheduler that retries.
 
-#### [day4#pseudonymised-or-anonymised] Pseudonymised data is still personal data
+#### [day4#append-twice] An append load adds whatever it is given, and no error appears anywhere
 
-*Recap of FN-106*
+*Lab 4.3, step 1*
 
-- **Pseudonymised.** Identifiers are replaced by codes. Linking back needs additional information, which is kept separately under its own controls. Somebody can still link back, so the data stays personal.
-- **Anonymised.** Nobody can link the data to a person any more, with any reasonable means. A much higher bar, and rarely reached by a table with one row per household.
+**6,947 · 7,238 · 8,976** rows of October: right; appended once; appended again after a re-run
 
-The national guideline names generalisation and aggregation among the techniques: age bands in place of ages, a year in place of a date. Lab 4.3 uses both.
+- Once: B07's week 2 arrived twice and B11's week 3 sits beside its correction
+- After the re-run: 3,907 rows carry a log id that appears more than once
+- Every October count is too high, by an amount the scheduler decides
 
-#### [day4#plain-hash-falls] "A hash cannot be reversed." Nobody needs to reverse it
+#### [day4#partition-overwrite] Overwrite by partition: delete the branch and week, then insert the file
 
-*Lab 4.3, steps 1 and 2*
-
-**5,000 of 5,000** people on a known list re-identified in a table of plain SHA-256 hashes
-
-- The same input gives the same hash, for everyone
-- **List attack**: hash the ID numbers you hold; join
-- **Enumeration**: an ID number has ten digits. Hash every possible one
-- The 2,000,000 numbers of the course range take seconds on a laptop; all ten-digit numbers take hours
-
-#### [day4#keyed-hash] A keyed hash: without the key, neither attack starts
-
-*Lab 4.3, step 3*
+*Lab 4.3, step 2*
 
 ```python
-# file: Lab 4.3 · HMAC
-import hmac, hashlib, os
-
-key = os.environ["GHILAL_KEY"].encode()
-
-def pseudonym(s: str) -> str:
-    return hmac.new(key, s.encode(),
-        hashlib.sha256).hexdigest()[:16]
+# file: Lab 4.3 · overwrite
+def overwrite_partition(table, path):
+    branch, week = partition_of(path)
+    keep = table[~((table.branch_id == branch)
+                   & (table.week == week))]
+    return pd.concat([keep, read(path)])
 ```
 
-- Stable and unique: the same household has the same pseudonym in every table, so joins still work
-- The key is the "additional information": kept separately, never committed, never sent
-- A list attack without the key: 0 of 5,000
-- A new key gives new pseudonyms: two recipients cannot join their tables to each other
+- A second arrival of a partition replaces the first; it never adds to it
+- Loaded once, twice, or with one day re-run: the same fingerprint, 6,947 rows in 56 partitions
+- B11's corrected week has 147 rows; a merge on log id would keep the 3 rows the branch removed
 
-#### [day4#quasi-identifiers] The key holds, and ordinary fields still single households out
+#### [day4#cdc-feed] Change data capture: copy the changes, deletes included, in order
+
+*The register, every night*
+
+| seq | op | row |
+| --- | --- | --- |
+| 1001 | delete | none: consent withdrawn |
+| 1002 | update | D23, size 1, active |
+| 1003 | update | D17, size 6, closed |
+| 1004 | insert | a new household |
+| … | … | … |
+
+- October: 476 events, 140 inserts, 300 updates, 36 deletes
+- Apply in `seq` order; the **watermark** is the last seq applied, and anything at or below it is skipped
+- The second file repeated 40 events, as an "at least once" feed may: skipped
+- The copy equals the register of 31 October: 3,104 households
+
+#### [day4#updated-since-misses] A copy of the rows "updated since" cannot see a deleted row
 
 *Lab 4.3, step 4*
 
-| Item | Value |
-| --- | --- |
-| district, exact date, exact size | 92.8% |
-| district, year, size band | 0.0% |
+**36 of 36** households deleted at the source in October that stay in the copy
 
-Share of the 37,333 households whose combination of fields occurs exactly once.
+- A deleted row has no "updated" row to send
+- These households withdrew their consent: keeping them breaks a promise and inflates every count
+- Use a change feed with deletes, a delete flag at the source, or a periodic full reload compared by key
 
-- "They live in D09, registered on 14 March 2024, seven of them": a neighbour needs no key
-- A combination of ordinary fields that singles a person out is a **quasi-identifier**
-- Generalised, the smallest group has 4 households; the partner can still count shared households
-
-#### [day4#what-travels] The classification of the source decides the conditions of sharing
-
-*Who may receive what*
-
-- **Stays inside.** Raw sources. Rows with identifiers as typed. The key.
-- **Under an agreement.** Household-level tables, pseudonymised and generalised: to named people, for one purpose, for a stated time.
-- **May be published.** Aggregates by district that single nobody out, the code, the rules, the report.
-
-The provenance records of Day 1 classified the register and the logs as Restricted. A table derived from them does not become Public by losing a column.
-
-#### [day4#check-pseudonym] What must change before the table is sent?
+#### [day4#check-load] Which change makes the load safe to re-run?
 
 *Checkpoint*
 
-**Question:** A table for a partner holds, per household: a keyed-hash pseudonym, the district, the exact registration date and the household size. The key is stored safely. What is the remaining risk, and the remedy?
+**Question:** A nightly job appends each branch's weekly file to the logs table. The scheduler re-ran Monday's job after a time-out, and B11 re-sent week 3 corrected, under the same file name. Which change makes the load safe?
 
-- A. The pseudonym can be enumerated; use a longer hash
-- B. Date, district and size single households out; send the year and a size band
-- C. None: without names and ID numbers the table is anonymous
-- D. The pseudonym links tables; remove it and keep the other fields
+- A. Drop exact duplicate rows after each load
+- B. Delete the branch and week, then insert the file
+- C. Load only file names not seen before
+- D. Stop the scheduler from retrying
 
-#### [day4#lab-4-3] A pseudonym that holds
+#### [day4#lab-4-3] Load it twice, get the same table
 
 Lab 4.3 · 25 min
 
-Hash national ID numbers plainly and re-link them with a list and by enumeration, replace them with a keyed hash, then attempt re-linkage through district, size and registration date and reduce it by generalising.
+Load weekly branch files by appending and by overwriting each branch-week partition, compare fingerprints across re-runs, apply the register's change feed in order from a watermark, and show what a copy of the rows updated since a date misses.
 
-[D4_3_replace_national_id.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_replace_national_id.ipynb)
+[D4_3_load_batches_idempotent.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_load_batches_idempotent.ipynb)
 
-- [ ] A plain hash and a list attack (6 min)
-- [ ] Enumerate the id space (5 min)
-- [ ] A keyed hash (6 min)
-- [ ] Re-link through quasi-identifiers, then generalise (8 min)
-- [ ] ✱ Stretch: Change the key: what breaks, and what should
+- [ ] An append load, run twice (4 min)
+- [ ] Overwrite by partition: branch and week (8 min)
+- [ ] Apply the change feed in order, with a watermark (8 min)
+- [ ] The load log, and what an "updated since" copy misses (5 min)
+- [ ] ✱ Stretch: Merge on the key instead of overwriting the partition
 
 ### Session 4: A data-quality report
 
@@ -1962,8 +1883,18 @@ Hash national ID numbers plainly and re-link them with a list and by enumeration
 4. **4 · Write** tables with pseudonyms, the join log, the rule results, the report
 
 - `uv run python build_dataset.py`: under a minute on a laptop for 40,000 registrations and 210,000 log rows
-- Nothing is edited by hand between the raw files and the outputs, so anybody can run it again
+- Nothing is edited by hand between raw files and outputs
 - A rebuild is compared with the last one: the same rows, the same content
+
+#### [day4#keyed-hash] Minimise, replace identifiers with a keyed pseudonym, generalise what travels
+
+*Applying FN-106 in the build*
+
+- **Minimise.** Name, phone and ID number serve matching, then leave. The dataset keeps a household key.
+- **Keyed hash.** HMAC with a key kept outside the repository. A plain hash falls to a list of known ID numbers.
+- **Generalise.** Exact date, district and size single out most households; the year and a size band, almost none.
+
+Pseudonymised data is still personal data: a household table travels only under an agreement.
 
 #### [day4#report-parts] The quality report: six parts, read before any number is used
 
@@ -1993,7 +1924,7 @@ def headline(facts):
             f"standard {facts['standard']})")
 ```
 
-- The next rebuild changes the numbers. A typed number stays, and the report then describes a dataset that no longer exists
+- A typed number stays when the next rebuild changes the data
 - The lab checks it: every number in your headline must occur in the facts the build wrote
 - An AI-assistant may improve the wording after your draft exists. The numbers still come from the build
 
@@ -2018,7 +1949,7 @@ def headline(facts):
 | households.csv, handouts_q3.csv | household, pseudonymised | only under an agreement, generalised |
 | set_aside.csv | log row, keys as typed | stays inside |
 
-- The set-aside rows keep each key exactly as the desk typed it, because somebody must repair it. That makes the file useful to the branch and unfit to travel
+- Set-aside rows keep each key as typed, so the branch can repair it: useful inside, unfit to travel
 - A scan for identifier patterns in every output is one more rule of the build
 
 #### [day4#capstone-questions] A second city, the same four kinds of source, other faults
@@ -2063,7 +1994,7 @@ Run the reference build with one command, draft the quality report from its outp
 *Day 4 · wrap-up*
 
 - **Rules run every time.** Written from the dictionary, named by dimension, tested on a broken copy. Some faults show only between two fields or two sources.
-- **A key, then generalise.** A plain hash falls to a list. A keyed hash holds; exact dates and sizes still single households out.
+- **Load twice, same table.** Overwrite a partition; apply a change feed in order from a watermark. An "updated since" copy cannot see a delete.
 - **The report is built, the limits are written.** Numbers from the build. Limits from you: the fault, its size, what it does to the decision.
 
 #### [day4#next] Your repository, rebuilt live

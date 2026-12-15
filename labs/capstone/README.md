@@ -1,10 +1,10 @@
 # Capstone brief: a rebuildable dataset for one question
 
-You work alone. You build, from raw files, the analysis dataset for **one** question of the Ghilal Food Bank Network, in a repository of your own that rebuilds with one command, and you defend it live.
+You work alone. You build, from raw files, the analysis dataset for **one** question of the food bank network (the case organisation), in a repository of your own that rebuilds with one command, and you defend it live.
 
 ## The data
 
-The network's branches in a second city, Madinat Al-Rimal: 14 branches, 28 districts, the first half of 2026. All of it is synthetic. Branch and district codes look like those of the course; the households, the volumes and the faults are different, and no note tells you which branch has which fault.
+The network's branches in a second, fictional city: 14 branches, 28 districts, the first half of 2026. All of it is synthetic. Branch and district codes look like those of the course; the households, the volumes and the faults are different, and no note tells you which branch has which fault.
 
 Make the extract on your own machine (it is not committed, and you do not commit it either):
 
@@ -21,7 +21,7 @@ uv run python prepare_data.py --capstone     # writes labs/capstone/raw/ in a fe
 | Donations | `capstone/raw/donations/donations.jsonl.gz` (a file this time, not an API) | about 3,500 |
 | Open district table | `capstone/raw/open/district_population_2022.csv` | 28 |
 
-The source notes of the course (`labs/data/docs/`) describe the fields. Expect the same **kinds** of fault as in the course, in other places: mixed encodings, names decoded twice, Arabic-Indic digits, repeated registrations, three date layouts, pounds and grams, a week uploaded twice, days without rows, keys typed by hand, household sizes that are missing for a reason.
+The source notes of the course (`labs/data/docs/`) describe the fields. Expect the same **kinds** of fault as in the course and its prerequisites, in other places: mixed encodings, names decoded twice, Arabic-Indic digits, numbers written with separators, repeated registrations, three date layouts, pounds and grams, a week uploaded twice, days without rows, keys typed by hand, household sizes that are missing for a reason.
 
 ## Choose one question
 

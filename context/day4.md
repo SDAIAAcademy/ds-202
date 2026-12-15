@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -11,15 +11,15 @@ source: "https://sdaiaacademy.github.io/ds-202/slides/day4.html"
 
 # Data Acquisition, Preparation and Quality
 
-## Day 4: Validate and protect
+## Day 4: Validate, load and report
 
-Rules that run on every rebuild, identifiers that hold, and a report that says what the dataset is good for
+Rules that run on every rebuild, loads that can run twice, and a report that says what the dataset is good for
 
-#### [day4#title] Validate and protect
+#### [day4#title] Validate, load and report
 
 *SDAIA Academy · Data Acquisition, Preparation and Quality*
 
-Day 4: Rules that run on every rebuild, identifiers that hold, and a report that says what the dataset is good for
+Day 4: Rules that run on every rebuild, loads that can run twice, and a report that says what the dataset is good for
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-202
 
@@ -27,20 +27,20 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 3*
 
-**Question:** Complete cases give 1.985 parcels per eligible household per month; imputing within groups gives 2.060; scenarios about the missing sizes run from 2.02 to 2.07. The standard is 2. What goes to the programmes director?
+**Question:** Complete cases give 1.985 parcels per eligible household per month; imputing within groups, 2.060; scenarios, 2.02 to 2.07. The standard is 2. What goes to the programmes director?
 
 - A. 1.985: it uses only values that were recorded
 - B. 2.060: it is the best estimate, so it is the answer
 - C. 2.06, between 2.02 and 2.07, with the reason and the districts that stay below
 - D. 2.02: the mean of the two methods, to be fair to both
 
-#### [day4#agenda] Validate and protect
+#### [day4#agenda] Validate, load and report
 
 *Today*
 
 - **Session 1 · Quality dimensions as rules**: Completeness, validity, uniqueness and type, written from the data dictionary
 - **Session 2 · Cross-field and cross-source checks**: Faults that show only between two fields or two sources, reported so a branch can act
-- **Session 3 · Minimise and pseudonymise**: A plain hash falls to a list; a keyed hash holds; quasi-identifiers still single people out
+- **Session 3 · Incremental loads and change capture**: Load only what is new, and make a second run change nothing
 - **Session 4 · A data-quality report**: Row counts, rule results, what is missing, how far the estimate moves, what may leave
 
 ### Session 1: Quality dimensions as rules
@@ -57,8 +57,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Two different things*
 
-- Day 2 repaired what was found: encodings, keys, date layouts, units
-- The next extract arrives in three months, from the same 14 branches, with faults nobody has seen yet
+- Day 2 parsed and reconciled what it found
+- The next extract arrives with faults nobody has seen yet
 - A **rule** states what must hold. A program checks it on every rebuild and says which rows break it
 
 - **The evidence of LO4.** A rule suite that passes on the clean build and fails, readably, on a corrupted batch.
@@ -75,7 +75,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | **Uniqueness** | Does a key identify one row? | `log_id` never repeats |
 | **Consistency** | Do fields and sources agree? | weight is 9 to 15 kg per parcel |
 
-Frameworks name and count the dimensions differently. The names matter less than this: every rule in your suite says which one it tests.
+Frameworks name the dimensions differently; what matters is that every rule says which one it tests.
 
 #### [day4#dictionary-to-rules] The data dictionary, written so that a program can check it
 
@@ -113,7 +113,7 @@ schema.validate(df, lazy=True)
 | validity: district_id is one of the 30 districts | district_id | 2 | D99 |
 | type: handout_date is a date written YYYY-MM-DD | handout_date | 5 | 03/07/2026 |
 
-The first 2,000 rows of the clean build, broken on purpose in five places. The same table, without the suite, raises no error anywhere.
+2,000 rows of the clean build, broken on purpose in five places.
 
 #### [day4#never-failed] A suite that has never failed has never been tested
 
@@ -124,7 +124,7 @@ The first 2,000 rows of the clean build, broken on purpose in five places. The s
 - Break a copy on purpose, one fault per rule, and watch each rule fail
 - Decide in advance, per rule: does a failure **stop** the build, or **warn**?
 
-> **What goes wrong.** A suite is written after the cleaning, from the cleaned data, so that it passes. It then describes this file and protects nothing.
+> **What goes wrong.** A suite written from the cleaned data, so that it passes, describes this file and protects nothing.
 
 #### [day4#valid-not-true] Valid is not the same as true
 
@@ -132,7 +132,7 @@ The first 2,000 rows of the clean build, broken on purpose in five places. The s
 
 **0** rows of the clean build fail "household_size between 1 and 20"
 
-- Lab 3.4: the audit found recorded sizes that differ from the verified size, more often above than below
+- Lab 3.4: the audit found recorded sizes that differ from verified ones
 - Every one of those sizes is a whole number between 1 and 20
 - A rule tests what a value **may be**. Whether it **is** so needs a second measurement
 
@@ -218,7 +218,7 @@ def before_registration(df):
 ```
 
 - 9 to 15 kg per parcel: all **377** rows of B05, and no row of any other branch
-- Handout on or after registration: **30** rows in 12 branches. A household cannot collect before it exists: a wrong key or a wrong date
+- Handout before registration: **30** rows in 12 branches: a wrong key or a wrong date
 - Each rule skips rows that another rule already reports, so one fault gives one line
 
 #### [day4#cross-source] A branch cannot hand out more food than it received
@@ -231,7 +231,7 @@ def before_registration(df):
 | B05 · handed out, as recorded | 20,005 kg |
 
 - The logs say what went out; the donations source says what came in. No single table holds both
-- To compare them: the same unit, the same week, one row per branch. A small pipeline of its own
+- Compare in one unit, per week, one row per branch
 - It catches a whole class of faults that leave every row plausible
 
 #### [day4#failure-report] A failure report says whose rows, and what to look at
@@ -244,16 +244,7 @@ def before_registration(df):
 | consistency: handout on or after registration | 30 | 12 branches | the household id or the date of these handouts |
 | consistency across sources: handed out no more than received | 1 | B05 | handed 20,005 kg, received 9,574 kg |
 
-> **Ten lines in all.** Seven from the column rules, three from the rules you add. "Validation failed" helps nobody; a line that names the branch gets fixed.
-
-#### [day4#reject-or-quarantine] Reject the file, or set the rows aside?
-
-*Recap of FN-104, as a rule of the build*
-
-- **Reject the file.** The fault is in how the file was made: a wrong unit, a wrong layout, a missing column. Every row of B05 is suspect. Send it back.
-- **Quarantine the rows.** The fault is in single rows: a blank key, a date before registration. Load the rest; set these aside with a reason and count them in the log.
-
-Either way the decision is made per rule, in advance, and the log shows it: rows in equal rows loaded plus rows set aside.
+> **Ten lines:** seven from column rules, three from yours. A line that names the branch gets fixed.
 
 #### [day4#check-cross-field] Which rule finds it?
 
@@ -280,115 +271,104 @@ Run the column rules on a corrupted October batch, add two cross-field rules and
 - [ ] A failure report a branch can act on (5 min)
 - [ ] ✱ Stretch: Reject the batch or quarantine the rows?
 
-### Session 3: Minimise and pseudonymise
+### Session 3: Incremental loads and change capture
 
-#### [day4#s3] Minimise and pseudonymise
+#### [day4#s3] Incremental loads and change capture
 
 *Session 3*
 
-- Re-link a plain hash with a list and by enumeration
-- Replace identifiers with a keyed hash
-- Measure uniqueness on quasi-identifiers and reduce it by generalising
+- Show why an append load is not safe to re-run
+- Overwrite a partition so that a re-run changes nothing
+- Apply a change feed in order from a watermark, deletes included
 
-#### [day4#minimise-first] The safest field is the one that never entered the dataset
+#### [day4#weekly-deliveries] Load only what is new, and make a second run change nothing
 
-*Before any technique*
+*From October, every week*
 
-- Lab 1.1 listed the fields the question needs. A name, a phone number and an ID number are not among them
-- They were needed for **one step**: matching the 300 walk-in records of Day 2
-- After that step they are dropped, and the dataset keeps a key that says "the same household" and nothing else
+- Branches now send their logs every week; the register is copied every night
+- Loading only what is new is fast, and easy to get wrong
+- A file arrives twice, a week comes back corrected, a scheduler re-runs a load after a time-out
 
-- **Minimise, then pseudonymise.** First ask whether the field is needed at all. Only for what remains: how to replace the identifier so that tables still join.
+- **Idempotent.** A load is idempotent when running it twice gives the same table as running it once: the only safe kind for a scheduler that retries.
 
-#### [day4#pseudonymised-or-anonymised] Pseudonymised data is still personal data
+#### [day4#append-twice] An append load adds whatever it is given, and no error appears anywhere
 
-*Recap of FN-106*
+*Lab 4.3, step 1*
 
-- **Pseudonymised.** Identifiers are replaced by codes. Linking back needs additional information, which is kept separately under its own controls. Somebody can still link back, so the data stays personal.
-- **Anonymised.** Nobody can link the data to a person any more, with any reasonable means. A much higher bar, and rarely reached by a table with one row per household.
+**6,947 · 7,238 · 8,976** rows of October: right; appended once; appended again after a re-run
 
-The national guideline names generalisation and aggregation among the techniques: age bands in place of ages, a year in place of a date. Lab 4.3 uses both.
+- Once: B07's week 2 arrived twice and B11's week 3 sits beside its correction
+- After the re-run: 3,907 rows carry a log id that appears more than once
+- Every October count is too high, by an amount the scheduler decides
 
-#### [day4#plain-hash-falls] "A hash cannot be reversed." Nobody needs to reverse it
+#### [day4#partition-overwrite] Overwrite by partition: delete the branch and week, then insert the file
 
-*Lab 4.3, steps 1 and 2*
-
-**5,000 of 5,000** people on a known list re-identified in a table of plain SHA-256 hashes
-
-- The same input gives the same hash, for everyone
-- **List attack**: hash the ID numbers you hold; join
-- **Enumeration**: an ID number has ten digits. Hash every possible one
-- The 2,000,000 numbers of the course range take seconds on a laptop; all ten-digit numbers take hours
-
-#### [day4#keyed-hash] A keyed hash: without the key, neither attack starts
-
-*Lab 4.3, step 3*
+*Lab 4.3, step 2*
 
 ```python
-# file: Lab 4.3 · HMAC
-import hmac, hashlib, os
-
-key = os.environ["GHILAL_KEY"].encode()
-
-def pseudonym(s: str) -> str:
-    return hmac.new(key, s.encode(),
-        hashlib.sha256).hexdigest()[:16]
+# file: Lab 4.3 · overwrite
+def overwrite_partition(table, path):
+    branch, week = partition_of(path)
+    keep = table[~((table.branch_id == branch)
+                   & (table.week == week))]
+    return pd.concat([keep, read(path)])
 ```
 
-- Stable and unique: the same household has the same pseudonym in every table, so joins still work
-- The key is the "additional information": kept separately, never committed, never sent
-- A list attack without the key: 0 of 5,000
-- A new key gives new pseudonyms: two recipients cannot join their tables to each other
+- A second arrival of a partition replaces the first; it never adds to it
+- Loaded once, twice, or with one day re-run: the same fingerprint, 6,947 rows in 56 partitions
+- B11's corrected week has 147 rows; a merge on log id would keep the 3 rows the branch removed
 
-#### [day4#quasi-identifiers] The key holds, and ordinary fields still single households out
+#### [day4#cdc-feed] Change data capture: copy the changes, deletes included, in order
+
+*The register, every night*
+
+| seq | op | row |
+| --- | --- | --- |
+| 1001 | delete | none: consent withdrawn |
+| 1002 | update | D23, size 1, active |
+| 1003 | update | D17, size 6, closed |
+| 1004 | insert | a new household |
+| … | … | … |
+
+- October: 476 events, 140 inserts, 300 updates, 36 deletes
+- Apply in `seq` order; the **watermark** is the last seq applied, and anything at or below it is skipped
+- The second file repeated 40 events, as an "at least once" feed may: skipped
+- The copy equals the register of 31 October: 3,104 households
+
+#### [day4#updated-since-misses] A copy of the rows "updated since" cannot see a deleted row
 
 *Lab 4.3, step 4*
 
-| Item | Value |
-| --- | --- |
-| district, exact date, exact size | 92.8% |
-| district, year, size band | 0.0% |
+**36 of 36** households deleted at the source in October that stay in the copy
 
-Share of the 37,333 households whose combination of fields occurs exactly once.
+- A deleted row has no "updated" row to send
+- These households withdrew their consent: keeping them breaks a promise and inflates every count
+- Use a change feed with deletes, a delete flag at the source, or a periodic full reload compared by key
 
-- "They live in D09, registered on 14 March 2024, seven of them": a neighbour needs no key
-- A combination of ordinary fields that singles a person out is a **quasi-identifier**
-- Generalised, the smallest group has 4 households; the partner can still count shared households
-
-#### [day4#what-travels] The classification of the source decides the conditions of sharing
-
-*Who may receive what*
-
-- **Stays inside.** Raw sources. Rows with identifiers as typed. The key.
-- **Under an agreement.** Household-level tables, pseudonymised and generalised: to named people, for one purpose, for a stated time.
-- **May be published.** Aggregates by district that single nobody out, the code, the rules, the report.
-
-The provenance records of Day 1 classified the register and the logs as Restricted. A table derived from them does not become Public by losing a column.
-
-#### [day4#check-pseudonym] What must change before the table is sent?
+#### [day4#check-load] Which change makes the load safe to re-run?
 
 *Checkpoint*
 
-**Question:** A table for a partner holds, per household: a keyed-hash pseudonym, the district, the exact registration date and the household size. The key is stored safely. What is the remaining risk, and the remedy?
+**Question:** A nightly job appends each branch's weekly file to the logs table. The scheduler re-ran Monday's job after a time-out, and B11 re-sent week 3 corrected, under the same file name. Which change makes the load safe?
 
-- A. The pseudonym can be enumerated; use a longer hash
-- B. Date, district and size single households out; send the year and a size band
-- C. None: without names and ID numbers the table is anonymous
-- D. The pseudonym links tables; remove it and keep the other fields
+- A. Drop exact duplicate rows after each load
+- B. Delete the branch and week, then insert the file
+- C. Load only file names not seen before
+- D. Stop the scheduler from retrying
 
-#### [day4#lab-4-3] A pseudonym that holds
+#### [day4#lab-4-3] Load it twice, get the same table
 
 Lab 4.3 · 25 min
 
-Hash national ID numbers plainly and re-link them with a list and by enumeration, replace them with a keyed hash, then attempt re-linkage through district, size and registration date and reduce it by generalising.
+Load weekly branch files by appending and by overwriting each branch-week partition, compare fingerprints across re-runs, apply the register's change feed in order from a watermark, and show what a copy of the rows updated since a date misses.
 
-[D4_3_replace_national_id.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_replace_national_id.ipynb)
+[D4_3_load_batches_idempotent.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_load_batches_idempotent.ipynb)
 
-- [ ] A plain hash and a list attack (6 min)
-- [ ] Enumerate the id space (5 min)
-- [ ] A keyed hash (6 min)
-- [ ] Re-link through quasi-identifiers, then generalise (8 min)
-- [ ] ✱ Stretch: Change the key: what breaks, and what should
+- [ ] An append load, run twice (4 min)
+- [ ] Overwrite by partition: branch and week (8 min)
+- [ ] Apply the change feed in order, with a watermark (8 min)
+- [ ] The load log, and what an "updated since" copy misses (5 min)
+- [ ] ✱ Stretch: Merge on the key instead of overwriting the partition
 
 ### Session 4: A data-quality report
 
@@ -410,8 +390,18 @@ Hash national ID numbers plainly and re-link them with a list and by enumeration
 4. **4 · Write** tables with pseudonyms, the join log, the rule results, the report
 
 - `uv run python build_dataset.py`: under a minute on a laptop for 40,000 registrations and 210,000 log rows
-- Nothing is edited by hand between the raw files and the outputs, so anybody can run it again
+- Nothing is edited by hand between raw files and outputs
 - A rebuild is compared with the last one: the same rows, the same content
+
+#### [day4#keyed-hash] Minimise, replace identifiers with a keyed pseudonym, generalise what travels
+
+*Applying FN-106 in the build*
+
+- **Minimise.** Name, phone and ID number serve matching, then leave. The dataset keeps a household key.
+- **Keyed hash.** HMAC with a key kept outside the repository. A plain hash falls to a list of known ID numbers.
+- **Generalise.** Exact date, district and size single out most households; the year and a size band, almost none.
+
+Pseudonymised data is still personal data: a household table travels only under an agreement.
 
 #### [day4#report-parts] The quality report: six parts, read before any number is used
 
@@ -441,7 +431,7 @@ def headline(facts):
             f"standard {facts['standard']})")
 ```
 
-- The next rebuild changes the numbers. A typed number stays, and the report then describes a dataset that no longer exists
+- A typed number stays when the next rebuild changes the data
 - The lab checks it: every number in your headline must occur in the facts the build wrote
 - An AI-assistant may improve the wording after your draft exists. The numbers still come from the build
 
@@ -466,7 +456,7 @@ def headline(facts):
 | households.csv, handouts_q3.csv | household, pseudonymised | only under an agreement, generalised |
 | set_aside.csv | log row, keys as typed | stays inside |
 
-- The set-aside rows keep each key exactly as the desk typed it, because somebody must repair it. That makes the file useful to the branch and unfit to travel
+- Set-aside rows keep each key as typed, so the branch can repair it: useful inside, unfit to travel
 - A scan for identifier patterns in every output is one more rule of the build
 
 #### [day4#capstone-questions] A second city, the same four kinds of source, other faults
@@ -511,7 +501,7 @@ Run the reference build with one command, draft the quality report from its outp
 *Day 4 · wrap-up*
 
 - **Rules run every time.** Written from the dictionary, named by dimension, tested on a broken copy. Some faults show only between two fields or two sources.
-- **A key, then generalise.** A plain hash falls to a list. A keyed hash holds; exact dates and sizes still single households out.
+- **Load twice, same table.** Overwrite a partition; apply a change feed in order from a watermark. An "updated since" copy cannot see a delete.
 - **The report is built, the limits are written.** Numbers from the build. Limits from you: the fault, its size, what it does to the decision.
 
 #### [day4#next] Your repository, rebuilt live

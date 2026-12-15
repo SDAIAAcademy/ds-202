@@ -1,6 +1,6 @@
 # Source note: the beneficiary register
 
-- **System:** the registration system of Ghilal Food Bank Network. Each of the 14 branches enters households at its desk; the call centre and the online form write to the same register.
+- **System:** the registration system of the food bank network (the case organisation). Each of the 14 branches enters households at its desk; the call centre and the online form write to the same register.
 - **Owner:** the registration supervisor at head office. Requests go through her; the data protection officer approves each extract.
 - **What one row is:** one registration of one household. A household that registers again at another branch gets a second row with the same `household_id`.
 - **Extract:** `registrations_extract.csv.gz`, taken on 2026-10-04 by appending the 14 branch exports. Registrations from 2021-01-03 to 2026-09-28. The register is refreshed every night; the extract is not.

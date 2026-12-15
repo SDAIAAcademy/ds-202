@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -29,7 +29,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - **Session 1 · Start from the question, not the files**: The question fixes the unit, the population and the period; the variables follow
 - **Session 2 · Files, APIs and databases**: Files, an API and a database each fail differently: count what arrived against what was sent
-- **Session 3 · Provenance and sharing basis**: A record per source: origin, owner, coverage, sharing basis, refresh date and limits
+- **Session 3 · Provenance and sharing basis**: A record per source: origin, owner, coverage, sharing basis or licence, refresh date and limits
 - **Session 4 · Coverage and sampling frames**: A register lists who registered, not who is in need; an outside frame shows the gap
 
 ### Session 1: Start from the question, not the files
@@ -42,7 +42,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - List the fields a question needs, with a source for each
 - Name the fields left out and the gaps no source fills
 
-#### [day1#the-request] Ghilal Food Bank Network asks one question of four sources
+#### [day1#the-request] A charity food bank network asks one question of four sources
 
 *The case*
 
@@ -73,7 +73,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - The same income with 7 members: 857 per member, eligible
 - A household with no recorded size cannot be classified at all
 
-- **Why this matters on Day 3.** Household size is blank for 18% of the population of the question. The denominator of the headline depends on a field that is often missing.
+- **Why this matters on Day 3.** Size is blank for 18% of the population: the denominator depends on a field that is often missing.
 
 #### [day1#variables-first] From the answer to variables, from variables to fields, and only then to files
 
@@ -84,7 +84,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 3. **3 · Fields** one source field for each variable
 4. **4 · Files** request only those fields
 
-> **What goes wrong.** Starting from the files: every column looks useful, all of them are taken, and the question is bent to fit what happened to be there.
+> **What goes wrong.** Starting from the files: every column looks useful, all are taken, and the question bends to fit them.
 
 #### [day1#nine-fields] The answer needs 9 of the 34 fields
 
@@ -114,7 +114,7 @@ Two more, from the open table, are justified by the coverage check of Session 4.
 | collected_by | does not change a count of parcels |
 | note | free text can hold anything |
 
-> **The law, in one line.** The Personal Data Protection Law limits the content of personal data to the minimum necessary for the purpose. The cheapest moment to apply it is before the extract is requested.
+> **The law, in one line.** The Personal Data Protection Law limits personal data to the minimum the purpose needs. Apply it before the extract is requested.
 
 #### [day1#gaps] Three things the question needs are in no source
 
@@ -130,7 +130,7 @@ Two more, from the open table, are justified by the coverage check of Session 4.
 
 *Checkpoint*
 
-**Question:** The registration supervisor offers to add any register field to your extract. The headline is parcels per eligible household per month, by district. Which one do you ask her to include?
+**Question:** The registration supervisor offers any register field for your extract. The headline is parcels per eligible household per month, by district. Which field do you ask for?
 
 - A. household_size, because eligibility is income per member
 - B. national_id, to be sure of linking the right household
@@ -160,22 +160,21 @@ Take the question of the programmes director apart, list the variables it needs 
 - Load files as text whatever their encoding
 - Page through an API and reconcile with its total
 - Query a register in SQL and build a source inventory
-- Prove a paged retrieval complete; retry with a limit, then alert
 
 #### [day1#three-doors] Files, an API and a database fail in three different ways
 
 *How data arrive*
 
-- **Files.** Nothing describes them. Encoding, date layout and units are in nobody's head but the sender's. A file can come twice or not at all.
+- **Files.** Nothing describes them: encoding, layout and units are known only to the sender. A file can come twice or not at all.
 - **An API.** Data come in pages, the service can be busy, and records change while you read. It usually states a total.
 - **A database.** Types and keys are declared, but only the ones somebody declared. Your query decides what you see.
 
 #### [day1#text-first] Load every column as text first; decide types later, in steps you can count
 
-*Recap of FN-104, one step further*
+*Recap of FN-101, one step further*
 
 - B01 reads as UTF-8. **B03 fails** at its first Arabic name: it is in Windows-1256
-- B08 opens, but begins with three extra bytes, `EF BB BF`: a byte order mark that a spreadsheet wrote
+- B08 opens, but begins with `EF BB BF`: a byte order mark a spreadsheet wrote
 - As text, nothing is lost: 14 files, **210,000 rows**, every repair still ahead and countable
 
 > **What goes wrong.** The mark becomes part of the first column name, and `log_id` is "not found" in one file of fourteen.
@@ -194,7 +193,7 @@ while url:
 ```
 
 - The address of the next page comes from the answer; do not compute it
-- 503 means "busy, ask again"; how often, and then what, follows the paging proof
+- 503 means "busy, ask again"; how often, and then what, is Day 2
 - Keep the `total` the service reports: it is its claim about itself
 
 #### [day1#api-total] The API sent 12 records more than its own total
@@ -206,54 +205,6 @@ while url:
 - Donations kept arriving while the 26 pages were read
 - Four pages begin with records the page before ended with: 12 ids arrive twice; distinct ids are exactly 5,125
 - The inventory records the distinct count **and** the 12 that were dropped
-
-#### [day1#cursor-proof] A page number shifts while records arrive; a cursor does not, and four checks prove you read it all
-
-*Proving the end*
-
-- **Page numbers.** "Rows 401 to 600" of a table that grows. A new record shifts the rows after it: rows repeat across pages, or are skipped.
-- **A cursor.** The answer says "continue after this record". New arrivals do not move what is left to read.
-
-1. **Chain:** every request sent the cursor the answer before returned
-2. **End:** the last answer's next cursor is null
-3. **Keys:** no id twice, or the repeats counted and dropped
-4. **Count:** distinct ids equal the total the source states, or a count from a second route
-
-#### [day1#paging-log] The stock-movements API reports 2,346 records: was the retrieval complete?
-
-*Read the log, then decide*
-
-| Request | Cursor sent | Records (ids) | Next cursor |
-| --- | --- | --- | --- |
-| 1 | none | 500 (1 to 500) | c1 |
-| 2 | c1 | 500 (501 to 1,000) | c2 |
-| 3 | c2 | 500 (1,001 to 1,500) | c3 |
-| 4 | c4 | 346 (2,001 to 2,346) | null |
-
-> **No.** The end check passes and the keys are unique, but request 4 sent `c4` where the answer before returned `c3`. Ids 1,501 to 2,000 were never asked for: 1,846 received of 2,346.
-
-#### [day1#retry-backoff] Retry only what may pass next time, wait longer each time, and stop at a limit
-
-*When the source is busy*
-
-| Attempt | Answer | Wait before the next |
-| --- | --- | --- |
-| 1 | 503 busy | 1 s |
-| 2 | 503 busy | 2 s |
-| 3 | timeout | 4 s |
-| 4 | 429 too many | 8 s, the cap |
-| 5 | 503 busy | none: give up |
-
-- **Retry:** 503, 429 and timeouts. **Never:** 400, 401, 404; asking again gives the same answer
-- The wait doubles up to a cap, with a little random jitter so many clients do not retry in step
-- Five attempts and 15 seconds of waiting, then the run stops
-
-#### [day1#retry-alert] A failed ingestion stops the build and tells a person; it never continues with what it has
-
-*When retries run out*
-
-- **What goes wrong.** The loop catches the last error, logs "warning" and moves on. The build finishes green with a page missing, and the paging log that would show it is what nobody reads.
-- **The alert.** Source, request and cursor, attempts and the last answer, the time of the last good extract, and the owner to call, by role. The build keeps yesterday's extract and says so.
 
 #### [day1#register-sql] 40,000 rows describe 39,820 households
 
@@ -317,7 +268,7 @@ Load the 14 branch log files whatever their encoding, page through the donations
 *Session 3*
 
 - Write a provenance record with its six fields and a classification level
-- State the sharing basis and its purpose
+- State the sharing basis, licence or lawful basis, and its purpose
 - Pass and apply a reviewer checklist
 
 #### [day1#why-provenance] Somebody will ask where a number came from, and you will not be in the room
@@ -379,23 +330,36 @@ The national policy has four levels: Top Secret, Secret, Restricted and Public. 
 
 > **And the gap between them is a limit.** A table about 2022 used in 2026 describes a city that has since grown, unevenly.
 
+#### [day1#licence] Record the licence of external data, and meet its conditions
+
+*Open is a licence, and a licence has conditions*
+
+| Record | For the open district table |
+| --- | --- |
+| licence and version | open licence with attribution, as stated on the portal |
+| attribution text | publisher, title, release |
+| conditions | say that values were changed; no endorsement implied |
+
+- A table found online with no licence is not open: the publisher keeps its rights
+- Share-alike or non-commercial terms travel with every derived table
+- A licence covers the data; it does not make personal data in it free to use
+
+#### [day1#lawful-basis] Personal data from another organisation needs a lawful basis of its own
+
+*Applying FN-106 to an outside source*
+
+- A partner charity offers its list of 2,100 households, with phones, to find households missing from the register
+- The register's approval does not cover it: another source, another purpose
+- The law lists the cases in which personal data may come from someone other than the person
+
+- **Before the file arrives.** The basis and who confirmed it · a sharing agreement · the purpose · the fields, no more · retention.
+
 #### [day1#weak-record] A record written in a hurry fails eight checks
 
 *Lab 1.3, step 3*
 
 - **The draft.** origin: "files" · owner: "operations" · coverage: "this year" · sharing basis: "internal" · refresh date: "October" · limits: "messy" · classification: "Internal"
 - **Repaired from the source note.** One row per handout, 1 January to 30 September 2026, all 14 branches. Copy of 2026-10-03. Four limits, among them: a week can be uploaded twice or be missing, and no file says so.
-
-"Internal" is not one of the four levels. "This year" will be false in January.
-
-#### [day1#limits-feed-later] A limit written on Day 1 is an explanation on Day 3
-
-*Why limits earn their place*
-
-- "The online form and the call script offer sizes 1 to 6 only": why sizes are missing for large households
-- "No size field on the paper form of B03 and B11 before March 2025": why they are missing at two branches
-- "Sizes are reported, not verified": why an audit was needed
-- "A week can be missing, and no file says so": why a district can look under-served
 
 #### [day1#check-provenance] Which coverage line passes a reviewer?
 
@@ -458,12 +422,12 @@ With an inner join the table has 28 tidy rows, and 2,523 households leave the an
 
 | Item | Value |
 | --- | --- |
-| D07 Al-Mahjar | 0.31 |
-| D22 Al-Jabal | 0.34 |
-| D26 Wadi Al-Sidr | 0.34 |
-| D15 Al-Sahil | 0.36 |
+| District D07 | 0.31 |
+| District D22 | 0.34 |
+| District D26 | 0.34 |
+| District D15 | 0.36 |
 | 23 other districts | 0.71 to 0.90 |
-| D03 Al-Waha | 1.18 |
+| District D03 | 1.18 |
 
 #### [day1#over-100] Coverage of 118% says the frame is old, not that the register is wrong
 
@@ -480,7 +444,7 @@ With an inner join the table has 28 tidy rows, and 2,523 households leave the an
 
 *A first kind of missing data*
 
-- Missing **values**: the household is there, a field is blank. Day 3, Sessions 1 to 3
+- Missing **values**: the household is there, a field is blank (Day 3)
 - Missing **units**: the household is not in the data at all
 - Households far from a branch register less; they are also the ones served least
 - The headline is therefore too kind to exactly the districts it is meant to find
@@ -530,11 +494,11 @@ Count registered households per district in SQL, join them to the open table wit
 - **Count before you read.** What arrived against what the source says: 5,125 of 5,125, 40,000 rows for 39,820 households, and logs that say nothing.
 - **Write down what a source cannot do.** Six fields per source, and a coverage table that keeps four districts from looking well served.
 
-#### [day1#next] Join and clean: every repair counted
+#### [day1#next] Extract, parse and reconcile: every row counted
 
 *Next · Day 2*
 
-- One register file in three states of encoding, and names that must match
-- 210,000 log rows joined to the register without losing or adding a row
+- An API that caps, throttles and fails: a complete extract or a loud failure
+- 1,300 intake forms with quoted commas, three ways of writing money and leading zeros
 - 300 walk-in records with no key at all
-- Three date layouts and two weight units that no file declares
+- Three sources that disagree about the same households

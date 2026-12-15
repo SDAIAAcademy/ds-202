@@ -1,7 +1,7 @@
 [
  {
   "district_id": "D01",
-  "district_name_en": "Al-Nuzha",
+  "district_name_en": "District D01",
   "registered": 1131,
   "low_income_households_est": 1290.0,
   "coverage": 0.88,
@@ -9,7 +9,7 @@
  },
  {
   "district_id": "D02",
-  "district_name_en": "Al-Rawda",
+  "district_name_en": "District D02",
   "registered": 877,
   "low_income_households_est": 1160.0,
   "coverage": 0.76,
@@ -17,7 +17,7 @@
  },
  {
   "district_id": "D03",
-  "district_name_en": "Al-Waha",
+  "district_name_en": "District D03",
   "registered": 1113,
   "low_income_households_est": 940.0,
   "coverage": 1.18,
@@ -25,7 +25,7 @@
  },
  {
   "district_id": "D04",
-  "district_name_en": "Al-Salam",
+  "district_name_en": "District D04",
   "registered": 1751,
   "low_income_households_est": 2460.0,
   "coverage": 0.71,
@@ -33,7 +33,7 @@
  },
  {
   "district_id": "D05",
-  "district_name_en": "Al-Faisaliyah",
+  "district_name_en": "District D05",
   "registered": 1670,
   "low_income_households_est": 1890.0,
   "coverage": 0.88,
@@ -41,7 +41,7 @@
  },
  {
   "district_id": "D06",
-  "district_name_en": "Al-Khalidiyah",
+  "district_name_en": "District D06",
   "registered": 1714,
   "low_income_households_est": 1980.0,
   "coverage": 0.87,
@@ -49,7 +49,7 @@
  },
  {
   "district_id": "D07",
-  "district_name_en": "Al-Mahjar",
+  "district_name_en": "District D07",
   "registered": 606,
   "low_income_households_est": 1970.0,
   "coverage": 0.31,
@@ -57,7 +57,7 @@
  },
  {
   "district_id": "D08",
-  "district_name_en": "Al-Rabwa",
+  "district_name_en": "District D08",
   "registered": 840,
   "low_income_households_est": 1000.0,
   "coverage": 0.84,
@@ -65,7 +65,7 @@
  },
  {
   "district_id": "D09",
-  "district_name_en": "Al-Safa",
+  "district_name_en": "District D09",
   "registered": 1530,
   "low_income_households_est": 2140.0,
   "coverage": 0.71,
@@ -73,7 +73,7 @@
  },
  {
   "district_id": "D10",
-  "district_name_en": "Al-Marwa",
+  "district_name_en": "District D10",
   "registered": 1860,
   "low_income_households_est": 2270.0,
   "coverage": 0.82,
@@ -81,7 +81,7 @@
  },
  {
   "district_id": "D11",
-  "district_name_en": "Al-Naseem",
+  "district_name_en": "District D11",
   "registered": 1533,
   "low_income_households_est": 1990.0,
   "coverage": 0.77,
@@ -89,7 +89,7 @@
  },
  {
   "district_id": "D12",
-  "district_name_en": "Al-Aziziyah",
+  "district_name_en": "District D12",
   "registered": 1267,
   "low_income_households_est": 1470.0,
   "coverage": 0.86,
@@ -97,7 +97,7 @@
  },
  {
   "district_id": "D13",
-  "district_name_en": "Al-Badiyah",
+  "district_name_en": "District D13",
   "registered": 931,
   "low_income_households_est": 1120.0,
   "coverage": 0.83,
@@ -105,7 +105,7 @@
  },
  {
   "district_id": "D14",
-  "district_name_en": "Al-Shifa",
+  "district_name_en": "District D14",
   "registered": 1192,
   "low_income_households_est": 1600.0,
   "coverage": 0.74,
@@ -113,7 +113,7 @@
  },
  {
   "district_id": "D15",
-  "district_name_en": "Al-Sahil",
+  "district_name_en": "District D15",
   "registered": 997,
   "low_income_households_est": 2760.0,
   "coverage": 0.36,
@@ -121,7 +121,7 @@
  },
  {
   "district_id": "D16",
-  "district_name_en": "Al-Yarmouk",
+  "district_name_en": "District D16",
   "registered": 826,
   "low_income_households_est": 930.0,
   "coverage": 0.89,
@@ -129,7 +129,7 @@
  },
  {
   "district_id": "D17",
-  "district_name_en": "Al-Andalus",
+  "district_name_en": "District D17",
   "registered": 1673,
   "low_income_households_est": 2050.0,
   "coverage": 0.82,
@@ -137,7 +137,7 @@
  },
  {
   "district_id": "D18",
-  "district_name_en": "Al-Zahra",
+  "district_name_en": "District D18",
   "registered": 930,
   "low_income_households_est": 1310.0,
   "coverage": 0.71,
@@ -145,7 +145,7 @@
  },
  {
   "district_id": "D19",
-  "district_name_en": "Al-Mansoura",
+  "district_name_en": "District D19",
   "registered": 1007,
   "low_income_households_est": 1120.0,
   "coverage": 0.9,
@@ -153,7 +153,7 @@
  },
  {
   "district_id": "D20",
-  "district_name_en": "Al-Wurud",
+  "district_name_en": "District D20",
   "registered": 1264,
   "low_income_households_est": 1410.0,
   "coverage": 0.9,
@@ -161,7 +161,7 @@
  },
  {
   "district_id": "D21",
-  "district_name_en": "Al-Basateen",
+  "district_name_en": "District D21",
   "registered": 1159,
   "low_income_households_est": 1300.0,
   "coverage": 0.89,
@@ -169,7 +169,7 @@
  },
  {
   "district_id": "D22",
-  "district_name_en": "Al-Jabal",
+  "district_name_en": "District D22",
   "registered": 874,
   "low_income_households_est": 2580.0,
   "coverage": 0.34,
@@ -177,7 +177,7 @@
  },
  {
   "district_id": "D23",
-  "district_name_en": "Al-Fayha",
+  "district_name_en": "District D23",
   "registered": 1474,
   "low_income_households_est": 1630.0,
   "coverage": 0.9,
@@ -185,7 +185,7 @@
  },
  {
   "district_id": "D24",
-  "district_name_en": "Al-Sinaiyah",
+  "district_name_en": "District D24",
   "registered": 1122,
   "low_income_households_est": 1250.0,
   "coverage": 0.9,
@@ -193,7 +193,7 @@
  },
  {
   "district_id": "D25",
-  "district_name_en": "Al-Hamra",
+  "district_name_en": "District D25",
   "registered": 1585,
   "low_income_households_est": 1850.0,
   "coverage": 0.86,
@@ -201,7 +201,7 @@
  },
  {
   "district_id": "D26",
-  "district_name_en": "Wadi Al-Sidr",
+  "district_name_en": "District D26",
   "registered": 1017,
   "low_income_households_est": 2990.0,
   "coverage": 0.34,
@@ -209,7 +209,7 @@
  },
  {
   "district_id": "D27",
-  "district_name_en": "Al-Murooj",
+  "district_name_en": "District D27",
   "registered": 1459,
   "low_income_households_est": 1920.0,
   "coverage": 0.76,
@@ -217,7 +217,7 @@
  },
  {
   "district_id": "D28",
-  "district_name_en": "Al-Qadisiyah",
+  "district_name_en": "District D28",
   "registered": 1408,
   "low_income_households_est": 1720.0,
   "coverage": 0.82,

@@ -1,7 +1,7 @@
 [project]
 name = "ds-202-labs"
 version = "2027.1.0"
-description = "Lab notebooks for the SDAIA Academy course DS-202 Data Acquisition, Preparation and Quality (case: Ghilal Food Bank Network)"
+description = "Lab notebooks for the SDAIA Academy course DS-202 Data Acquisition, Preparation and Quality (case: a charity food bank network)"
 requires-python = ">=3.11,<3.15"
 dependencies = [
     "duckdb>=1.4",

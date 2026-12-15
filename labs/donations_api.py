@@ -1,4 +1,4 @@
-"""The donations API of Ghilal Food Bank Network, as a small local server. Standard library only.
+"""The donations API of the food bank network (the case organisation), as a small local server. Standard library only.
 
     uv run python donations_api.py            # serves on http://127.0.0.1:8765 until Ctrl+C
 

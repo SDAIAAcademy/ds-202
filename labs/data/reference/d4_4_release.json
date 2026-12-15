@@ -4,14 +4,14 @@
   "rows": 73264,
   "grain": "household",
   "columns with identifiers": "none",
-  "decision": "leaves only under an agreement, generalised (Lab 4.3)"
+  "decision": "leaves only under an agreement, generalised (FN-106)"
  },
  {
   "file": "households.csv",
   "rows": 35665,
   "grain": "household",
   "columns with identifiers": "none",
-  "decision": "leaves only under an agreement, generalised (Lab 4.3)"
+  "decision": "leaves only under an agreement, generalised (FN-106)"
  },
  {
   "file": "join_log.csv",

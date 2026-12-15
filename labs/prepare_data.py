@@ -1,4 +1,4 @@
-"""The data generator of DS-202 (case: Ghilal Food Bank Network). Standard library only.
+"""The data generator of DS-202 (case: a charity food bank network). Standard library only.
 
     uv run python prepare_data.py             # rewrites data/raw/ and the generator's reference files
     uv run python prepare_data.py --capstone  # writes capstone/raw/: a second extract, other faults
@@ -29,14 +29,14 @@ Q_START, Q_END = dt.date(2026, 7, 1), dt.date(2026, 9, 30)
 
 # Names are placeholders, not names of people: «فلان», «علان» (and «زعطان» in compounds with «عبد») are the Arabic
 # "so-and-so" words, «فلانة» and «علانة» their feminine forms, «الفلاني» and «العلاني» the family forms. Each slot
-# carries its own number word or letter after a hyphen, so no two slots share a placeholder and names still match
-# each other about as often as real ones do. Each slot is (Arabic, Latin, width, rule). The width and the rule are
-# those of the slot when the course data were first drawn: the spelling draws read them (see layout), so every
-# random draw, and every other column, stays the same.
-FIRST = [("علان-رابع", "Illan-Rabi", 4, "+2"), ("علان-أحد", "Illan-Ahad", 4, ""),
+# carries its own number word, digit or letter after a hyphen (an ordinal is written as a digit), so no two slots
+# share a placeholder and names still match each other about as often as real ones do. Each slot is (Arabic, Latin,
+# width, rule). The width and the rule are those of the slot when the course data were first drawn: the spelling
+# draws read them (see layout), so every random draw, and every other column, stays the same.
+FIRST = [("علان-4", "Illan-4", 4, "+2"), ("علان-أحد", "Illan-Ahad", 4, ""),
          ("عبدالفلان", "Abdulfulan", 7, "abd"), ("عبدالعلان", "Abdulillan", 9, "abd"),
          ("فلان-ألفان", "Fulan-Alfan", 7, ""), ("علان-مليار", "Illan-Milyar", 3, "+1"),
-         ("فلان-خامس", "Fulan-Khamis", 3, ""), ("فلان-ست", "Fulan-Sitt", 4, ""), ("علان-عاشر", "Illan-Ashir", 3, ""),
+         ("فلان-5", "Fulan-5", 3, ""), ("فلان-ست", "Fulan-Sitt", 4, ""), ("علان-10", "Illan-10", 3, ""),
          ("علان-اثنان", "Illan-Ithnan", 3, ""), ("علان-مئتان", "Illan-Mitan", 5, ""),
          ("علان-صفر", "Illan-Sifr", 4, ""), ("علان-ثمانون", "Illan-Thamanun", 4, ""),
          ("علان-خمس", "Illan-Khams", 3, ""), ("فلان-ثلاثون", "Fulan-Thalathun", 4, ""),
@@ -48,36 +48,28 @@ FIRST = [("علان-رابع", "Illan-Rabi", 4, "+2"), ("علان-أحد", "Illa
 FIRST_F = [("علانة-خمس", "Illana-Khams", 5, ""), ("علانة-مليار", "Illana-Milyar", 4, ""),
            ("فلانة-عشر", "Fulana-Ashr", 5, ""), ("فلانة-ت", "Fulana-Ta", 4, ""), ("علانة-ت", "Illana-Ta", 4, ""),
            ("علانة-ك", "Illana-Kaf", 3, ""), ("علانة-ب", "Illana-Ba", 3, ""), ("فلانة-أربع", "Fulana-Arba", 3, ""),
-           ("علانة-رابع", "Illana-Rabi", 4, ""), ("فلانة-ط", "Fulana-Tah", 3, ""),
-           ("فلانة-ثالث", "Fulana-Thalith", 5, ""), ("فلانة-خمسون", "Fulana-Khamsun", 5, "")]
+           ("علانة-4", "Illana-4", 4, ""), ("فلانة-ط", "Fulana-Tah", 3, ""),
+           ("فلانة-3", "Fulana-3", 5, ""), ("فلانة-خمسون", "Fulana-Khamsun", 5, "")]
 FAMILY = [("العلاني-خمس", "Al-Illani-Khams", 6, ""), ("العلاني-ح", "Al-Illani-Hah", 7, ""),
           ("العلاني-مليار", "Al-Illani-Milyar", 8, ""), ("العلاني-خمسون", "Al-Illani-Khamsun", 7, ""),
-          ("الفلاني-رابع", "Al-Fulani-Rabi", 8, ""), ("الفلاني-ح", "Al-Fulani-Hah", 6, ""),
+          ("الفلاني-4", "Al-Fulani-4", 8, ""), ("الفلاني-ح", "Al-Fulani-Hah", 6, ""),
           ("الفلاني-ستون", "Al-Fulani-Sittun", 7, ""), ("العلاني-عشرون", "Al-Illani-Ishrun", 7, ""),
           ("العلاني-سبع", "Al-Illani-Saba", 6, ""), ("العلاني-خ", "Al-Illani-Kha", 6, ""),
           ("الفلاني-ج", "Al-Fulani-Jeem", 7, ""), ("العلاني-أربع", "Al-Illani-Arba", 7, ""),
           ("الفلاني-ثمانون", "Al-Fulani-Thamanun", 7, ""), ("الفلاني-سبعون", "Al-Fulani-Sabun", 6, ""),
           ("العلاني-س", "Al-Illani-Seen", 6, ""), ("الفلاني-ر", "Al-Fulani-Ra", 6, ""),
           ("الفلاني-ف", "Al-Fulani-Fa", 7, ""), ("العلاني-واحد", "Al-Illani-Wahid", 6, ""),
-          ("العلاني-سابع", "Al-Illani-Sabi", 7, ""), ("الفلاني-واحد", "Al-Fulani-Wahid", 7, ""),
+          ("العلاني-7", "Al-Illani-7", 7, ""), ("الفلاني-واحد", "Al-Fulani-Wahid", 7, ""),
           ("الفلاني-ق", "Al-Fulani-Qaf", 7, ""), ("الفلاني-خمسون", "Al-Fulani-Khamsun", 6, ""),
-          ("الفلاني-ثالث", "Al-Fulani-Thalith", 6, ""), ("العلاني-ثمان", "Al-Illani-Thaman", 7, ""),
+          ("الفلاني-3", "Al-Fulani-3", 6, ""), ("العلاني-ثمان", "Al-Illani-Thaman", 7, ""),
           ("العلاني-ألف", "Al-Illani-Alf", 7, ""), ("العلاني-ض", "Al-Illani-Dad", 6, ""),
-          ("العلاني-خامس", "Al-Illani-Khamis", 6, ""), ("العلاني-أربعون", "Al-Illani-Arbaun", 5, ""),
-          ("الفلاني-سادس", "Al-Fulani-Sadis", 6, ""), ("العلاني-ش", "Al-Illani-Sheen", 6, ""),
-          ("الفلاني-م", "Al-Fulani-Meem", 5, ""), ("الفلاني-حادي", "Al-Fulani-Hadi", 5, ""),
+          ("العلاني-5", "Al-Illani-5", 6, ""), ("العلاني-أربعون", "Al-Illani-Arbaun", 5, ""),
+          ("الفلاني-6", "Al-Fulani-6", 6, ""), ("العلاني-ش", "Al-Illani-Sheen", 6, ""),
+          ("الفلاني-م", "Al-Fulani-Meem", 5, ""), ("الفلاني-11", "Al-Fulani-11", 5, ""),
           ("الفلاني-س", "Al-Fulani-Seen", 6, ""), ("الفلاني-مئتان", "Al-Fulani-Mitan", 6, ""),
           ("العلاني-ذ", "Al-Illani-Thal", 6, ""), ("الفلاني-ط", "Al-Fulani-Tah", 7, "")]
-MARKED = [("علان-رابع", "عِلّان-رابع"), ("علان-مليار", "عِلان-مليار")]   # the stray marks a clerk typed on two of the given names
-DISTRICTS = [("Al-Nuzha", "النزهة"), ("Al-Rawda", "الروضة"), ("Al-Waha", "الواحة"), ("Al-Salam", "السلام"),
-             ("Al-Faisaliyah", "الفيصلية"), ("Al-Khalidiyah", "الخالدية"), ("Al-Mahjar", "المحجر"),
-             ("Al-Rabwa", "الربوة"), ("Al-Safa", "الصفا"), ("Al-Marwa", "المروة"), ("Al-Naseem", "النسيم"),
-             ("Al-Aziziyah", "العزيزية"), ("Al-Badiyah", "البادية"), ("Al-Shifa", "الشفا"), ("Al-Sahil", "الساحل"),
-             ("Al-Yarmouk", "اليرموك"), ("Al-Andalus", "الأندلس"), ("Al-Zahra", "الزهراء"), ("Al-Mansoura", "المنصورة"),
-             ("Al-Wurud", "الورود"), ("Al-Basateen", "البساتين"), ("Al-Jabal", "الجبل"), ("Al-Fayha", "الفيحاء"),
-             ("Al-Sinaiyah", "الصناعية"), ("Al-Hamra", "الحمراء"), ("Wadi Al-Sidr", "وادي السدر"),
-             ("Al-Murooj", "المروج"), ("Al-Qadisiyah", "القادسية"), ("Al-Dahiya Al-Jadida", "الضاحية الجديدة"),
-             ("Al-Matar", "المطار")]
+MARKED = [("علان-4", "عِلّان-4"), ("علان-مليار", "عِلان-مليار")]   # the stray marks a clerk typed on two of the given names
+# The open table names each district by its code ("District D07", «حي D07»), so no real district name is used.
 NOTES = ["", "", "", "", "", "", "", "استلم الجار", "بدون بطاقة العائلة", "طرد إضافي للأيتام", "تأخر الاستلام",
          "collected by neighbour", "family card not shown"]
 CATEGORIES = ["dry goods", "rice", "dates", "canned food", "oil", "fresh produce", "infant food"]
@@ -429,10 +421,10 @@ def build(capstone: bool = False) -> dict:
         reg_d[h["d"]] += 1
     lines = ["district_id,district_name_en,district_name_ar,population,households,low_income_households_est,"
              "reference_year"]
-    for i, d in enumerate(dids[:28]):
+    for d in dids[:28]:
         low = int(round(reg_d[d] / cover[d], -1))
         hh = int(round(low / rng.uniform(0.09, 0.21), -1))
-        lines.append(f"{d},{DISTRICTS[i][0]},{DISTRICTS[i][1]},{int(round(hh * rng.uniform(4.9, 5.9), -1))},{hh},"
+        lines.append(f"{d},District {d},حي {d},{int(round(hh * rng.uniform(4.9, 5.9), -1))},{hh},"
                      f"{low},2022")
     (out / "open").mkdir(parents=True, exist_ok=True)
     (out / "open" / "district_population_2022.csv").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
@@ -516,7 +508,7 @@ def build(capstone: bool = False) -> dict:
     # ---- Day 4: the first week of October as a joined batch, clean and corrupted, and the donated weight
     import hashlib
     import hmac
-    key = b"ghilal-teaching-key-not-a-secret"
+    key = b"ds202-teaching-key-not-a-secret"
     w0, w1 = dt.date(2026, 10, 1), dt.date(2026, 10, 7)
     batch, kg_b = [], defaultdict(float)
     for h in H:

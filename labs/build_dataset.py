@@ -1,4 +1,4 @@
-"""The reference build of DS-202: the analysis dataset of Ghilal Food Bank Network from its raw sources.
+"""The reference build of DS-202: the analysis dataset of the food bank network (the case organisation) from its raw sources.
 
     uv run python build_dataset.py                    # one command: raw files in, artifacts/build/ out
     uv run python build_dataset.py --write-reference  # course authors: also refresh data/reference/
@@ -21,9 +21,9 @@ from pathlib import Path
 
 import pandas as pd
 
-import ghilal as G
+import foodbank as G
 
-KEY = os.environ.get("GHILAL_KEY", "ghilal-teaching-key-not-a-secret").encode()
+KEY = os.environ.get("DS202_KEY", "ds202-teaching-key-not-a-secret").encode()
 INDIC = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 ARABIC = re.compile("[ء-ي]")
 LB = 0.45359237

@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -11,15 +11,15 @@ source: "https://sdaiaacademy.github.io/ds-202/slides/day2.html"
 
 # Data Acquisition, Preparation and Quality
 
-## Day 2: Join and clean
+## Day 2: Extract, parse and reconcile
 
-Bytes, keys, people without keys, dates and units, each repair counted
+A complete extract, forms parsed without a lost value, records matched without a key, one record per household
 
-#### [day2#title] Join and clean
+#### [day2#title] Extract, parse and reconcile
 
 *SDAIA Academy · Data Acquisition, Preparation and Quality*
 
-Day 2: Bytes, keys, people without keys, dates and units, each repair counted
+Day 2: A complete extract, forms parsed without a lost value, records matched without a key, one record per household
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-202
 
@@ -27,233 +27,262 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 1*
 
-**Question:** The inventory of Day 1 shows 210,000 log rows from 14 files, and the logs state no total of their own. What does that line of the inventory allow you to say?
+**Question:** The inventory shows 210,000 log rows from 14 files; the logs state no total. What may you say?
 
 - A. The logs are complete: 210,000 rows arrived
 - B. 210,000 rows arrived; whether any are missing or doubled is unknown
 - C. The logs are wrong: a round number is suspicious
 - D. The logs cannot be used until the branches state totals
 
-#### [day2#agenda] Join and clean
+#### [day2#agenda] Extract, parse and reconcile
 
 *Today*
 
-- **Session 1 · Encodings and Arabic text**: One file, several encodings: decide line by line, repair, and match on a normalised key
-- **Session 2 · Keys and cardinality**: Repair keys by rule, test the cardinality, and make the row counts add up
+- **Session 1 · Paging, retries and complete extracts**: Four checks prove a paged extract complete; retries have a limit, and a failure stops the build loudly
+- **Session 2 · Parsing traps in forms and CSV files**: The separator, the quoting and the type of a key belong to the source: decide per system, test, count
 - **Session 3 · Matching without a clean key**: Block, score and choose a threshold on labelled pairs: a false match costs most
-- **Session 4 · Types, units and dates**: Layout and unit belong to the source, not the value: decide per branch, convert, log
+- **Session 4 · Golden records and survivorship rules**: Source rank for what one source measures better, recency for what changes, and a source for every value
 
-### Session 1: Encodings and Arabic text
+### Session 1: Paging, retries and complete extracts
 
-#### [day2#s1] Encodings and Arabic text
+#### [day2#s1] Paging, retries and complete extracts
 
 *Session 1*
 
-- Decode a file line by line and count each encoding
-- Repair names that were decoded twice
-- Normalise Arabic letters and digits into a key and log every repair
+- Prove a paged extract complete with four checks
+- Retry only what may pass, with backoff, a limit and Retry-After
+- Split a window the service caps, and stop with an alert when retries run out
 
-#### [day2#three-states] A line of the register is in one of three states, and no encoding reads them all
+#### [day2#cap-per-window] One request for the quarter returns 2,500 records of 6,893, and no error
 
-*One file, appended from 14 exports*
-
-| State | What you see | Lines |
-| --- | --- | --- |
-| UTF-8, correct | علان-واحد فلان-ست الفلاني-س | most |
-| Windows-1256 bytes (B03, B11) | fails as UTF-8 | 5,458 |
-| UTF-8 that was decoded twice (B06) | ظپظ„ط§ظ†-ط§ط«ظ†ط§ظ† …: valid UTF-8, wrong letters | 2,732 names |
-
-> **What goes wrong.** Reading the whole file as Windows-1256 raises no error: every byte is a letter in that code page. The 34,542 UTF-8 lines become nonsense, quietly.
-
-#### [day2#line-by-line] Decide per line: valid UTF-8 is UTF-8; what is not is the legacy code page
-
-*The decision rule*
+*The stock-movements API, third quarter*
 
 ```python
-# file: Lab 2.1 · decode
-def decode(b: bytes):
-    try:
-        return b.decode("utf-8"), "utf-8"
-    except UnicodeDecodeError:
-        return b.decode("cp1256"), "cp1256"
+# file: Lab 2.1 · the fifth page
+{"data": [... 500 records],
+ "next": None,
+ "total": 6893,
+ "truncated": True}
 ```
 
-- Arabic in Windows-1256 is almost never valid UTF-8, so the test is safe in this direction
-- Return the encoding with the text and **count** it
-- The count has a shape: all 5,458 lines are from two branches. A scatter over all branches would mean the rule is wrong
+- The service returns at most 2,500 records per window: five pages of 500
+- The last page says `next` is null, so a loop ends cleanly
+- Only the count fails: 2,500 distinct ids against a total of 6,893
+- Split the window by month: 2,310 + 2,196 + 2,387 = 6,893, each under the cap
 
-#### [day2#decoded-twice] Undo the wrong step, and prove the rule leaves correct text alone
+#### [day2#cursor-proof] A page number shifts while records arrive; a cursor does not. Four checks prove the end
 
-*The state that raises no error anywhere*
+*Proving the end*
 
-1. **1 · Typed** فلان-اثنان stored as UTF-8 bytes
-2. **2 · Misread** the branch system read the bytes as Windows-1256 and saved the result
-3. **3 · Repair** `s.encode("cp1256").decode("utf-8")`
+- **Page numbers.** "Rows 401 to 600" of a table that grows. A new record shifts the rows after it: rows repeat across pages, or are skipped.
+- **A cursor.** The answer says "continue after this record". New arrivals do not move what is left to read.
 
-- Correct Arabic does not survive that round trip: the decode fails and the function returns the text unchanged
-- So the function is safe on all 40,000 names, and changes 2,732, every one at B06
+1. **Chain:** every request sent the cursor the answer before returned
+2. **End:** the last answer's next cursor is null
+3. **Keys:** no id twice, or the repeats counted and dropped
+4. **Count:** distinct ids equal the total the source states, or a count from a second route
 
-#### [day2#letters-and-keys] A key is a normalised copy for matching; the stored name is never replaced
+#### [day2#paging-log] The stock-movements API reports 2,346 records: was the retrieval complete?
 
-*After the bytes, the letters*
+*Read the log, then decide*
 
-| Rule | Example |
-| --- | --- |
-| drop marks and the stretch mark | عِلّان → علان |
-| one alef; ى → ي; ة → ه | أحد → احد |
-| join عبد to the next word | عبد الفلان → عبدالفلان |
-| one space between words | trailing and double spaces go |
+| Request | Cursor sent | Records (ids) | Next cursor |
+| --- | --- | --- | --- |
+| 1 | none | 500 (1 to 500) | c1 |
+| 2 | c1 | 500 (501 to 1,000) | c2 |
+| 3 | c2 | 500 (1,001 to 1,500) | c3 |
+| 4 | c4 | 346 (2,001 to 2,346) | null |
 
-24,391 distinct Arabic names as typed are 21,252 distinct keys: about one "different" name in eight was a spelling variant.
+> **No.** The end check passes and the keys are unique, but request 4 sent `c4` where the answer before returned `c3`. Ids 1,501 to 2,000 were never asked for: 1,846 received of 2,346.
 
-#### [day2#digits-hide] An ID number typed in Arabic-Indic digits is a different string
+#### [day2#retry-backoff] Retry only what may pass next time, wait longer each time, and stop at a limit
 
-*Digits are text too*
+*When the source is busy*
 
-**39,851 → 39,820** distinct national ids, before and after the digit rule
+| Attempt | Answer | Wait before the next |
+| --- | --- | --- |
+| 1 | 503 busy | 1 s |
+| 2 | 503 busy | 2 s |
+| 3 | timeout | 4 s |
+| 4 | 429 too many | 8 s, the cap |
+| 5 | 503 busy | none: give up |
 
-- One branch typed 2,784 ID numbers as ١٠٩٠…
-- 31 households registered there and again elsewhere: one person, two strings
-- A count of distinct people, or a join on the id, was wrong with no error
-- Normalise digits in every key before you compare it with anything
+- **Retry:** 503, 429 and timeouts. **Never:** 400, 401, 404; asking again gives the same answer
+- The wait doubles up to a cap, with random jitter so clients do not retry in step
+- A 429 with `Retry-After: 4`: wait at least 4 s, whatever your own schedule says
+- Five attempts and 15 seconds of waiting, then the run stops
 
-#### [day2#repair-log] A repair that is not counted cannot be checked, repeated or reversed
+#### [day2#retry-alert] A failed ingestion stops the build and tells a person; it never continues with what it has
 
-*The habit of the day*
+*When retries run out*
 
-- **A rule.** Written as code, applied to every row, never by hand to a few.
-- **A count.** One line per rule in a log: how many rows it changed, and where.
-- **The original.** Kept beside the repaired value, so a reviewer can disagree.
+- **What goes wrong.** The loop catches the last error, logs a warning and moves on. The build finishes green with a page missing.
+- **The alert.** Source, request and cursor, attempts and the last answer, the time of the last good extract, and the owner to call, by role. The build keeps yesterday's extract and says so.
 
-> **The same three in every lab today:** a repair log, a join log, a threshold table, a change log.
+#### [day2#extraction-log] The extraction log: one line per window, with its four checks, retries and waits
 
-#### [day2#check-encoding] Which loader do you trust?
+*Lab 2.1, step 4*
+
+| Window | Pages | Records | Total | Four checks | Retries | Waited |
+| --- | --- | --- | --- | --- | --- | --- |
+| July | 5 | 2,310 | 2,310 | pass | 2 × 429 | 8.0 s |
+| August | 5 | 2,196 | 2,196 | pass | 503, timeout, 503 | 2.3 s |
+| September | 5 | 2,387 | 2,387 | pass | 2 × 503 | 1.4 s |
+| Quarter | 15 | 6,893 | 6,893 | pass | 7 | 11.7 s |
+
+On a night of outage, September answers 503 five times: the run stops, an alert goes to the warehouse systems engineer, and the build keeps the last good extract.
+
+#### [day2#check-extract] Five pages, a null cursor, and a count that does not match
 
 *Checkpoint*
 
-**Question:** A file was appended from several systems. Four loaders are proposed. Which one do you run?
+**Question:** A quarter's extract returns five pages, the last with a null next cursor, no id twice: 2,500 records. The API states a total of 6,893. What do you do?
 
-- A. Read it all as Windows-1256: it raises no error
-- B. Read it as UTF-8 and replace undecodable bytes with a mark
-- C. Let a detection library pick the encoding of the file
-- D. Decode line by line, UTF-8 first, and count the lines of each encoding
+- A. Accept it: the chain and the end check pass
+- B. Retry the same request with longer waits
+- C. Split the window under the cap, and accept each part only when its count equals its total
+- D. Ignore the total: the service reports it wrongly
 
-#### [day2#lab-2-1] One file, three encodings
+#### [day2#lab-2-1] A complete extract, or a loud failure
 
 Lab 2.1 · 25 min
 
-Decode the register extract line by line, repair the names that were decoded twice, normalise Arabic letters and digits into matching keys, and write the repair log that shows what the digits were hiding.
+Chain the cursors of a simulated stock-movements API and prove each window complete, write a retry policy with backoff, jitter and Retry-After, split a quarter that the service caps, and stop with an alert for a person when retries run out.
 
-[D2_1_repair_mixed_encodings.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_repair_mixed_encodings.ipynb)
+[D2_1_page_api_complete.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_page_api_complete.ipynb)
 
-- [ ] Decode the extract line by line and count (6 min)
-- [ ] Repair the names that were decoded twice (6 min)
-- [ ] Normalise letters and digits into keys (8 min)
-- [ ] The repair log, and what the digits were hiding (5 min)
-- [ ] ✱ Stretch: Names in Latin letters: case and hyphens
+- [ ] Chain the cursors and run the four checks (6 min)
+- [ ] A retry policy: what to retry, how long to wait, when to stop (7 min)
+- [ ] Find the cap and split the window (6 min)
+- [ ] The extraction log, and a night that must fail loudly (6 min)
+- [ ] ✱ Stretch: Retry-After against your own wait
 
-### Session 2: Keys and cardinality
+### Session 2: Parsing traps in forms and CSV files
 
-#### [day2#s2] Keys and cardinality
+#### [day2#s2] Parsing traps in forms and CSV files
 
 *Session 2*
 
-- Repair mistyped keys by stated rules
-- Test many-to-one before joining
-- Reconcile rows in with rows out plus rows set aside
+- Count the fields of every row and set aside rows a comma broke
+- Parse amounts written with three conventions and Arabic-Indic digits, tested against known values
+- Keep identifiers as text and test the cardinality of a join
+- Write a parse log that adds up to the rows read
 
-#### [day2#three-silent-failures] A join can lose rows, add rows, and report neither
+#### [day2#three-states] Bytes first: the register extract mixes encodings, so it is decoded line by line
 
-*Many handouts, one household*
+*Recap of FN-101, on the register*
 
-- **Lost.** A key typed by hand does not match. In an inner join the handout disappears.
-- **Added.** A household that is in the register twice gets every handout twice.
-- **Unnoticed.** The result is a table of plausible size. Nothing compares it with what went in.
-
-The remedy has three parts, in this order: repair keys by rule, test the cardinality, count rows at every step.
-
-#### [day2#key-repair] A repair is safe when it cannot change which household is meant
-
-*Lab 2.2, step 1*
-
-| As typed | Rule | Safe because |
+| State of a line | Lines | Rule |
 | --- | --- | --- |
-| `h482913` | upper-case | case carries no information in this id |
-| ` H482913 ` | strip spaces | nor do spaces |
-| `H-482913` | remove the hyphen | nor a separator |
-| `H48O913` | letter O to digit 0 | after the H only digits are possible |
+| UTF-8, correct | 34,542 | keep |
+| Windows-1256 bytes (B03, B11) | 5,458 | UTF-8 fails, so decode as Windows-1256 |
+| UTF-8 decoded twice (B06) | 2,732 names | undo the wrong step |
 
-> **Never a repair:** replacing an id by "the most similar one in the register". That picks a household, and it can pick the wrong one.
+> **What goes wrong.** Reading it all as Windows-1256 raises no error: every byte is a letter there. `G.registry_text()` decodes line by line and counts each state.
 
-#### [day2#cardinality-test] Without the test, 209,620 rows went in and 210,585 came out
+#### [day2#quoted-commas] A comma inside a field is safe only inside quotes
 
-*Lab 2.2, step 2*
+*1,300 intake forms from three collection systems*
 
-```python
-# file: Lab 2.2
-logs.merge(reg, on="household_id",
-           how="left",
-           validate="many_to_one")
-# MergeError: Merge keys are not unique
-# in right dataset
+```
+# file: intake_2026-10.csv
+000192,A,…,D14,6,,"lives alone, cannot carry"
+00008,C,…,D22,4,٣٬٤٥٠ ر.س,lives alone, cannot carry
 ```
 
-- A left join never loses a left row; it **adds** one for every extra match on the right
-- 180 household ids are in the register twice: +965 rows, every one a handout counted double
-- `validate` turns the assumption "one row per household" into a test that stops the join
+- A field that holds a comma, a quote or a line break is enclosed in quotes (RFC 4180). Systems A and B quote; C does not: 38 rows have 10 fields
+- pandas stops at line 30; told to skip bad lines it returns 1,262 rows and no count of the 38
+- Read with the `csv` module, count the fields of every row, and set the 38 aside with a reason
 
-#### [day2#set-aside] Rows without a household are set aside with a reason, not deleted
+#### [day2#separators] 2.400,50 and 2,400.50 are the same income: the separator belongs to the system, not the value
 
-*What cannot be joined*
+*One amount, three ways of writing it*
 
-| Reason | Rows |
-| --- | --- |
-| key not in the register | 421 |
-| blank key | 311 |
-| set aside | 732 |
-
-- They are handouts that happened: deleting them is an undercount with no trace
-- The file goes to the owner of the logs; a corrected key enters the next build
-- Unknown keys are spread over every branch: well-formed typing errors
-
-#### [day2#join-log] The join log: every row that came in is on one of its lines
-
-*The evidence of LO3*
-
-| Step | Rows | Note |
+| System | Writes | Thousands · decimals |
 | --- | --- | --- |
-| log rows read | 210,000 | 14 branch files |
-| exact copies dropped | 209,620 | 380 rows: a week of B02 uploaded twice |
-| keys repaired | 209,620 | 2,446 keys by four rules |
-| set aside | 732 | 421 unknown, 311 blank |
-| joined to a household | 208,888 | many to one, tested |
+| A · tablet app, English settings | `SAR 2,400` · `2,400.50` · `2400` | comma · dot |
+| B · spreadsheet, European settings | `2.400,50` · `3.650` | dot · comma |
+| C · forms typed in Arabic | ٢٬٤٠٠ ر.س · `2٬400` | ٬ · ٫ |
 
-210,000 = 380 copies + 732 set aside + 208,888 joined.
+Decide per system from its own rows, as for a date layout: in B a comma is always followed by two digits and a dot by three, so the comma is the decimal mark.
 
-#### [day2#check-join] More rows out than in
+#### [day2#currency-text] One line of code blanked 871 written amounts and created 109 incomes under 100 SAR
+
+*What a quick conversion does*
+
+```python
+# file: the quick way
+pd.to_numeric(forms.monthly_income,
+              errors="coerce")
+```
+
+- `SAR 2,400` and every amount in Arabic-Indic digits become blank, with no count
+- B's `3.650` becomes 3.65 SAR: plausible, and enough to make any household eligible
+- The rule: remove the currency text, map digits and separators for the system, convert, and test against amounts you know
+
+#### [day2#digits-hide] A number typed in Arabic-Indic digits is a different string until a rule maps it
+
+*Digits are text too*
+
+**39,851 → 39,820** distinct national IDs in the register, before and after the digit rule
+
+- One branch typed 2,784 ID numbers as ١٠٩٠…: 31 households counted twice
+- System C writes six amounts in ten, and some phones, in the same digits
+- Map ٠ to ٩ to 0 to 9 in every key and amount before you compare or convert
+
+#### [day2#leading-zeros] Read as a number, form 000123 and form 00123 become the same form
+
+*Lab 2.2, step 3*
+
+```python
+# file: Lab 2.2 · keys
+pd.read_csv(f)             # 930 distinct of 1,262
+pd.read_csv(f, dtype=str)  # 1,262 distinct
+forms.merge(slips, on="form_no",
+            validate="one_to_one")
+```
+
+- System A numbers its forms 000001 onwards, system C 00001 onwards: as numbers they collide
+- The join to the delivery slips then returns 1,964 rows for 1,262 forms
+- An identifier made of digits is still text: form numbers, phones, national IDs
+
+#### [day2#parse-log] The parse log: every form is on one line, with a reason
+
+*The evidence of the session*
+
+| System | Amount parsed | Blank on the form | Row set aside |
+| --- | --- | --- | --- |
+| A | 501 | 19 | 0 |
+| B | 390 | 20 | 0 |
+| C | 318 | 14 | 38: unquoted comma |
+| All | 1,209 | 53 | 38 |
+
+1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 732 set aside + 208,888 joined.
+
+#### [day2#check-parse] A conversion without an error
 
 *Checkpoint*
 
-**Question:** A left join of 209,620 log rows to the register returns 210,585 rows and no error. What is the first thing you check?
+**Question:** System B writes amounts such as `2.400,50` and `3.650`. A loader runs `pd.to_numeric` on the column and reports no error. What did `3.650` become, and what is the fix?
 
-- A. Whether household_id is unique in the register
-- B. How many log keys have no match in the register
-- C. Whether a branch file was loaded twice
-- D. Nothing: drop duplicate rows from the result
+- A. 3,650 SAR; nothing needs fixing
+- B. 3.65 SAR; swap B's separators before converting, then test against known amounts
+- C. Nothing: the loader would have stopped
+- D. A blank; fill it with the median income
 
-#### [day2#lab-2-2] A join that loses nothing
+#### [day2#lab-2-2] 1,300 forms, every value accounted for
 
 Lab 2.2 · 25 min
 
-Repair the household ids of the logs, test the join against the register for one-to-many breaks, join, and write a join log in which rows in equal rows out plus rows set aside, each with a reason.
+Read 1,300 intake forms from three collection systems, set aside the rows an unquoted comma broke, parse incomes written with different separators, currency text and Arabic-Indic digits, keep form numbers and phones as text, and write a parse log that adds up.
 
-[D2_2_join_logs_registrations.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_join_logs_registrations.ipynb)
+[D2_2_parse_intake_forms.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_parse_intake_forms.ipynb)
 
-- [ ] Repair the keys and name what cannot be repaired (8 min)
-- [ ] Test the cardinality before joining (5 min)
-- [ ] Join and reconcile (7 min)
-- [ ] The join log and the set-aside file (5 min)
-- [ ] ✱ Stretch: Handouts dated before the registration
+- [ ] Count the fields of every line; set aside the lines a comma broke (6 min)
+- [ ] Parse amounts per system (8 min)
+- [ ] Keys stay text (5 min)
+- [ ] The parse log (6 min)
+- [ ] ✱ Stretch: Repair the lines whose extra comma is in the note
 
 ### Session 3: Matching without a clean key
 
@@ -264,7 +293,6 @@ Repair the household ids of the logs, test the join against the register for one
 - Block and score candidate pairs
 - Measure false matches and missed matches on labelled pairs
 - Choose a threshold and state its cost
-- Build a master record field by field from records that disagree
 
 #### [day2#no-key] 300 handouts were written on paper, with a name and no id
 
@@ -293,9 +321,9 @@ Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs s
 
 | Rule | Accepted | False | False-match rate | Missed of 255 |
 | --- | --- | --- | --- | --- |
-| name score ≥ 70 | 331 | 101 | 30.5% | 25 |
-| name score ≥ 85 | 146 | 12 | 8.2% | 121 |
-| name score ≥ 95 | 126 | 5 | 4.0% | 134 |
+| name score ≥ 70 | 331 | 102 | 30.8% | 26 |
+| name score ≥ 85 | 145 | 16 | 11.0% | 126 |
+| name score ≥ 95 | 125 | 5 | 4.0% | 135 |
 
 > **No threshold gives both.** Even at 95, five accepted pairs are the wrong household, and more than half of the true pairs are missed.
 
@@ -319,41 +347,11 @@ Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs s
 
 > **Report it like a join:** 300 records in, so many matched by rule, so many by review, so many unmatched.
 
-#### [day2#master-record-rules] A match joins records that disagree: decide field by field which value survives
-
-*After the match*
-
-| Field | Trusted first | Then |
-| --- | --- | --- |
-| phone | the most recent the household gave | the older one |
-| district | seen at a home visit | the latest form |
-| size | verified at a visit | the register |
-| income | the register | nothing else asks |
-
-- **Precedence:** per field, the most trusted source that has a value; a blank never wins
-- **Tie:** two sources of equal trust that disagree go to the most recent, or to review
-- **Lineage:** every surviving value keeps its source and date
-
-> **What goes wrong.** Keeping one whole row, the first or the newest: an old phone survives a new one.
-
-#### [day2#master-record-example] Each field of the master record comes from a different source
-
-*One household, three records*
-
-| Field | Register, 2023 | Walk-in form, March 2026 | Home visit, Sept. 2026 |
-| --- | --- | --- | --- |
-| phone | ending 870 | **ending 225** | blank |
-| district | D11 | D12 | **D12** |
-| size | 5 | 7 | **6** |
-| income | **4,800** | blank | blank |
-
-The register alone says 5 members in D11 on an old phone. The master record says 6 members in D12 on the phone ending 225, and names the source of each value.
-
 #### [day2#check-threshold] Which rule goes into the build?
 
 *Checkpoint*
 
-**Question:** A false match credits one family with another's parcels. On labelled pairs: name ≥ 70 accepts 331 with 101 false; name ≥ 95 accepts 126 with 5 false; name and phone accepts 173 with 0 false. Which do you automate?
+**Question:** A false match credits one family with another's parcels. On labelled pairs: name ≥ 70 accepts 331 with 102 false; name ≥ 95 accepts 125 with 5 false; name and phone accepts 173 with 0 false. Which do you automate?
 
 - A. Name ≥ 70: it finds the most matches
 - B. Name ≥ 95: 4.0% false is good enough
@@ -374,125 +372,132 @@ Match 300 walk-in records to the register of two branches by normalised name, me
 - [ ] Add the phone, measure again, choose (7 min)
 - [ ] ✱ Stretch: The review queue
 
-### Session 4: Types, units and dates
+### Session 4: Golden records and survivorship rules
 
-#### [day2#s4] Types, units and dates
+#### [day2#s4] Golden records and survivorship rules
 
 *Session 4*
 
-- Decide a date layout per source from evidence
-- Bring weights in two units to one, and catch mislabelled ones
-- Write a change log with a count per rule
+- Stack sources with their source and date, and find the conflicts
+- Choose source rank or recency field by field, with a tie-break
+- Keep the source and date of every surviving value, and log what each source supplied
 
-#### [day2#value-has-no-evidence] 03/07/2026 is 3 July at one branch and 7 March at another
+#### [day2#golden-why] Three sources hold the same 900 households, and they disagree
 
-*The same string, two days*
+*Before a home-delivery pilot*
 
-- 8 branches write `2026-07-03`
-- 4 branches write day first: `03/07/2026`
-- 2 branches, on donated software, write month first: `07/03/2026`
-- No file says which
+| Source | What it holds | Rows |
+| --- | --- | --- |
+| register | what the household reported when it registered | 900 |
+| call centre | updates of 2026: phone, district, sometimes a size | 662 |
+| home visits | a size counted in the home, a district seen | 318 |
 
-**36,002 of 91,403** slash dates in which both parts are 12 or less: the value alone cannot be read
+Linked by household id, they disagree on the phone for 202 households, the district for 79, the size for 109.
 
-#### [day2#layout-per-source] A layout belongs to the source: one unambiguous date settles the whole file
+#### [day2#master-record-rules] Decide field by field which value survives, and write down why
 
-*Where the evidence is*
+*Survivorship rules*
 
-1. **1 · Group by branch** a branch uses one layout
-2. **2 · Look for a part above 12** if the first part ever exceeds 12 it is the day
-3. **3 · Parse strictly** with that one format; a value that does not fit is an error
+| Field | Rule | Because |
+| --- | --- | --- |
+| phone | recency | it changes; the latest is the best guess |
+| district | recency | households move |
+| size | rank: visit, register, call | counted at a visit, reported on a call |
+| income | rank: register | nothing else asks |
 
-> **And then test the result.** Every branch has handouts in every month. A branch read with the wrong layout would have none after day 12.
+- **Source rank:** the most trusted source with a value wins, whatever its date
+- **Recency:** the most recent value wins
+- A blank never wins; a tie goes to the later date, or to review
+- **Lineage:** every surviving value keeps its source and date
 
-#### [day2#guessing-cost] Guessing day first for a month-first branch loses 61% and corrupts 36%
+#### [day2#master-record-example] Each field of the master record comes from a different source
 
-*The stretch of Lab 2.4*
+*One household, three records*
 
-| Item | Value |
-| --- | --- |
-| lost: no such date | 11,625 |
-| wrong, silently | 6,960 |
-| right by luck | 620 |
+| Field | Register, 2023 | Walk-in form, March 2026 | Home visit, Sept. 2026 |
+| --- | --- | --- | --- |
+| phone | ending 870 | **ending 225** | blank |
+| district | D11 | D12 | **D12** |
+| size | 5 | 7 | **6** |
+| income | **4,800** | blank | blank |
 
-The 19,205 handouts of B05, parsed day first with unreadable values turned into "no date". The 6,960 are the dangerous ones: a real-looking date, in the wrong month.
+The register alone says 5 members in D11 on an old phone. The master record says 6 members in D12 on the phone ending 225, and names the source of each value.
 
-#### [day2#units-evidence] The weight per parcel shows which unit a number is in
+#### [day2#whole-row-fails] Keeping one whole row suits no field: the first keeps old phones, the newest loses sizes
+
+*Lab 2.4, step 2*
+
+| Rule, on households whose sources disagree | Phone right | District right | Size right |
+| --- | --- | --- | --- |
+| the first registration | 5.9% | 0.0% | 66.1% |
+| the newest record, whatever its source | 87.1% | 100% | 39.4% |
+
+The newest record also leaves the size blank for 228 households: its call did not ask. A blank must never win over a value.
+
+#### [day2#rank-vs-recency] Recency suits a value that changes; source rank suits a value one source measures better
 
 *Lab 2.4, step 3*
 
-| Branch, unit as labelled | Median per parcel | Reading |
+| Field, on households whose sources disagree | Recency | Rank: visit, register, call |
 | --- | --- | --- |
-| B01, kg | 12.0 | kilograms: the packing standard |
-| B05, lb | 26.4 | pounds, labelled as pounds |
-| B13, kg (1,312 rows) | 26.4 | pounds labelled as kilograms |
-| B09, kg (150 rows) | above 9,000 | grams typed into a kilogram field |
+| phone | **93.6%** | 5.9% |
+| district | **100%** | 38.0% |
+| size | 42.2% | **89.0%** |
 
-Between 15 and 19.8 per parcel there is no value at all: the two clouds do not touch, so a rule can separate them.
+> **The network's rules:** phone and district by recency, size by rank. Over all 900 households: 79.9%, 94.3% and 95.7% right. One phone in five is still wrong, because no source holds the new number.
 
-#### [day2#blanks-stay] 734 blank weights stay blank
+#### [day2#survivorship-log] Every value names its source and date; the survivorship log counts what each source supplied
 
-*What cleaning must not do*
+*Lineage*
 
-- All at B09, 4 to 17 May: the scale was away for repair
-- A blank is not zero and is not 12 kg per parcel
-- Filling it is a decision about missing data, with consequences for every average of weight
-- The change log says "left missing", with the count
-
-- **Tomorrow.** Day 3 asks why a value is missing before deciding what to do about it. This one has a known cause and a recorded date range.
-
-#### [day2#change-log] The change log names every rule, its rows and its branches
-
-*Lab 2.4, step 4*
-
-| Change | Rows | Branches |
+| Field | Rule | Values by source |
 | --- | --- | --- |
-| dates read as ISO | 118,217 | 8 branches |
-| dates read day first | 52,731 | B03, B08, B10, B11 |
-| dates read month first | 38,672 | B05, B13 |
-| pounds to kilograms | 37,360 | B05, B13 |
-| pounds labelled kg | 1,312 | B13 |
-| grams to kilograms | 150 | B09 |
-| weight missing, left missing | 734 | B09 |
+| phone | recency | call 506 · register 394 |
+| district | recency | call 476 · register 256 · visit 168 |
+| size | rank | register 582 · visit 318 |
+| income | rank | register 900 |
 
-#### [day2#check-date] A date that could be two days
+- Each field adds up to 900: every household has a value and its source
+- Ties go to the later date, then the source name, so shuffled input gives the same table
+
+#### [day2#check-survivorship] Which rule for the household size?
 
 *Checkpoint*
 
-**Question:** A branch file holds `05/06/2026` and, further down, `09/27/2026`. How do you read the first date?
+**Question:** The register has a size for every household; the call centre for about half, newer and often counting relatives who stay for a while; home visits for a third, counted in the home. Which rule do you write for the size?
 
-- A. 5 June: day first is the convention here
-- B. 6 May: the file holds a second part above 12, so the month comes first
-- C. It cannot be known: set it aside as ambiguous
-- D. Either: let the date parser infer it
+- A. Visit first, then register, then call centre, whatever the dates
+- B. The most recent value wins
+- C. The register's value: it is complete
+- D. The average of the sources that have a value
 
-#### [day2#lab-2-4] One calendar, one unit
+#### [day2#lab-2-4] One record per household, and the reason for every value
 
 Lab 2.4 · 25 min
 
-Find the date layout of each branch from its own rows, parse every date with it, bring pounds, grams and mislabelled weights to kilograms, and write the change log.
+Stack the register, call-centre updates and home visits of 900 households, measure two whole-row rules, write survivorship rules field by field, and keep the source and date of every value in a survivorship log that does not depend on the order of the input.
 
-[D2_4_standardise_three_date.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_standardise_three_date.ipynb)
+[D2_4_build_golden_records.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_build_golden_records.ipynb)
 
-- [ ] Find the date layout of each branch (7 min)
-- [ ] Parse every date with the layout of its branch (5 min)
-- [ ] Bring every weight to kilograms (8 min)
-- [ ] The change log (5 min)
-- [ ] ✱ Stretch: What guessing value by value would have done
+- [ ] Stack the records and find the conflicts (5 min)
+- [ ] Two whole-row rules (5 min)
+- [ ] Field by field: source rank or recency (9 min)
+- [ ] Lineage, the survivorship log, and the same table twice (6 min)
+- [ ] ✱ Stretch: A phone too old to trust
 
 #### [day2#wrap-up] Three things to keep
 
 *Day 2 · wrap-up*
 
-- **No error is not correct.** The wrong encoding, the wrong date order and a doubled household all run without a message.
-- **Rows in = rows out + rows set aside.** 210,000 = 380 + 732 + 208,888. Each line has a reason.
-- **Evidence lives in the source.** The layout, the unit and the encoding are decided per file or per line, and measured before they are trusted.
+- **Complete, or a loud failure.** Four checks per window. A cap, a busy answer or an outage never becomes a quiet partial extract.
+- **Every row on one line of a log.** 1,300 forms = 1,209 parsed + 53 blank + 38 set aside. A conversion without a count is a guess.
+- **A rule per field, with its source.** Recency for the phone, rank for the size, and a source and date beside every value.
 
 #### [day2#next] Missing data and measurement: how far can the headline move?
 
 *Next · Day 3*
 
 - Household size is blank for 18% of the population of the question
-- Three reasons for a blank, and what each does to the estimate
+- Three reasons for a blank, and an audit drawn at two rates
 - Three estimates of one number, then a range you can defend
-- Sizes that are recorded, and wrong
+- Sizes that are recorded and wrong, and a scale that was replaced
