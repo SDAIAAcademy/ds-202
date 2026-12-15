@@ -3,14 +3,14 @@
   "engine": "1",
   "id": "ds-202",
   "code": "DS-202",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "Data Acquisition, Preparation and Quality",
     "ar": "جمع البيانات وإعدادها وضمان جودتها"
   },
   "tagline": "Turn four raw sources into an analysis dataset that rebuilds with one command, with its provenance, its rules and an honest account of what is missing",
-  "description": "Participants assemble an analysis dataset for a fictional food bank network from four sources: registrations with personal data, branch logs, a donations API and open population data. They record provenance, join with key and cardinality checks, clean Arabic and English text, dates and units, write validation rules that rerun on every build, and measure how missing data and measurement error move a headline estimate. Personal data are minimised and pseudonymised, and the dataset rebuilds from raw sources with one command.",
+  "description": "Participants assemble an analysis dataset for a fictional food bank network from four sources: registrations with personal data, branch logs, a donations API and open population data. They record provenance, licences and the lawful basis of outside data, prove a paged extract complete, parse files written with different conventions, match records without a key and build golden records by survivorship rules, write validation rules that rerun on every build, load increments that can run twice, and measure how missing data and measurement error move a headline estimate. Personal data are minimised and pseudonymised, and the dataset rebuilds from raw sources with one command.",
   "track": "data-science",
   "level": 200,
   "badge": {
@@ -32,27 +32,27 @@
   "outcomes": [
     {
       "id": "LO1",
-      "text": "Describe missing-data mechanisms and kinds of measurement error and the bias each can introduce, given six scenarios from the case",
+      "text": "Describe missing-data mechanisms, including values missing because of their own size, and kinds of measurement error, including a change of instrument, and the bias each can introduce, given six scenarios from the case",
       "level": "Awareness",
       "evidence": "mechanism and bias direction for each, at least five of six correct"
     },
     {
       "id": "LO2",
-      "text": "Prepare a provenance record per source covering origin, owner, coverage, sharing basis, refresh date and limits, given the four sources and their documentation",
+      "text": "Prepare a provenance record per source covering origin, owner, coverage, sharing basis or licence, refresh date and limits, given the four sources and their documentation",
       "level": "Applied",
       "evidence": "a provenance file that passes a reviewer's checklist"
     },
     {
       "id": "LO3",
-      "text": "Implement joins with key checks, cardinality tests and reconciliation counts so that no row is silently lost or duplicated, given tables with seeded duplicate, missing and mistyped keys",
+      "text": "Reconcile sources so that no row is silently lost or duplicated: a paged extract proven complete, records matched without a clean key, and golden records built by survivorship rules, with counts at every step, given an API, records without a shared key and sources that disagree",
       "level": "Applied",
-      "evidence": "a join log of row counts per step and set-aside rows with reasons"
+      "evidence": "an extraction log, a match threshold table and golden records with the source of every value, each with counts per step"
     },
     {
       "id": "LO4",
-      "text": "Configure validation rules for types, ranges, uniqueness, completeness and cross-field consistency that run on every rebuild, given the joined table and its data dictionary",
+      "text": "Configure parsing and validation rules for types, separators, ranges, uniqueness, completeness and cross-field consistency that run on every rebuild, given raw files and the data dictionary",
       "level": "Applied",
-      "evidence": "a rule suite that passes on the clean build and fails readably on a corrupted batch"
+      "evidence": "a parse log that adds up, and a rule suite that passes on the clean build and fails readably on a corrupted batch"
     },
     {
       "id": "LO5",
@@ -62,14 +62,14 @@
     },
     {
       "id": "LO6",
-      "text": "Build a rebuildable analysis dataset from raw sources with personal data minimised and pseudonymised, given a question set by the food bank and the four raw sources",
+      "text": "Build a rebuildable analysis dataset from raw sources, loaded incrementally so that a re-run gives the same table, with personal data minimised and pseudonymised, given a question set by the food bank and the four raw sources",
       "level": "Performance",
       "evidence": "a repository that rebuilds with one command, with provenance, rules and quality report, defended live"
     }
   ],
   "case_study": {
     "name": "Ghilal Food Bank Network",
-    "summary": "Ghilal Food Bank Network (شبكة غِلال لبنوك الطعام) is a fictional network of 14 branches serving the 30 districts of a fictional city, Madinat Al-Sidr. Its programmes director asks how many parcels an eligible household received per month in each district in the third quarter of 2026; participants assemble the answer from 40,000 registrations with personal data, 210,000 branch log rows, a local donations API and an open district population table. All data is synthetic and generated with a fixed seed, with planted encoding faults, duplicate and mistyped keys, gaps, unit errors and missing household sizes that each lab finds."
+    "summary": "Ghilal Food Bank Network (شبكة غِلال لبنوك الطعام) is a fictional network of 14 branches serving the 30 districts of a fictional city, Madinat Al-Sidr. Its programmes director asks how many parcels an eligible household received per month in each district in the third quarter of 2026; participants assemble the answer from 40,000 registrations with personal data, 210,000 branch log rows, a local donations API and an open district population table. Day 2 and day 4 add a stock API with a page cap, intake forms from three collection systems, call-centre and home-visit records, and weekly delivery files with a register change feed. All data is synthetic and generated with a fixed seed, with planted encoding faults, duplicate and mistyped keys, amounts written three ways, gaps, unit errors, repeated weekly files and missing household sizes that the labs find."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -132,8 +132,7 @@
           "outcomes": [
             "Load files as text whatever their encoding",
             "Page through an API and reconcile with its total",
-            "Query a register in SQL and build a source inventory",
-            "Prove a paged retrieval complete; retry with a limit, then alert"
+            "Query a register in SQL and build a source inventory"
           ],
           "lo": [
             "LO6",
@@ -171,7 +170,7 @@
           "title": "Provenance and sharing basis",
           "outcomes": [
             "Write a provenance record with its six fields and a classification level",
-            "State the sharing basis and its purpose",
+            "State the sharing basis, licence or lawful basis, and its purpose",
             "Pass and apply a reviewer checklist"
           ],
           "lo": [
@@ -203,7 +202,7 @@
             ],
             "stretch": "A record for the audit file"
           },
-          "summary": "A record per source: origin, owner, coverage, sharing basis, refresh date and limits"
+          "summary": "A record per source: origin, owner, coverage, sharing basis or licence, refresh date and limits"
         },
         {
           "title": "Coverage and sampling frames",
@@ -250,92 +249,93 @@
     {
       "id": "day2",
       "kind": "day",
-      "title": "Join and clean",
+      "title": "Extract, parse and reconcile",
       "deck": "slides/day2.html",
       "sessions": [
         {
-          "title": "Encodings and Arabic text",
+          "title": "Paginated APIs, retries and complete extracts",
           "outcomes": [
-            "Decode a file line by line and count each encoding",
-            "Repair names that were decoded twice",
-            "Normalise Arabic letters and digits into a key and log every repair"
-          ],
-          "lo": [
-            "LO6"
-          ],
-          "lab": {
-            "id": "2.1",
-            "title": "One file, three encodings",
-            "minutes": 25,
-            "summary": "Decode the register extract line by line, repair the names that were decoded twice, normalise Arabic letters and digits into matching keys, and write the repair log that shows what the digits were hiding.",
-            "href": "D2_1_repair_mixed_encodings.ipynb",
-            "steps": [
-              {
-                "text": "Decode the extract line by line and count",
-                "minutes": 6
-              },
-              {
-                "text": "Repair the names that were decoded twice",
-                "minutes": 6
-              },
-              {
-                "text": "Normalise letters and digits into keys",
-                "minutes": 8
-              },
-              {
-                "text": "The repair log, and what the digits were hiding",
-                "minutes": 5
-              }
-            ],
-            "stretch": "Names in Latin letters: case and hyphens"
-          },
-          "summary": "One file, several encodings: decide line by line, repair, and match on a normalised key"
-        },
-        {
-          "title": "Keys and cardinality",
-          "outcomes": [
-            "Repair mistyped keys by stated rules",
-            "Test many-to-one before joining",
-            "Reconcile rows in with rows out plus rows set aside"
+            "Prove a paged extract complete with four checks",
+            "Retry only what may pass, with backoff, a limit and Retry-After",
+            "Split a window the service caps, and stop with an alert when retries run out"
           ],
           "lo": [
             "LO3"
           ],
           "lab": {
-            "id": "2.2",
-            "title": "A join that loses nothing",
+            "id": "2.1",
+            "title": "A complete extract, or a loud failure",
             "minutes": 25,
-            "summary": "Repair the household ids of the logs, test the join against the register for one-to-many breaks, join, and write a join log in which rows in equal rows out plus rows set aside, each with a reason.",
-            "href": "D2_2_join_logs_registrations.ipynb",
+            "summary": "Chain the cursors of a simulated stock-movements API and prove each window complete, write a retry policy with backoff, jitter and Retry-After, split a quarter that the service caps, and stop with an alert for a person when retries run out.",
+            "href": "D2_1_page_api_complete.ipynb",
             "steps": [
               {
-                "text": "Repair the keys and name what cannot be repaired",
-                "minutes": 8
+                "text": "Chain the cursors and run the four checks",
+                "minutes": 6
               },
               {
-                "text": "Test the cardinality before joining",
-                "minutes": 5
-              },
-              {
-                "text": "Join and reconcile",
+                "text": "A retry policy: what to retry, how long to wait, when to stop",
                 "minutes": 7
               },
               {
-                "text": "The join log and the set-aside file",
-                "minutes": 5
+                "text": "Find the cap and split the window",
+                "minutes": 6
+              },
+              {
+                "text": "The extraction log, and a night that must fail loudly",
+                "minutes": 6
               }
             ],
-            "stretch": "Handouts dated before the registration"
+            "stretch": "Retry-After against your own wait"
           },
-          "summary": "Repair keys by rule, test the cardinality, and make the row counts add up"
+          "summary": "Four checks prove a paged extract complete; retries have a limit, and a failure stops the build loudly"
+        },
+        {
+          "title": "Parsing traps: quoted commas, separators, currency text and leading zeros",
+          "outcomes": [
+            "Count the fields of every row and set aside rows a comma broke",
+            "Parse amounts written with three conventions and Arabic-Indic digits, tested against known values",
+            "Keep identifiers as text and test the cardinality of a join",
+            "Write a parse log that adds up to the rows read"
+          ],
+          "lo": [
+            "LO4",
+            "LO3"
+          ],
+          "lab": {
+            "id": "2.2",
+            "title": "1,300 forms, every value accounted for",
+            "minutes": 25,
+            "summary": "Read 1,300 intake forms from three collection systems, set aside the rows an unquoted comma broke, parse incomes written with different separators, currency text and Arabic-Indic digits, keep form numbers and phones as text, and write a parse log that adds up.",
+            "href": "D2_2_parse_intake_forms.ipynb",
+            "steps": [
+              {
+                "text": "Count the fields of every line; set aside the lines a comma broke",
+                "minutes": 6
+              },
+              {
+                "text": "Parse amounts per system",
+                "minutes": 8
+              },
+              {
+                "text": "Keys stay text",
+                "minutes": 5
+              },
+              {
+                "text": "The parse log",
+                "minutes": 6
+              }
+            ],
+            "stretch": "Repair the lines whose extra comma is in the note"
+          },
+          "summary": "The separator, the quoting and the type of a key belong to the source: decide per system, test, count"
         },
         {
           "title": "Matching without a clean key",
           "outcomes": [
             "Block and score candidate pairs",
             "Measure false matches and missed matches on labelled pairs",
-            "Choose a threshold and state its cost",
-            "Build a master record field by field from records that disagree"
+            "Choose a threshold and state its cost"
           ],
           "lo": [
             "LO3"
@@ -369,45 +369,45 @@
           "summary": "Block, score and choose a threshold on labelled pairs: a false match costs most"
         },
         {
-          "title": "Types, units and dates",
+          "title": "Golden records and survivorship rules",
           "outcomes": [
-            "Decide a date layout per source from evidence",
-            "Bring weights in two units to one, and catch mislabelled ones",
-            "Write a change log with a count per rule"
+            "Stack sources with their source and date, and find the conflicts",
+            "Choose source rank or recency field by field, with a tie-break",
+            "Keep the source and date of every surviving value, and log what each source supplied"
           ],
           "lo": [
-            "LO6"
+            "LO3"
           ],
           "lab": {
             "id": "2.4",
-            "title": "One calendar, one unit",
+            "title": "One record per household, and the reason for every value",
             "minutes": 25,
-            "summary": "Find the date layout of each branch from its own rows, parse every date with it, bring pounds, grams and mislabelled weights to kilograms, and write the change log.",
-            "href": "D2_4_standardise_three_date.ipynb",
+            "summary": "Stack the register, call-centre updates and home visits of 900 households, measure two whole-row rules, write survivorship rules field by field, and keep the source and date of every value in a survivorship log that does not depend on the order of the input.",
+            "href": "D2_4_build_golden_records.ipynb",
             "steps": [
               {
-                "text": "Find the date layout of each branch",
-                "minutes": 7
-              },
-              {
-                "text": "Parse every date with the layout of its branch",
+                "text": "Stack the records and find the conflicts",
                 "minutes": 5
               },
               {
-                "text": "Bring every weight to kilograms",
-                "minutes": 8
+                "text": "Two whole-row rules",
+                "minutes": 5
               },
               {
-                "text": "The change log",
-                "minutes": 5
+                "text": "Field by field: source rank or recency",
+                "minutes": 9
+              },
+              {
+                "text": "Lineage, the survivorship log, and the same table twice",
+                "minutes": 6
               }
             ],
-            "stretch": "What guessing value by value would have done"
+            "stretch": "A phone too old to trust"
           },
-          "summary": "Layout and unit belong to the source, not the value: decide per branch, convert, log"
+          "summary": "Source rank for what one source measures better, recency for what changes, and a source for every value"
         }
       ],
-      "subtitle": "Bytes, keys, people without keys, dates and units, each repair counted"
+      "subtitle": "A complete extract, forms parsed without a lost value, records matched without a key, one record per household"
     },
     {
       "id": "day3",
@@ -420,7 +420,8 @@
           "outcomes": [
             "Tabulate missingness against observed fields",
             "Tell the three mechanisms apart with evidence",
-            "Give the direction of bias each one causes"
+            "Give the direction of bias each one causes",
+            "Estimate from a stratified sample with its recorded rates"
           ],
           "lo": [
             "LO1"
@@ -458,8 +459,7 @@
           "outcomes": [
             "Compute a complete-case estimate and say what it assumes",
             "Impute a single value and a value within groups",
-            "Compare the estimates overall and by district",
-            "Weight a survey for nonresponse after a follow-up of nonrespondents"
+            "Compare the estimates overall and by district"
           ],
           "lo": [
             "LO5"
@@ -536,7 +536,7 @@
             "Measure reporting error against an audit",
             "Simulate random and one-directional error",
             "Say what a proxy measures and what it does not",
-            "Link a series across a changed question, or report the break"
+            "Harmonise a measurement across a calibration change, or report the break"
           ],
           "lo": [
             "LO1"
@@ -575,7 +575,7 @@
     {
       "id": "day4",
       "kind": "day",
-      "title": "Validate and protect",
+      "title": "Validate, load and report",
       "deck": "slides/day4.html",
       "sessions": [
         {
@@ -655,42 +655,42 @@
           "summary": "Faults that show only between two fields or two sources, reported so a branch can act"
         },
         {
-          "title": "Minimise and pseudonymise",
+          "title": "Incremental loads: change data capture and idempotence",
           "outcomes": [
-            "Re-link a plain hash with a list and by enumeration",
-            "Replace identifiers with a keyed hash",
-            "Measure uniqueness on quasi-identifiers and reduce it by generalising"
+            "Show why an append load is not safe to re-run",
+            "Overwrite a partition so that a re-run changes nothing",
+            "Apply a change feed in order from a watermark, deletes included"
           ],
           "lo": [
             "LO6"
           ],
           "lab": {
             "id": "4.3",
-            "title": "A pseudonym that holds",
+            "title": "Load it twice, get the same table",
             "minutes": 25,
-            "summary": "Hash national ID numbers plainly and re-link them with a list and by enumeration, replace them with a keyed hash, then attempt re-linkage through district, size and registration date and reduce it by generalising.",
-            "href": "D4_3_replace_national_id.ipynb",
+            "summary": "Load weekly branch files by appending and by overwriting each branch-week partition, compare fingerprints across re-runs, apply the register's change feed in order from a watermark, and show what a copy of the rows updated since a date misses.",
+            "href": "D4_3_load_batches_idempotent.ipynb",
             "steps": [
               {
-                "text": "A plain hash and a list attack",
-                "minutes": 6
+                "text": "An append load, run twice",
+                "minutes": 4
               },
               {
-                "text": "Enumerate the id space",
-                "minutes": 5
-              },
-              {
-                "text": "A keyed hash",
-                "minutes": 6
-              },
-              {
-                "text": "Re-link through quasi-identifiers, then generalise",
+                "text": "Overwrite by partition: branch and week",
                 "minutes": 8
+              },
+              {
+                "text": "Apply the change feed in order, with a watermark",
+                "minutes": 8
+              },
+              {
+                "text": "The load log, and what an \"updated since\" copy misses",
+                "minutes": 5
               }
             ],
-            "stretch": "Change the key: what breaks, and what should"
+            "stretch": "Merge on the key instead of overwriting the partition"
           },
-          "summary": "A plain hash falls to a list; a keyed hash holds; quasi-identifiers still single people out"
+          "summary": "Load only what is new, and make a second run change nothing"
         },
         {
           "title": "A data-quality report",
@@ -732,7 +732,7 @@
           "summary": "Row counts, rule results, what is missing, how far the estimate moves, what may leave"
         }
       ],
-      "subtitle": "Rules that run on every rebuild, identifiers that hold, and a report that says what the dataset is good for"
+      "subtitle": "Rules that run on every rebuild, loads that can run twice, and a report that says what the dataset is good for"
     },
     {
       "id": "capstone",
@@ -805,6 +805,14 @@
         "RapidFuzz",
         "rules written in SQL"
       ]
+    },
+    {
+      "slot": "Incremental loads",
+      "examples": [
+        "partition overwrite in SQL or a table format",
+        "change data capture from the database log",
+        "SQL MERGE"
+      ]
     }
   ],
   "sources": [
@@ -834,6 +842,10 @@
         {
           "title": "Open Data Policy",
           "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/OpenDataPolicy.pdf"
+        },
+        {
+          "title": "Creative Commons Attribution 4.0 International, legal code",
+          "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en"
         }
       ]
     },
@@ -851,6 +863,10 @@
         {
           "title": "Gebru and others, Datasheets for Datasets",
           "url": "https://arxiv.org/abs/1803.09010"
+        },
+        {
+          "title": "Sharon L. Lohr, Sampling: Design and Analysis, third edition, chapter 3 (stratified sampling)",
+          "url": "https://www.routledge.com/Sampling-Design-and-Analysis/Lohr/p/book/9780367279509"
         }
       ]
     },
@@ -900,6 +916,30 @@
         {
           "title": "RFC 2104: HMAC, Keyed-Hashing for Message Authentication",
           "url": "https://datatracker.ietf.org/doc/html/rfc2104"
+        },
+        {
+          "title": "RFC 4180: Common Format and MIME Type for Comma-Separated Values (CSV) Files",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180"
+        },
+        {
+          "title": "RFC 9110: HTTP Semantics (503 and Retry-After)",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110"
+        },
+        {
+          "title": "RFC 6585: Additional HTTP Status Codes (429 Too Many Requests)",
+          "url": "https://www.rfc-editor.org/rfc/rfc6585"
+        },
+        {
+          "title": "Python documentation: csv",
+          "url": "https://docs.python.org/3/library/csv.html"
+        },
+        {
+          "title": "pandas documentation: read_csv, dtype and on_bad_lines",
+          "url": "https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html"
+        },
+        {
+          "title": "PostgreSQL documentation: logical decoding concepts (change data capture from the write-ahead log)",
+          "url": "https://www.postgresql.org/docs/current/logicaldecoding-explanation.html"
         }
       ]
     }
