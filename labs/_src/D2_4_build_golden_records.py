@@ -75,14 +75,17 @@ def stack(register, calls, visits) -> pd.DataFrame:
 # %%
 try:
     long = stack(register, calls, visits)
+    stack_done = True
 except NotImplementedError:
+    stack_done = False
+    print("✏️ stack() is not written yet: a reference stack stands in, so the steps below still run")
     parts = [df.melt(id_vars=["household_id", "recorded_on"], value_vars=[c for c in FIELDS if c in df.columns],
                      var_name="field", value_name="value").assign(source=n)
              for n, df in (("register", register), ("call", calls), ("visit", visits))]
     long = pd.concat(parts, ignore_index=True).query("value != ''")
 conflicts = long.groupby(["field", "household_id"]).value.nunique().gt(1).groupby("field").sum()
 print(conflicts.to_string())
-G.check(long.value.ne("").all() and int(conflicts["phone"]) == 202 and int(conflicts["household_size"]) == 109,
+G.check(stack_done and long.value.ne("").all() and int(conflicts["phone"]) == 202 and int(conflicts["household_size"]) == 109,
         "values stacked without blanks; 202 households disagree on the phone, 79 on the district, 109 on the size")
 
 # %% [markdown]

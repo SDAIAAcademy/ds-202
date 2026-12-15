@@ -81,10 +81,13 @@ def doubled(logs: pd.DataFrame) -> int:
 # %%
 try:
     n_doubled = doubled(logs)
+    doubled_done = True
 except NotImplementedError:
     n_doubled = int(logs.log_id.duplicated(keep=False).sum())
+    doubled_done = False
+    print("✏️ doubled() is not written yet: a reference count stands in, so the steps below still run")
 print(f"rows whose log_id appears more than once: {n_doubled:,}")
-G.check(n_doubled > 0 and len(logs) > after_once, "an append load run again adds rows, with no error anywhere")
+G.check(doubled_done and n_doubled > 0 and len(logs) > after_once, "an append load run again adds rows, with no error anywhere")
 
 # %% [markdown]
 # Nothing failed. Every count of parcels for October is now too high, and the excess depends on how often the

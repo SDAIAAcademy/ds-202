@@ -188,11 +188,14 @@ def keys(forms: pd.DataFrame) -> pd.DataFrame:
 slips = pd.read_csv(G.RAW / "intake" / "intake_slips.csv", dtype=str, keep_default_na=False)
 try:
     forms = keys(forms)
+    keys_done = True
 except NotImplementedError:
     forms["phone_key"] = forms.phone.str.translate(DIGITS)
+    keys_done = False
+    print("✏️ keys() is not written yet: a reference phone key stands in, so the steps below still run")
 joined = forms.merge(slips, on="form_no", how="left", validate="one_to_one", indicator=True)
 print(f"form_no as text: {forms.form_no.nunique():,} distinct of {len(forms):,}; joined to slips: {len(joined):,} rows")
-G.check(forms.form_no.is_unique and len(joined) == len(forms) and forms.phone_key.str.fullmatch(r"05\d{8}").all(),
+G.check(keys_done and forms.form_no.is_unique and len(joined) == len(forms) and forms.phone_key.str.fullmatch(r"05\d{8}").all(),
         "form numbers stay unique as text; one slip per form; every phone key is 05 and eight digits")
 
 # %% [markdown]
