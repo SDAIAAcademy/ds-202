@@ -63,20 +63,20 @@
     {
       "id": "q-lo1-over-report",
       "type": "single",
-      "prompt": "Eligibility is income per member at most 1,000 SAR. An audit finds that a few households just above the line reported one or two members more than they have. What does this do to \"parcels per eligible household\"?",
+      "prompt": "Eligibility is a monthly income of at most 1,000 SAR per household member. An audit of home visits finds that a few households just above the line reported one or two members more than they have, which made them eligible on paper. In the register, these households collect 0.6 parcels a month on average, while households that are truly eligible collect 2.1. What does this error do to the figure \"parcels per eligible household\"?",
       "options": [
-        "Nothing measurable: a few wrong sizes average out over thousands of households in the register",
-        "It raises the figure, because larger households receive more parcels at every visit to the desk",
-        "It lowers the figure, because households wrongly counted as eligible receive almost nothing",
+        "Nothing measurable: a few wrong sizes average out over the thousands of households in the register",
+        "It raises the figure, because households that report more members receive more parcels at the desk",
+        "It lowers the figure, because the households wrongly counted as eligible collect fewer parcels than the rest",
         "It cannot be known without a full audit that verifies the size of every household in the register"
       ],
       "correct": [
         2
       ],
-      "explanation": "Over-reporting moves ineligible households into the denominator; they collect few parcels, so the average per eligible household falls.",
+      "explanation": "Over-reporting moves households from above the line into the denominator. They collect 0.6 parcels a month against 2.1 for truly eligible households, so the average per eligible household falls. The error goes in one direction at the threshold, so it does not cancel.",
       "misconceptions": [
         "Expects errors to cancel, which holds for random error and not for error in one direction at a threshold",
-        "Follows the reported size to the parcels, although the branch desk hands out by the family card, not by the register",
+        "Follows the reported size to the parcels, although the stem shows that these households collect fewer parcels",
         "",
         "Believes direction needs a census; the mechanism alone gives the direction, and a sample gives the size"
       ],
@@ -124,7 +124,7 @@
       "prompt": "One branch uploaded no log file for nine days in August. The households it serves show fewer parcels in the quarter than their neighbours. What is the right reading?",
       "options": [
         "Those households were under-served in August, and the branch should be asked to explain why",
-        "Their figure is biased downwards by rows that are missing, and no field imputation repairs it",
+        "Their figure is biased downwards by rows that are missing, and filling blank cells cannot repair it",
         "Impute the mean number of parcels for the blank cells of those nine days, then report",
         "The gap is completely at random, so only precision is lost and the estimate stays unbiased"
       ],
@@ -270,7 +270,7 @@
       "options": [
         "The register holds fabricated households in that district, 18% more than the frame allows",
         "The coverage should be capped at 100% to keep the table tidy for the director",
-        "The 2022 frame is out of date and the district has grown; the ratio is approximate",
+        "The 2022 frame is probably out of date for that district; the ratio is approximate",
         "The district is dropped from the analysis until a newer survey estimate exists"
       ],
       "correct": [
@@ -527,7 +527,7 @@
     {
       "id": "q-lo4-clean-pass",
       "type": "single",
-      "prompt": "You wrote a rule \"weight_kg between 5 and 50\" and it reports 4,000 failures on a build you believe is clean. What do you check first?",
+      "prompt": "You wrote a rule \"weight_kg between 5 and 50\" and it reports 4,000 failures on a build you believe is clean. What should you do first?",
       "options": [
         "Delete the rule, since 4,000 failures on a clean build show that it is clearly too strict",
         "Widen the range until nothing fails, so the build can run cleanly again",
@@ -788,7 +788,7 @@
     {
       "id": "q-lo3-paging-proof",
       "type": "single",
-      "prompt": "A cursor API states no total. You made 12 requests; each sent the cursor that the answer before returned, the last answer's next cursor is null, and the 4,410 records received have 4,410 distinct ids. What does the source inventory say?",
+      "prompt": "A cursor-based API (application programming interface) states no total for its records. You made 12 requests, and each request sent the cursor that the previous answer had returned. The last answer's next cursor is null, and the 4,410 records received carry 4,410 distinct ids. What should the source inventory say about the completeness of this extract?",
       "options": [
         "Complete beyond doubt, since the chain is unbroken and ends in a null cursor",
         "Incomplete, since a source that states no total can never be read in full",
@@ -846,7 +846,7 @@
     {
       "id": "q-lo3-survivorship",
       "type": "single",
-      "prompt": "A match links three records of one household: the register (2022, size 4, phone ending 314), a walk-in form (April 2026, size 6, phone ending 902) and a home visit (October 2026, size 5, no phone). The rules: a verified value beats a reported one, the most recent phone wins, and a blank never wins. Which golden record follows?",
+      "prompt": "A match links three records of one household: the register entry from 2022, with size 4 and a phone ending 314, a walk-in form from April 2026, which reports size 6 and a phone ending 902, and a home visit in October 2026, which counted 5 members in the home and recorded no phone. The survivorship rules say that a size counted at a visit beats a reported size, that the most recent phone wins, and that a blank value never wins. Which golden record follows from these rules?",
       "options": [
         "Size 5 from the home visit, and the phone ending 902 from the walk-in form",
         "Size 6 and phone ending 902: the walk-in form is the newest complete record",
@@ -875,7 +875,7 @@
     {
       "id": "q-lo1-instrument-link",
       "type": "single",
-      "prompt": "Two monthly series changed their question in July, each with a three-month overlap in which both versions were asked. Series A: new-to-old ratios 0.81, 0.80 and 0.82, alike at the desk and by phone. Series B: ratios 0.92, 0.74 and 0.61. What do you do?",
+      "prompt": "Two monthly series changed the wording of their question in July. For three months, both versions of the question were asked, so the old and the new wording overlap. In series A, the ratios of new to old answers were 0.81, 0.80 and 0.82, and they were alike at the desk and by telephone. In series B, the ratios were 0.92, 0.74 and 0.61 over the same three months. What should the analyst do with the two series?",
       "options": [
         "Link both, each with the mean ratio of its overlap: 0.81 and 0.76",
         "Link A with its factor; report B as two series with a marked break",
@@ -904,7 +904,7 @@
     {
       "id": "q-lo6-population-period",
       "type": "single",
-      "prompt": "The programmes director asks: \"In the third quarter of 2026, what share of eligible households received at least one parcel in each of its three months, by district?\" On 30 September the register lists 39,820 households: 37,333 active and 2,487 closed before July. Of the active households, 1,410 registered during the quarter itself. Before counting anything, the analyst must fix the population of the question. Which definition of the population fits the question best?",
+      "prompt": "The programmes director asks: \"In the third quarter of 2026, what share of eligible households received at least one parcel in each of its three months, by district?\" On 30 September the register lists 39,820 households: 37,333 active and 2,487 closed before July. Of the active households, 1,410 registered during the quarter itself. Before counting anything, the analyst must define the population of the question. Which definition of the population fits the question best?",
       "options": [
         "All 39,820 registered households, since every one of them could have collected a parcel",
         "Active, eligible households registered before 1 July 2026, so each had the whole quarter",
@@ -933,7 +933,7 @@
     {
       "id": "q-lo3-inventory-lines",
       "type": "single",
-      "prompt": "The source inventory of an October refresh reads:\nRegister extract: 41,250 rows; the source reports 41,250 registrations;\nBranch logs: 15 files, 74,880 rows; no file states a total;\nDonations API: 1,904 records received, 1,897 distinct ids; the API reports a total of 1,897;\nOpen district table: 30 rows; the portal lists 30 districts.\nWhich statement about the inventory is best supported?",
+      "prompt": "The source inventory of an October refresh reads:\nRegister extract: 41,250 rows; the source reports 41,250 registrations;\nBranch logs: 14 files, 74,880 rows; no file states a total;\nDonations API: 1,904 records received, 1,897 distinct ids; the API reports a total of 1,897;\nOpen district table: 30 rows; the portal lists 30 districts.\nWhich statement about the inventory is best supported?",
       "options": [
         "The donations extract is incomplete, since its 1,904 records do not match the API's total of 1,897",
         "The open table line needs a second count, because a portal's own total cannot be trusted",
@@ -991,20 +991,20 @@
     {
       "id": "q-lo1-coverage-ratios",
       "type": "single",
-      "prompt": "A coverage table for three districts of a partner city reads:\nDistrict A: 1,240 registered households; the 2022 survey estimates 3,100 low-income households;\nDistrict B: 2,050 registered; estimate 2,300;\nDistrict C: 1,380 registered; estimate 1,150.\nParcels per registered household are about the same in all three districts. Which reading is best supported?",
+      "prompt": "A coverage table for three districts of a partner city reads:\nDistrict P1: 1,240 registered households; the 2022 survey estimates 3,100 low-income households;\nDistrict P2: 2,050 registered; estimate 2,300;\nDistrict P3: 1,380 registered; estimate 1,150.\nParcels per registered household are about the same in all three districts. Which reading is best supported?",
       "options": [
-        "District C holds about 230 fabricated registrations, since coverage above 1 cannot really happen",
+        "District P3 holds about 230 fabricated registrations, since coverage above 1 cannot really happen",
         "All three districts are equally well served, since parcels per registered household are the same",
-        "A reaches about 40% of its estimated households in need; C's 2022 frame is probably outdated",
-        "District A has less need than District B, since fewer of its households have come to register"
+        "P1 reaches about 40% of its estimated households in need; P3's 2022 frame is probably outdated",
+        "District P1 has less need than District P2, since fewer of its households have come to register"
       ],
       "correct": [
         2
       ],
-      "explanation": "Coverage is registered households divided by the frame: A = 1,240 / 3,100 = 0.40, B = 2,050 / 2,300 = 0.89, C = 1,380 / 1,150 = 1.20. A reaches only about 40% of the estimated households in need. A ratio above 1 says the 2022 frame is old or uncertain, not that the register is wrong.",
+      "explanation": "Coverage is registered households divided by the frame: P1 = 1,240 / 3,100 = 0.40, P2 = 2,050 / 2,300 = 0.89, P3 = 1,380 / 1,150 = 1.20. P1 reaches only about 40% of the estimated households in need. A ratio above 1 says the 2022 frame is old or uncertain, not that the register is wrong.",
       "misconceptions": [
         "Reads a ratio above 1 as a fact about the register, when the denominator is the uncertain part",
-        "Lets registered households stand for everyone, although 60% of District A's estimated households are in no file",
+        "Lets registered households stand for everyone, although 60% of District P1's estimated households are in no file",
         "",
         "Reads low coverage as low need; it measures who is missing from the data"
       ],
@@ -1049,7 +1049,7 @@
     {
       "id": "q-lo4-separator-total",
       "type": "single",
-      "prompt": "Monthly incomes in Saudi riyals (SAR) from one collection system, exactly as written on four forms:\nForm 1: 1.850,00;\nForm 2: 3.200;\nForm 3: 975,50;\nForm 4: 12.400,75.\nIn this system no value has three digits after a comma, and none has two digits after a dot. What is the total of the four incomes, and how was each value read?",
+      "prompt": "One collection system recorded monthly incomes in Saudi riyals (SAR). Four forms show these values, exactly as they were written:\nForm 1: 1.850,00;\nForm 2: 3.200;\nForm 3: 975,50;\nForm 4: 12.400,75.\nAcross all the rows of this system, a dot is always followed by exactly three digits, and a comma is always followed by exactly two digits. What is the total of the four incomes, and how should each value be read?",
       "options": [
         "3.20 SAR, because the three values that do not convert to numbers are left blank and skipped",
         "97,567.45 SAR, because commas separate thousands and dots mark decimals, as in English settings",
@@ -1194,17 +1194,17 @@
     {
       "id": "q-lo5-method-districts",
       "type": "single",
-      "prompt": "Parcels per eligible household per month, by imputation method, for four districts:\nDistrict A: complete case 1.92; median imputed 1.95; imputed within groups 2.03;\nDistrict B: 2.21; 2.20; 2.24;\nDistrict C: 1.71; 1.74; 1.79;\nDistrict D: 1.96; 1.99; 2.02.\nThe standard is 2.0. The register cannot show whether the households with a blank size are larger or smaller than the rest. Which conclusion is best supported?",
+      "prompt": "The table shows parcels per eligible household per month for four districts, estimated by three imputation methods:\nDistrict D04: complete cases 1.92; median imputed 1.95; imputed within groups 2.03;\nDistrict D11: complete cases 2.21; median imputed 2.20; imputed within groups 2.24;\nDistrict D18: complete cases 1.71; median imputed 1.74; imputed within groups 1.79;\nDistrict D25: complete cases 1.96; median imputed 1.99; imputed within groups 2.02.\nThe programme's standard is 2.0 parcels. The register cannot show whether the households with a blank size are larger or smaller than the other households. Which conclusion is best supported?",
       "options": [
-        "Only District C is below the standard by every method; Districts A and D depend on the method",
-        "Districts A, C and D are below the standard, as the complete-case column shows without assumptions",
-        "Only District C is below the standard; A and D are above it, since imputing within groups is correct",
+        "Only District D18 is below the standard by every method; Districts D04 and D25 depend on the method",
+        "Districts D04, D18 and D25 are below the standard, as the complete-case column shows without assumptions",
+        "Only District D18 is below the standard; D04 and D25 are above it, since imputing within groups is correct",
         "The methods differ by at most 0.11 in a district, so the choice of method cannot change a decision"
       ],
       "correct": [
         0
       ],
-      "explanation": "C is below 2.0 under all three methods (1.71 to 1.79) and B above (2.20 to 2.24). A runs from 1.92 to 2.03 and D from 1.96 to 2.02, so their side of the line depends on the assumption about the blank sizes, and the report says so.",
+      "explanation": "D18 is below 2.0 under all three methods (1.71 to 1.79) and D11 above (2.20 to 2.24). D04 runs from 1.92 to 2.03 and D25 from 1.96 to 2.02, so their side of the line depends on the assumption about the blank sizes, and the report says so.",
       "misconceptions": [
         "",
         "Treats dropping rows as making no assumption; it assumes the blank households are like the rest",
@@ -1252,7 +1252,7 @@
     {
       "id": "q-lo1-scale-link",
       "type": "single",
-      "prompt": "A branch replaced its platform scale on 1 March. For ten days every parcel was weighed on both scales. The 120 parcels weighed 1,500 kg on the old scale and 1,440 kg on the new one, and the ratio was 0.96 for light, medium and heavy parcels alike. February, on the old scale, shows 12.75 kg per parcel on average; March, on the new scale, shows 12.20 kg. How should February be put on the new basis, and what does the series then show?",
+      "prompt": "A branch replaced its platform scale on 1 March. For ten days, every parcel was weighed on both the old and the new scale. Together, the 120 parcels weighed 1,500 kg on the old scale and 1,440 kg on the new one, and the ratio was 0.96 for light, medium and heavy parcels alike. The February average, measured on the old scale, is 12.75 kg per parcel; the March average, measured on the new scale, is 12.20 kg. How should the February figure be put on the new basis, and what does the series then show?",
       "options": [
         "Multiply February by 0.96, giving 12.24 kg; the series is about level from February to March",
         "Leave February as recorded; parcels became 0.55 kg lighter in March and the branch should explain it",
@@ -1281,7 +1281,7 @@
     {
       "id": "q-lo4-planted-faults",
       "type": "single",
-      "prompt": "A team writes 18 validation rules from the cleaned quarter, and all 18 pass on it. Before the suite joins the nightly build, the lead asks for evidence that it works. On a copy with one planted fault per rule, 15 rules fail. Three rules still pass: a date pattern with a typing mistake, a weight range of 0 to 500 kg, and a district list that includes the code D99. What should happen before the suite goes live?",
+      "prompt": "A team writes 18 validation rules from the cleaned quarter, and all 18 rules pass on it. Before the suite joins the nightly build, the lead asks for evidence that the rules actually work. On a copy of the data with one planted fault per rule, 15 rules fail as intended. Three rules still pass: a date pattern with a typing mistake, a weight range from 0 to 500 kg, and a district list that includes the code D99, which belongs to no district. What should happen before the suite goes live?",
       "options": [
         "Go live now, since 15 of 18 rules failing on the broken copy is a strong result for a first suite",
         "Fix the three rules until each fails on its planted fault, then decide stop or warn for each rule",
@@ -1310,7 +1310,7 @@
     {
       "id": "q-lo4-pounds-batch",
       "type": "single",
-      "prompt": "Rule results for one branch's new batch:\nRows: 3,600;\nRule \"weight_kg between 5 and 50\": 210 rows fail;\nMedian weight per parcel at this branch: 26.5 kg; at every other branch: 12.1 kg;\nRows with one parcel: 2,040, all between 24 and 29 kg.\nWhich conclusion is best supported?",
+      "prompt": "A branch sends a new batch of handout rows, and the validation report for the batch reads:\nRows in the batch: 3,600;\nRule \"weight_kg between 5 and 50\": 210 rows fail;\nMedian weight per parcel at this branch: 26.5 kg; median at every other branch: 12.1 kg;\nRows with exactly one parcel: 2,040, all weighing between 24 and 29 kg.\nThe quality team must decide what happens to the batch before the nightly build. Which conclusion is best supported by these results?",
       "options": [
         "210 rows are wrong: set them aside with a reason and load the other 3,390 rows as they are",
         "The 50 kg limit is too strict for this branch: widen it to 100 kg so that the batch passes",
@@ -1428,7 +1428,7 @@
     {
       "id": "q-lo3-form-number-join",
       "type": "single",
-      "prompt": "Two collection systems number their forms. System P uses six digits from 000001 and has 1,200 forms; system Q uses five digits from 00001 and has 940 forms. Each form has exactly one delivery slip, which carries the form number as written on the form. A loader reads both files with default type inference and joins the 2,140 forms to the 2,140 slips on the form number. How many rows does the join return, and what is the fix?",
+      "prompt": "Two collection systems number their intake forms differently. System P uses six digits starting from 000001 and holds 1,200 forms; system Q uses five digits starting from 00001 and holds 940 forms. Every form has exactly one delivery slip, which carries the form number exactly as it was written on the form. A loader reads both files with default type inference and then joins the 2,140 forms to the 2,140 slips on the form number. How many rows does the join return, and what is the correct fix?",
       "options": [
         "4,020 rows, because the 940 shared numbers match two slips each; read form numbers as text",
         "3,080 rows, because each of the 940 shared numbers adds one extra row; read numbers as text",
@@ -1455,9 +1455,39 @@
       "weight": 1
     },
     {
+      "id": "q-lo4-csv-quoting",
+      "type": "single",
+      "prompt": "An intake export from one collection system should have 9 fields in every row. The fifth field is a free-text note. A count of the fields in each row of the file gives:\nRows read: 2,480;\nRows with 9 fields: 2,431;\nRows with 10 fields: 46, each with one comma inside the note and no quotes around it;\nRows with 11 fields: 3, each with two commas inside the note.\nThe current loader reads the file with pandas and the option to skip bad lines. It reports no error and returns 2,431 rows. Which change should the team make to the load?",
+      "options": [
+        "Keep skipping bad lines, since 49 of 2,480 rows is 2%, too few to change any monthly estimate",
+        "Split every line on commas and keep the first 9 pieces, so that all 2,480 rows load without errors",
+        "Read every column as text first, since types inferred too early are what break these 49 rows",
+        "Count the fields of every row, set the 49 rows aside with a reason, and ask the source to quote text"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Skipping bad lines drops 46 + 3 = 49 households with no count: 2,480 = 2,431 + 49. A CSV reader that counts the fields of every row finds them, they are set aside with a reason, and the parse log adds up to 2,480. A field that holds a comma must be enclosed in quotes (RFC 4180), so the lasting fix is at the source.",
+      "misconceptions": [
+        "Treats silently dropped rows as noise, although they are whole households and nothing counts them",
+        "Assumes extra pieces can be dropped; a comma in the fifth field shifts every later value into the wrong column",
+        "Confuses type inference with splitting a row into fields; reading as text does not change the number of fields",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "quoted-commas",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "q-lo6-watermark-count",
       "type": "single",
-      "prompt": "A copy of the register is kept up to date from a change feed:\nStored watermark: 5,240;\nToday's file: events 5,201 to 5,330;\nEvents above 5,240: 12 inserts of new households, 74 updates and 4 deletes;\nThe copy held 8,400 households before today's run.\nHow many events does today's run apply, and how many households does the copy hold afterwards?",
+      "prompt": "A copy of the register is kept up to date from a change feed, and it must hold the same households as the register:\nStored watermark: 5,240;\nToday's file: events 5,201 to 5,330;\nEvents above 5,240: 12 inserts of new households, 74 updates and 4 deletes;\nThe copy held 8,400 households before today's run.\nHow many events does today's run apply, and how many households does the copy hold afterwards?",
       "options": [
         "130 events; 8,408 households, since applying the repeated events again does no harm",
         "90 events; 8,490 households, since every applied event adds one row to the copy",
