@@ -65,10 +65,10 @@
       "type": "single",
       "prompt": "Eligibility is income per member at most 1,000 SAR. An audit finds that a few households just above the line reported one or two members more than they have. What does this do to \"parcels per eligible household\"?",
       "options": [
-        "Nothing: a few wrong sizes average out over thousands of households",
-        "It raises the figure, because larger households receive more parcels",
-        "It lowers the figure: households counted as eligible that receive almost nothing enter the denominator",
-        "It cannot be known without auditing every household"
+        "Nothing measurable: a few wrong sizes average out over thousands of households in the register",
+        "It raises the figure, because larger households receive more parcels at every visit to the desk",
+        "It lowers the figure, because households wrongly counted as eligible receive almost nothing",
+        "It cannot be known without a full audit that verifies the size of every household in the register"
       ],
       "correct": [
         2
@@ -94,10 +94,10 @@
       "type": "single",
       "prompt": "Clerks sometimes mistype a household size by one, up as often as down, for any household. Which statement is right?",
       "options": [
-        "The mean size is roughly unchanged, but households near the eligibility line are misclassified in both directions",
-        "The mean size rises, because larger numbers have more digits to mistype",
-        "Nothing changes: symmetric errors cancel in every statistic",
-        "The data must be discarded: any error makes the estimate meaningless"
+        "The mean size barely moves, but households near the line are misclassified both ways",
+        "The mean size rises, because larger numbers have more digits that clerks can mistype",
+        "Nothing changes at all, because errors that go up as often as down cancel in every statistic",
+        "The data must be discarded, because any error in a size makes the estimate meaningless"
       ],
       "correct": [
         0
@@ -123,10 +123,10 @@
       "type": "single",
       "prompt": "One branch uploaded no log file for nine days in August. The households it serves show fewer parcels in the quarter than their neighbours. What is the right reading?",
       "options": [
-        "Those households were under-served in August",
+        "Those households were under-served in August, and the branch should be asked to explain why",
         "Their figure is biased downwards by rows that are missing, and no field imputation repairs it",
-        "Impute the mean number of parcels for the blank cells of those days",
-        "The gap is completely at random, so only precision is lost"
+        "Impute the mean number of parcels for the blank cells of those nine days, then report",
+        "The gap is completely at random, so only precision is lost and the estimate stays unbiased"
       ],
       "correct": [
         1
@@ -181,9 +181,9 @@
       "type": "single",
       "prompt": "Which owner field lets a stranger act on a provenance record a year from now?",
       "options": [
-        "\"IT\"",
-        "\"The supervisor\"",
-        "\"See the shared drive\"",
+        "\"IT department, which runs the servers where the register database is hosted\"",
+        "\"The supervisor, who knows the data best and can answer any question about it\"",
+        "\"See the shared drive, where the documentation of every source is kept up to date\"",
         "\"Registration supervisor at head office; extracts approved by the data protection officer\""
       ],
       "correct": [
@@ -210,10 +210,10 @@
       "type": "single",
       "prompt": "You hold a register extract approved for \"service coverage analysis, Q3 2026\". A colleague asks you to use it to build a contact list for a fundraising campaign. What is the right step?",
       "options": [
-        "Use it: the extract is already on your computer",
+        "Use it: the extract is already on your computer and was approved once",
         "Ask the data protection officer: the approval names another purpose",
-        "Use it after removing the national ID numbers",
-        "Refuse: an extract can never be used twice"
+        "Use it after removing the national ID numbers, so nobody can be identified",
+        "Refuse outright: an extract can never be used for a second question"
       ],
       "correct": [
         1
@@ -240,9 +240,9 @@
       "prompt": "Which line belongs in the limits field of the record of the branch logs?",
       "options": [
         "\"A week can be uploaded twice or be missing, and no file says so\"",
-        "\"The logs are in 14 files\"",
-        "\"The branch supervisors upload them weekly\"",
-        "\"The data are messy\""
+        "\"The logs arrive as 14 files, one for each branch, all in CSV format\"",
+        "\"The branch supervisors upload them every week to the shared folder\"",
+        "\"The data are messy in places and should be used with some care\""
       ],
       "correct": [
         0
@@ -268,10 +268,10 @@
       "type": "single",
       "prompt": "A district shows 118% coverage: more registered households than the 2022 survey estimates as low-income. What goes into the report?",
       "options": [
-        "The register holds fabricated households in that district",
-        "The coverage is capped at 100% to keep the table tidy",
-        "The frame is a 2022 estimate and the district has grown; coverage ratios are approximate",
-        "The district is dropped from the analysis"
+        "The register holds fabricated households in that district, 18% more than the frame allows",
+        "The coverage should be capped at 100% to keep the table tidy for the director",
+        "The 2022 frame is out of date and the district has grown; the ratio is approximate",
+        "The district is dropped from the analysis until a newer survey estimate exists"
       ],
       "correct": [
         2
@@ -297,9 +297,9 @@
       "type": "single",
       "prompt": "You join 209,620 log rows to the register on household_id with a left join and get 210,585 rows. No error was raised. What happened?",
       "options": [
-        "Some log rows had no household in the register",
-        "The join found households that the logs had missed",
-        "Rounding in the row counter",
+        "Some log rows had no household in the register, and were kept with blank fields",
+        "The join found households that the logs had missed, and added a row for each of them",
+        "Rounding in the row counter, which can drift by a few hundred rows on large joins",
         "Some household ids are in the register more than once, so their handouts were repeated"
       ],
       "correct": [
@@ -326,9 +326,9 @@
       "type": "single",
       "prompt": "Which line makes the join itself fail when the register has a repeated household_id?",
       "options": [
-        "logs.merge(reg, on=\"household_id\", how=\"left\")",
+        "logs.merge(reg, on=\"household_id\", how=\"left\", indicator=True)",
         "logs.merge(reg, on=\"household_id\", how=\"left\", validate=\"many_to_one\")",
-        "logs.merge(reg, on=\"household_id\", how=\"inner\")",
+        "logs.merge(reg, on=\"household_id\", how=\"inner\", suffixes=(\"\", \"_reg\"))",
         "logs.merge(reg, on=\"household_id\", how=\"left\").drop_duplicates()"
       ],
       "correct": [
@@ -353,12 +353,12 @@
     {
       "id": "q-lo3-set-aside",
       "type": "single",
-      "prompt": "After key repair, 421 log rows carry a household id that is not in the register. What do you do with them?",
+      "prompt": "421 log rows carry a household id that is not in the register. What do you do with them?",
       "options": [
-        "Drop them silently: they cannot be analysed",
-        "Assign them to the household with the most similar id",
+        "Drop them silently: they cannot be analysed without a household",
+        "Assign each to the household in the register whose id is most similar",
         "Set them aside in a file with the reason, and count them in the join log",
-        "Keep them in the joined table with blank household fields"
+        "Keep them in the joined table with blank household fields for now"
       ],
       "correct": [
         2
@@ -384,10 +384,10 @@
       "type": "single",
       "prompt": "You match walk-in records to the register by name. At a low threshold you find more matches, and more of them are wrong. A false match gives one family the handouts of another. Which threshold do you choose?",
       "options": [
-        "The lowest: more matches means more complete data",
-        "The one with the highest total number of matches on the labelled pairs",
-        "The one a colleague used on another dataset",
-        "One where false matches on labelled pairs are rare, accepting some missed matches for manual review"
+        "The lowest threshold, since more matches always means a more complete dataset for the director",
+        "The one with the highest number of matches found on the labelled pairs",
+        "The one a colleague used on another dataset, since it is already tested",
+        "One with rare false matches on labelled pairs, sending some missed ones to review"
       ],
       "correct": [
         3
@@ -405,35 +405,6 @@
       "day": "day2",
       "session": 3,
       "level": "analyse",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-lo3-key-repair",
-      "type": "single",
-      "prompt": "Household ids are \"H\" and six digits. Some log rows hold \"h482913\", \" H482913 \" or \"H-482913\". Which repair is safe?",
-      "options": [
-        "Strip spaces, upper-case and remove the hyphen, then check the result against the pattern",
-        "Replace each odd id by the nearest valid id in the register",
-        "Leave them: the join will ignore them",
-        "Delete the rows, since hand-typed ids cannot be trusted"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "A repair is safe when the rule cannot change which household is meant: case, spaces and a hyphen carry no information; \"nearest id\" does.",
-      "misconceptions": [
-        "",
-        "Changes which household a row belongs to on the strength of similarity alone",
-        "Accepts losing rows that a rule can repair with certainty",
-        "Discards rows whose meaning is unambiguous"
-      ],
-      "lo": [
-        "LO3"
-      ],
-      "day": "day2",
-      "session": 2,
-      "level": "apply",
       "pool": "practice",
       "weight": 1
     },
@@ -471,10 +442,10 @@
       "type": "single",
       "prompt": "A rebuild stops with the message \"AssertionError\". Which message would let a branch supervisor fix the source?",
       "options": [
-        "\"Validation failed in 3 checks\"",
-        "\"Row 2,214 is invalid\"",
-        "\"B05: 377 handouts weigh 21 to 32 kg per parcel; the standard is 9 to 15. Was the weight entered in pounds?\"",
-        "\"weight_kg check returned False\""
+        "\"Validation failed in 3 of 12 checks; see the build log on the server for further details\"",
+        "\"Row 2,214 of the October batch is invalid and was not loaded into the table\"",
+        "\"B05: 377 rows weigh 21 to 32 kg per parcel, against 9 to 15. Entered in pounds?\"",
+        "\"weight_kg check returned False for the October batch; build stopped\""
       ],
       "correct": [
         2
@@ -500,10 +471,10 @@
       "type": "single",
       "prompt": "Every column of a batch passes its own rule: dates are dates, parcels are 1 to 3, weights are 5 to 50. Yet 30 handouts are dated before the household registered. Which kind of rule catches them?",
       "options": [
-        "A stricter range on handout_date",
+        "A stricter range on handout_date, limited to the days of the quarter",
         "A rule across two fields: handout_date on or after registered_on",
-        "A uniqueness rule on log_id",
-        "No rule can: the values are all valid"
+        "A uniqueness rule on log_id, run again on every rebuild",
+        "No rule can catch it: the values are all valid on their own"
       ],
       "correct": [
         1
@@ -530,9 +501,9 @@
       "prompt": "Why do the rules run on every rebuild and not once, when the dataset is first made?",
       "options": [
         "Because the sources change: a branch can change its export next month",
-        "Because rules slow the build, and a slow build is a careful one",
-        "Because the first run of a rule is unreliable",
-        "Because auditors count how many times rules were run"
+        "Because rules slow the build down, and a slow build is a careful build",
+        "Because the first run of any rule is unreliable and must be repeated",
+        "Because auditors count how many times the rules were run in each quarter"
       ],
       "correct": [
         0
@@ -558,10 +529,10 @@
       "type": "single",
       "prompt": "You wrote a rule \"weight_kg between 5 and 50\" and it reports 4,000 failures on a build you believe is clean. What do you check first?",
       "options": [
-        "Delete the rule: it is clearly too strict",
-        "Widen the range until nothing fails",
-        "Set the rule to a warning and move on",
-        "The failing rows and their branches: a real fault and a wrong rule look the same until you read examples"
+        "Delete the rule, since 4,000 failures on a clean build show that it is clearly too strict",
+        "Widen the range until nothing fails, so the build can run cleanly again",
+        "Set the rule to a warning and move on, since the build is believed clean",
+        "Read the failing rows and their branches: a real fault and a wrong rule look alike"
       ],
       "correct": [
         3
@@ -587,10 +558,10 @@
       "type": "single",
       "prompt": "Household size is missing for 18% of households, mostly large ones, and large households receive more parcels per visit. You drop the rows with no size. What happens to \"parcels per eligible household\"?",
       "options": [
-        "It is unchanged: dropping rows only shrinks the sample",
-        "It rises, because fewer households share the parcels",
+        "It is unchanged: dropping rows only shrinks the sample, not the average",
+        "It rises, because fewer households now share the same parcels",
         "It falls, because the households that receive most were removed",
-        "It becomes undefined"
+        "It becomes undefined, since the denominator has missing values"
       ],
       "correct": [
         2
@@ -616,10 +587,10 @@
       "type": "single",
       "prompt": "You replace every missing household size by the median, 5. The missing households are mostly of size 7 or more. What is the main cost?",
       "options": [
-        "Nothing: the median is robust",
-        "Large households are classified with a size of 5, so some truly eligible ones are counted as ineligible",
-        "The median changes each time the code runs",
-        "The dataset grows by 18%"
+        "Nothing changes: the median is robust to outliers, so the estimate stays safe",
+        "Large households get a size of 5, so some truly eligible ones count as ineligible",
+        "The median changes each time the code runs, so results are not repeatable",
+        "The dataset grows by 18%, because every blank row becomes a full row"
       ],
       "correct": [
         1
@@ -645,9 +616,9 @@
       "type": "single",
       "prompt": "Branches hand out 1, 2 or 3 parcels per visit according to the family card. Which imputation of a missing household size uses that?",
       "options": [
-        "The overall mean size, 5.3",
-        "A size drawn at random between 1 and 14",
-        "Zero, to be conservative",
+        "The overall mean size of 5.3, taken over every household of the register with a size",
+        "A size drawn at random between 1 and 14, the range of the recorded sizes",
+        "Zero, to be conservative, so that no household is counted as larger than it is",
         "The typical size of households that receive the same number of parcels per visit"
       ],
       "correct": [
@@ -674,10 +645,10 @@
       "type": "single",
       "prompt": "Your best estimate is 2.06 parcels per eligible household per month. Under defensible assumptions about the missing sizes it ranges from 2.02 to 2.07, and the standard is 2.0. What do you report for the network as a whole?",
       "options": [
-        "2.06, without the range: one number is clearer",
-        "\"About 2.06 (2.02 to 2.07 under different assumptions about missing sizes): at or above the standard\"",
-        "\"Unknown\", because 18% of sizes are missing",
-        "2.07, the most favourable value"
+        "2.06 without the range, since a single number is clearer for the programmes director to use",
+        "\"About 2.06, from 2.02 to 2.07 under different assumptions: at or above the standard\"",
+        "\"Unknown\", because 18% of the household sizes are missing from the register",
+        "2.07, the most favourable value, since the network's work deserves credit"
       ],
       "correct": [
         1
@@ -703,10 +674,10 @@
       "type": "single",
       "prompt": "A district is at 1.97 under one imputation and 2.02 under another; the standard is 2.0. How does it appear in the report?",
       "options": [
-        "Below the standard: 1.97 is the cautious figure",
-        "At the standard: 2.02 rounds to 2",
+        "Below the standard, since 1.97 is the cautious figure to report",
+        "At the standard, since 2.02 rounds to 2.0 and is the other value",
         "As \"cannot be classified with these data\", with both values",
-        "It is left out of the table"
+        "It is left out of the table until the sizes are complete"
       ],
       "correct": [
         2
@@ -728,72 +699,14 @@
       "weight": 1
     },
     {
-      "id": "q-lo6-plain-hash",
-      "type": "single",
-      "prompt": "A colleague replaces national ID numbers by their SHA-256 hash and calls the table anonymous. Someone holds a list of 40,000 ID numbers of residents. What can they do?",
-      "options": [
-        "Nothing: a hash cannot be reversed",
-        "Hash their list and look each value up in the table",
-        "Only identify people whose number begins with the same digit",
-        "Decrypt the hashes with the SHA-256 key"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "A plain hash is the same for everyone who computes it; anyone with candidate identifiers can recompute and match them.",
-      "misconceptions": [
-        "Stops at \"one-way\" and misses that the same input always gives the same output",
-        "",
-        "Imagines a partial weakness where the match is exact",
-        "Thinks a plain hash has a key"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day4",
-      "session": 3,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-lo6-keyed",
-      "type": "single",
-      "prompt": "What makes a keyed hash (HMAC) hold where a plain hash fails?",
-      "options": [
-        "It is longer",
-        "It uses a newer algorithm",
-        "It cannot be recomputed without a key that is kept apart from the data",
-        "It changes every time it is computed"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "The pseudonym depends on a secret; whoever lacks the key cannot test candidates, and the key is the additional information that must be kept separately.",
-      "misconceptions": [
-        "Attributes safety to output length",
-        "Looks for safety in the algorithm rather than in the secret",
-        "",
-        "Confuses a keyed hash with a random token; a pseudonym must be stable to link records"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day4",
-      "session": 3,
-      "level": "understand",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
       "id": "q-lo6-still-personal",
       "type": "single",
       "prompt": "A table holds a keyed pseudonym, the district, the exact registration date and the household size. Is it still personal data?",
       "options": [
-        "No: there is no name and no ID number in it",
-        "No: a keyed hash is anonymisation",
-        "Only if the key is lost",
-        "Yes: pseudonymised data remain personal, and the other fields together can single a household out"
+        "No, since no name and no ID number is left anywhere in the table that is sent to the partner",
+        "No, since a keyed hash counts as anonymisation once the key is stored in a safe place",
+        "Only if the key is lost or stolen, since only then can someone reverse the pseudonyms",
+        "Yes: it is pseudonymised, not anonymised, and its fields together can single a household out"
       ],
       "correct": [
         3
@@ -809,7 +722,7 @@
         "LO6"
       ],
       "day": "day4",
-      "session": 3,
+      "session": 4,
       "level": "analyse",
       "pool": "practice",
       "weight": 1
@@ -819,10 +732,10 @@
       "type": "single",
       "prompt": "Which repository shows that a dataset is rebuildable?",
       "options": [
-        "One that contains the final CSV and a notebook with saved outputs",
-        "One with a README describing each manual step in order",
-        "One whose single command turns the raw files into the dataset, its join log and its rule results",
-        "One with the raw personal data committed for convenience"
+        "One that contains the final CSV and a notebook with all its outputs saved",
+        "One with a README describing each manual step in the order it must be run",
+        "One whose single command turns the raw files into the dataset, its logs and rule results",
+        "One with the raw personal data committed, so that anyone can start from it"
       ],
       "correct": [
         2
@@ -851,7 +764,7 @@
         "Every field: unused columns can be dropped later",
         "household_id, district_id, registered_on, status, household_size, monthly_income_sar",
         "household_id and district_id only: everything else is personal",
-        "national_id, head_name and district_id, to be sure who is who"
+        "national_id, head_name, phone and district_id, to be certain who is who in every table"
       ],
       "correct": [
         1
@@ -869,35 +782,6 @@
       "day": "day1",
       "session": 1,
       "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-lo6-date-layout",
-      "type": "single",
-      "prompt": "A branch file holds dates such as 03/07/2026 and 11/04/2026. How do you decide whether the day or the month comes first?",
-      "options": [
-        "Let the library guess each value",
-        "Assume day first: it is the local habit",
-        "Look at all values of that branch: a first part above 12 anywhere settles it for the whole file",
-        "Drop every date whose two parts are both 12 or less"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "The layout is a property of the source: one unambiguous value in the file decides for all, and the decision is logged per branch.",
-      "misconceptions": [
-        "Accepts a per-value guess that can read one file both ways",
-        "Replaces evidence by habit; two branches use donated software with month first",
-        "",
-        "Discards over a third of the rows for want of looking at the others"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day2",
-      "session": 4,
-      "level": "analyse",
       "pool": "practice",
       "weight": 1
     },
@@ -924,18 +808,18 @@
       "lo": [
         "LO3"
       ],
-      "day": "day1",
-      "session": 2,
+      "day": "day2",
+      "session": 1,
       "level": "apply",
       "pool": "practice",
       "weight": 1
     },
     {
-      "id": "q-lo6-retry-which",
+      "id": "q-lo3-retry-which",
       "type": "single",
       "prompt": "A nightly ingestion calls an API of a partner organisation. Which answer should the job retry with a growing wait, rather than stop at once and raise an alert?",
       "options": [
-        "400 Bad Request: the query string has a field the API does not know",
+        "400 Bad Request: the query has a field that the API does not know",
         "401 Unauthorized: the access token expired during the night",
         "404 Not Found: the endpoint was renamed in a new version",
         "429 Too Many Requests: the service asks the job to wait 30 seconds"
@@ -951,10 +835,10 @@
         ""
       ],
       "lo": [
-        "LO6"
+        "LO3"
       ],
-      "day": "day1",
-      "session": 2,
+      "day": "day2",
+      "session": 1,
       "level": "apply",
       "pool": "practice",
       "weight": 1
@@ -962,7 +846,7 @@
     {
       "id": "q-lo3-survivorship",
       "type": "single",
-      "prompt": "A match links three records of one household: the register (2022, size 4, phone ending 314), a walk-in form (April 2026, size 6, phone ending 902) and a home visit (October 2026, size 5, no phone). The rules: a verified value beats a reported one, the most recent phone wins, and a blank never wins. Which master record follows?",
+      "prompt": "A match links three records of one household: the register (2022, size 4, phone ending 314), a walk-in form (April 2026, size 6, phone ending 902) and a home visit (October 2026, size 5, no phone). The rules: a verified value beats a reported one, the most recent phone wins, and a blank never wins. Which golden record follows?",
       "options": [
         "Size 5 from the home visit, and the phone ending 902 from the walk-in form",
         "Size 6 and phone ending 902: the walk-in form is the newest complete record",
@@ -983,36 +867,7 @@
         "LO3"
       ],
       "day": "day2",
-      "session": 3,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-lo5-two-phase",
-      "type": "single",
-      "prompt": "A survey samples 900 households. 540 answer by phone and 300 of them say yes. A random 1 in 3 of the 360 nonrespondents are visited at home; 100 of the 120 visited answer and 30 say yes. What is the two-phase estimate of the share that says yes?",
-      "options": [
-        "55.6%: the phone answers, since the visits were only a sample",
-        "51.6%: all 640 answers pooled, each counted once",
-        "43.3%: each visited answer counts three times, the subsampling rate",
-        "45.3%: each visited answer stands for 3.6 nonrespondents"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "The 100 visited answers stand for all 360 nonrespondents, 3.6 each: (300 + 3.6 × 30) ÷ 900 = 45.3%. This assumes the 20 visited households that still did not answer are like the 100 that did.",
-      "misconceptions": [
-        "Assumes nonrespondents answer like respondents, which the follow-up exists to test",
-        "Pools answers from two phases with different sampling rates as if each stood for one household",
-        "Weights by the share visited and forgets the 20 visited households that still did not answer",
-        ""
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": "day3",
-      "session": 2,
+      "session": 4,
       "level": "apply",
       "pool": "practice",
       "weight": 1
@@ -1043,6 +898,617 @@
       "day": "day3",
       "session": 4,
       "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo6-population-period",
+      "type": "single",
+      "prompt": "The programmes director asks: \"In the third quarter of 2026, what share of eligible households received at least one parcel in each of its three months, by district?\" On 30 September the register lists 39,820 households: 37,333 active and 2,487 closed before July. Of the active households, 1,410 registered during the quarter itself. Before counting anything, the analyst must fix the population of the question. Which definition of the population fits the question best?",
+      "options": [
+        "All 39,820 registered households, since every one of them could have collected a parcel",
+        "Active, eligible households registered before 1 July 2026, so each had the whole quarter",
+        "Active households that collected in all three months of the quarter, since those are the ones served",
+        "Active, eligible households including the 1,410 new registrations, since they are in the register now"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The question asks about every month of the quarter, so the population is active, eligible households registered before the quarter began. Closed households cannot collect, and a household registered during the quarter could not collect in all three months, so it would look under-served.",
+      "misconceptions": [
+        "Counts 2,487 closed households that could not collect, which pushes the share down",
+        "",
+        "Defines the population by the outcome, so the share served is 100% by construction",
+        "Gives 1,410 new registrations a full quarter in the denominator after only part of one"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-inventory-lines",
+      "type": "single",
+      "prompt": "The source inventory of an October refresh reads:\nRegister extract: 41,250 rows; the source reports 41,250 registrations;\nBranch logs: 15 files, 74,880 rows; no file states a total;\nDonations API: 1,904 records received, 1,897 distinct ids; the API reports a total of 1,897;\nOpen district table: 30 rows; the portal lists 30 districts.\nWhich statement about the inventory is best supported?",
+      "options": [
+        "The donations extract is incomplete, since its 1,904 records do not match the API's total of 1,897",
+        "The open table line needs a second count, because a portal's own total cannot be trusted",
+        "Every line is complete, since each source either matches its total or states none to match",
+        "Only the branch logs line is unproven: 74,880 rows arrived, but none shows if any are missing"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Three sources reconcile: the register and the open table match their totals, and the donations API's 1,904 records hold 1,897 distinct ids, which equals its total once the 7 repeats are dropped and recorded. The logs state no total, so 74,880 rows is a fact about what arrived, not proof that nothing is missing or doubled.",
+      "misconceptions": [
+        "Compares the raw count with the total instead of the distinct ids: 1,904 - 1,897 = 7 repeats, dropped and recorded",
+        "Asks for a second route where the source's own total already agrees with the count",
+        "Takes the absence of a total for proof of completeness",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo2-licence-record",
+      "type": "single",
+      "prompt": "An analyst downloads an open district table published under the Creative Commons Attribution 4.0 (CC BY 4.0) licence, then recomputes its rates for a report. What belongs in the sharing-basis field of the provenance record?",
+      "options": [
+        "The licence and its version, the attribution text, and a note that the values were changed",
+        "The licence name only, since an open licence places no conditions on whoever reuses the data",
+        "The portal link and the download date, since the portal page shows the licence to anyone who checks",
+        "The publisher's written consent, since open data still needs permission for each new report"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "CC BY 4.0 lets anyone reuse and adapt the data on two conditions: credit the publisher, and indicate if the material was changed. The record names the licence and its version, the attribution text and the change, so that a reviewer can check both conditions were met.",
+      "misconceptions": [
+        "",
+        "Takes \"open\" to mean \"without conditions\"; CC BY 4.0 asks for attribution and an indication of changes",
+        "Relies on a page that can change instead of recording the basis and its conditions",
+        "Asks for consent the licence already gives; what it requires is credit and a note of changes"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 3,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo1-coverage-ratios",
+      "type": "single",
+      "prompt": "A coverage table for three districts of a partner city reads:\nDistrict A: 1,240 registered households; the 2022 survey estimates 3,100 low-income households;\nDistrict B: 2,050 registered; estimate 2,300;\nDistrict C: 1,380 registered; estimate 1,150.\nParcels per registered household are about the same in all three districts. Which reading is best supported?",
+      "options": [
+        "District C holds about 230 fabricated registrations, since coverage above 1 cannot really happen",
+        "All three districts are equally well served, since parcels per registered household are the same",
+        "A reaches about 40% of its estimated households in need; C's 2022 frame is probably outdated",
+        "District A has less need than District B, since fewer of its households have come to register"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Coverage is registered households divided by the frame: A = 1,240 / 3,100 = 0.40, B = 2,050 / 2,300 = 0.89, C = 1,380 / 1,150 = 1.20. A reaches only about 40% of the estimated households in need. A ratio above 1 says the 2022 frame is old or uncertain, not that the register is wrong.",
+      "misconceptions": [
+        "Reads a ratio above 1 as a fact about the register, when the denominator is the uncertain part",
+        "Lets registered households stand for everyone, although 60% of District A's estimated households are in no file",
+        "",
+        "Reads low coverage as low need; it measures who is missing from the data"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 4,
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-retry-400",
+      "type": "single",
+      "prompt": "A nightly extract logs these answers for one window:\nRequest 1: 200, 500 records, next cursor c1;\nRequest 2: 429, with Retry-After 6 seconds; waited 6 seconds;\nRequest 3: 503, no header; waited 2 seconds;\nRequest 4: 400, message \"cursor unknown\".\nPolicy: retry 429, 503 and timeouts; wait 1 second, doubling, capped at 8 seconds; at most 5 attempts.\nWhat should the job do after request 4?",
+      "options": [
+        "Retry request 4 after 4 seconds, since the policy allows five attempts and three were used",
+        "Stop the window, alert the owner with the cursor and the 400, and keep the last good extract",
+        "Skip the unknown cursor, read on from the next page, and record the window as complete",
+        "Halve the page size and send request 4 again, since a 400 means the request was too large"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The policy retries only answers that may pass next time: 429, 503 and timeouts. A 400 gives the same answer however often it is asked, so the run stops loudly. The alert names the window, the cursor and the last answer, and the build keeps the last good extract instead of a partial one.",
+      "misconceptions": [
+        "Retries a client error, which fails the same way every time",
+        "",
+        "Writes a partial extract as complete: every later count would reconcile against the wrong number",
+        "Guesses at the cause of a client error instead of reporting the message the service gave"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-separator-total",
+      "type": "single",
+      "prompt": "Monthly incomes in Saudi riyals (SAR) from one collection system, exactly as written on four forms:\nForm 1: 1.850,00;\nForm 2: 3.200;\nForm 3: 975,50;\nForm 4: 12.400,75.\nIn this system no value has three digits after a comma, and none has two digits after a dot. What is the total of the four incomes, and how was each value read?",
+      "options": [
+        "3.20 SAR, because the three values that do not convert to numbers are left blank and skipped",
+        "97,567.45 SAR, because commas separate thousands and dots mark decimals, as in English settings",
+        "1,525,825 SAR, because removing every dot and comma leaves the digits the households wrote",
+        "18,426.25 SAR, because in this system dots separate thousands and commas mark decimals"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The evidence in the system's own rows decides: a dot is always followed by three digits and a comma by two, so the dot separates thousands. 1,850.00 + 3,200 + 975.50 + 12,400.75 = 18,426.25 SAR.",
+      "misconceptions": [
+        "Lets a coercing conversion blank what it cannot read and reads 3.200 as 3.2, without any count",
+        "Applies one convention to every source; 975,50 becomes 97,550 and 3.200 becomes 3.2",
+        "Strips separators without deciding what they mean, so decimals become whole riyals",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-review-queue-cost",
+      "type": "single",
+      "prompt": "The network must match 400 paper handout records, which carry a name and sometimes a phone, to its register. A false match credits one household with another family's parcels, and the registration supervisor has said that this must not happen in reported figures. The team measured three rules on 900 staff-labelled pairs:\nRule A: accepts 260 pairs, 26 of them false;\nRule B: accepts 205 pairs, 4 of them false;\nRule C: names and phones must agree; accepts 180 pairs, none false; on the 400 handout records, it sends 70 to a review queue.\nReviewing one record takes a staff member about 2 minutes. Which rule should run?",
+      "options": [
+        "Rule A, since it finds the most matches and a 10% false-match rate is normal for names",
+        "Rule B, since under 2% false matches is a fair price for 25 more automatic matches",
+        "Rule C, with the 70 queued records reviewed: about 140 staff minutes, no false match in testing",
+        "No rule at all: match the 400 records by hand, since any automatic rule can make a mistake"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "False-match rates: A = 26 / 260 = 10%, B = 4 / 205 = 2.0%, C = 0 / 180 = 0% on the labelled pairs. The costly error decides, and the supervisor's constraint rules out A and B. Rule C's queue costs 70 x 2 = 140 minutes; matching all 400 by hand would cost about 800.",
+      "misconceptions": [
+        "Counts matches found, not matches that are right: one accepted pair in ten is the wrong household",
+        "Accepts a small rate of the costly error when a rule without it exists",
+        "",
+        "Gives up automation, although one rule shows no false match and leaves only 70 records for people"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 3,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-golden-pilot",
+      "type": "single",
+      "prompt": "Before a home-delivery pilot, the network builds one record per household from three sources. The register holds each household's reported size and the phone it gave at registration, from 2021 to 2025. The call centre updated phones for 61% of households in 2026 and recorded a size for some, often counting relatives on a short stay. Home visits in 2026 counted the members of 1,120 households in person. The call-centre supervisor wants the newest record of each household kept whole, to keep the pilot simple. In a test on 300 checked households, the newest whole record had the right size for 52% and the right phone for 88%. Which rules should the team adopt?",
+      "options": [
+        "Keep the newest whole record, as the supervisor asks, since 88% of its phones are right",
+        "Take both the phone and the size by recency, since the newest value is always the most current",
+        "Take the size by recency, and the phone from the register first, since sizes change more often than phones",
+        "Take the phone by recency, and the size from the visit, then the register, then the call centre"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Each field gets the rule that fits how it is obtained and how it changes. A phone changes, so the latest value wins. A size is counted at a visit and reported on a call, so source rank wins whatever the date. The newest whole record got only 52% of sizes right because calls overcount.",
+      "misconceptions": [
+        "Keeps one whole row, so a reported size overrides a counted one and its blanks win over values",
+        "Treats every field as one that changes; the newest size is often a call that counted visiting relatives",
+        "Swaps the rules: a phone changes, while a counted size beats a newer reported one",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo1-strata-weights",
+      "type": "single",
+      "prompt": "The programmes director wants the average household size of 20,000 active households, using last month's audit of home visits. The audit was drawn in two strata. Stratum 1, size blank in the register: 4,000 households, 200 visited, verified mean size 7.0. Stratum 2, size recorded: 16,000 households, 200 visited, verified mean size 5.0. The audit file lists the 400 visits and their verified sizes, but not the stratum of each visit. A colleague proposes the mean of the 400 verified sizes. What should the analyst report, and what must the audit file record?",
+      "options": [
+        "6.0 members, the mean of the 400 visits; the file needs nothing more, as each size was verified",
+        "5.4 members, weighting each stratum by its share; the file must record stratum and sampling rate",
+        "5.0 members, from the recorded stratum only, since its sizes in the register are not missing",
+        "7.0 members, from the blank stratum only, since all of its sizes had to be verified at home"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The strata were sampled at different rates: 200 / 4,000 = 5% and 200 / 16,000 = 1.25%. Weighted by share: (4,000 x 7.0 + 16,000 x 5.0) / 20,000 = (28,000 + 80,000) / 20,000 = 5.4. Pooling gives (7.0 + 5.0) / 2 = 6.0, because half the visits come from a fifth of the households.",
+      "misconceptions": [
+        "Pools a stratified sample as if it were one simple random sample",
+        "",
+        "Uses only the stratum without blanks, which leaves out the larger households",
+        "Uses only the stratum with blanks, which describes a fifth of the population"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo1-mnar-income",
+      "type": "single",
+      "prompt": "A hotline form asks callers for their monthly income, and 22% leave it blank. Blanks are 19% among callers from low-rent districts and 25% elsewhere. A home visit to a random 150 of the callers who left it blank finds a mean income of 9,800 SAR, against 4,100 SAR among callers who answered. Which mechanism best describes the blank incomes, and what does it do to the mean income of the callers who answered?",
+      "options": [
+        "Missing not at random: high incomes go blank, so the answers understate the mean of all callers",
+        "Missing at random given the district: weighting by district removes the bias from the mean",
+        "Missing not at random: high incomes go blank, so the answers overstate the mean of all callers",
+        "Missing completely at random: the answered mean is an unbiased estimate for all callers"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The visits show that the value itself decides whether it is blank: callers who left it blank earn a mean of 9,800 SAR against 4,100 SAR. The district explains only a little (19% against 25%). The answered incomes are a selection of the lower ones, so their mean is too low as an estimate for all callers.",
+      "misconceptions": [
+        "",
+        "Stops at the visible pattern; within each district it is still the high incomes that are blank",
+        "Gets the mechanism right and the direction wrong: the high values are the ones removed",
+        "Ignores a difference of 5,700 SAR in mean income between the two groups"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo5-method-districts",
+      "type": "single",
+      "prompt": "Parcels per eligible household per month, by imputation method, for four districts:\nDistrict A: complete case 1.92; median imputed 1.95; imputed within groups 2.03;\nDistrict B: 2.21; 2.20; 2.24;\nDistrict C: 1.71; 1.74; 1.79;\nDistrict D: 1.96; 1.99; 2.02.\nThe standard is 2.0. The register cannot show whether the households with a blank size are larger or smaller than the rest. Which conclusion is best supported?",
+      "options": [
+        "Only District C is below the standard by every method; Districts A and D depend on the method",
+        "Districts A, C and D are below the standard, as the complete-case column shows without assumptions",
+        "Only District C is below the standard; A and D are above it, since imputing within groups is correct",
+        "The methods differ by at most 0.11 in a district, so the choice of method cannot change a decision"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "C is below 2.0 under all three methods (1.71 to 1.79) and B above (2.20 to 2.24). A runs from 1.92 to 2.03 and D from 1.96 to 2.02, so their side of the line depends on the assumption about the blank sizes, and the report says so.",
+      "misconceptions": [
+        "",
+        "Treats dropping rows as making no assumption; it assumes the blank households are like the rest",
+        "Presents one method's assumption as a fact, when these data cannot check it",
+        "Judges a small difference overall, not whether a district crosses the standard"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo5-van-decision",
+      "type": "single",
+      "prompt": "A regional office will send an extra delivery van to the districts below its standard of 2.0 parcels per eligible household per month. The analyst's estimate for the region is 2.08 after imputing missing sizes within groups. Under defensible shifts of the imputed sizes, it ranges from 2.03 to 2.11; the logical bounds are 1.80 to 2.19. Across the same shifts, District K is at 1.97 to 2.04 and District L is at 1.62 to 1.70. The office manager asks for one number and one list of districts by Thursday. What should the analyst send?",
+      "options": [
+        "2.08 and District L only, without the range, since the manager asked for a single number",
+        "1.80 to 2.19, the logical bounds, since they assume nothing about the households with no size",
+        "2.08, range 2.03 to 2.11; L is below in every scenario, and K is undecided with these data",
+        "2.08 with its range, and Districts K and L both listed as below, to be on the safe side with the van"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The recommendation gives one estimate, its range and what holds across it: L is below under every scenario (at most 1.70), while K moves from 1.97 to 2.04 and crosses the standard, so it is reported as undecided, which tells the office where one more audit would settle the van.",
+      "misconceptions": [
+        "Hides the range and the undecided district behind the single number that was asked for",
+        "Reports bounds that straddle the standard and support no decision",
+        "",
+        "Presents one assumption as the finding because it looks cautious"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 3,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo1-scale-link",
+      "type": "single",
+      "prompt": "A branch replaced its platform scale on 1 March. For ten days every parcel was weighed on both scales. The 120 parcels weighed 1,500 kg on the old scale and 1,440 kg on the new one, and the ratio was 0.96 for light, medium and heavy parcels alike. February, on the old scale, shows 12.75 kg per parcel on average; March, on the new scale, shows 12.20 kg. How should February be put on the new basis, and what does the series then show?",
+      "options": [
+        "Multiply February by 0.96, giving 12.24 kg; the series is about level from February to March",
+        "Leave February as recorded; parcels became 0.55 kg lighter in March and the branch should explain it",
+        "Divide February by 0.96, giving 13.28 kg; parcels then became about 1.1 kg lighter in March",
+        "Report two separate series with a break, since any change of scale ends comparability for good"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The factor is the new total over the old total of the overlap: 1,440 / 1,500 = 0.96, and it is the same for every type of parcel, so one factor is defensible. February on the new basis: 12.75 x 0.96 = 12.24 kg, against 12.20 kg in March: about level. The 0.55 kg drop was made by the scale.",
+      "misconceptions": [
+        "",
+        "Reads a change of instrument as a change in what was measured",
+        "Inverts the factor: dividing by 0.96 puts February further from the new basis, not on it",
+        "Breaks a series whose overlap gives a stable ratio across groups, which is the case for linking"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-planted-faults",
+      "type": "single",
+      "prompt": "A team writes 18 validation rules from the cleaned quarter, and all 18 pass on it. Before the suite joins the nightly build, the lead asks for evidence that it works. On a copy with one planted fault per rule, 15 rules fail. Three rules still pass: a date pattern with a typing mistake, a weight range of 0 to 500 kg, and a district list that includes the code D99. What should happen before the suite goes live?",
+      "options": [
+        "Go live now, since 15 of 18 rules failing on the broken copy is a strong result for a first suite",
+        "Fix the three rules until each fails on its planted fault, then decide stop or warn for each rule",
+        "Remove the three rules, since rules that never fail only make the nightly build slower to run",
+        "Run the 18 rules again on the cleaned quarter, since passing there shows that the rules are right"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A rule earns its place by failing when its fault is present. Three of 18 rules (17%) would let their fault through on every build, so they are fixed and tested again; each rule then gets a decision made in advance: stop the build or warn.",
+      "misconceptions": [
+        "Accepts a suite in which one rule in six protects nothing",
+        "",
+        "Throws away the protection the three rules were written for instead of repairing them",
+        "Tests the suite on the data it was written from, which it passes by construction"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 1,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-pounds-batch",
+      "type": "single",
+      "prompt": "Rule results for one branch's new batch:\nRows: 3,600;\nRule \"weight_kg between 5 and 50\": 210 rows fail;\nMedian weight per parcel at this branch: 26.5 kg; at every other branch: 12.1 kg;\nRows with one parcel: 2,040, all between 24 and 29 kg.\nWhich conclusion is best supported?",
+      "options": [
+        "210 rows are wrong: set them aside with a reason and load the other 3,390 rows as they are",
+        "The 50 kg limit is too strict for this branch: widen it to 100 kg so that the batch passes",
+        "Likely pounds: every row is suspect, so return the file and add a rule on weight per parcel",
+        "Parcels at this branch are heavier: record the difference as a known limit in the quality report"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "26.5 / 12.1 = 2.19, close to the 2.2046 pounds in a kilogram, and the one-parcel rows sit at 24 to 29: a parcel of about 12 kg written in pounds. One-parcel rows pass the range rule, so the 210 failures are only the rows with two or three parcels. A per-parcel rule (9 to 15 kg) catches all of them.",
+      "misconceptions": [
+        "Trusts the column rule to have found every wrong row, when the one-parcel rows pass it",
+        "Moves the rule to fit the data, which then protects nothing",
+        "",
+        "Explains a unit error as a real difference, so the branch's kilograms stay doubled"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo6-partition-rows",
+      "type": "single",
+      "prompt": "Weekly branch files are loaded into a table by appending. Week 3 of branch B04 first arrived with 180 rows. A corrected file of 176 rows arrived later, under the same name, and then the scheduler re-ran the last load. The table now holds 532 rows for B04 week 3. The team switches to overwriting each branch-week partition and reloads every file in arrival order. How many rows will B04 week 3 hold?",
+      "options": [
+        "176 rows, because each load replaces the branch-week, so only the corrected file remains",
+        "356 rows, because the two different files stay and only the exact copy of the re-run goes",
+        "532 rows, because overwriting changes only how fast the load runs, not which rows it keeps",
+        "180 rows, because the first arrival is kept and later files for the same week are skipped"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Appending kept every arrival: 180 + 176 + 176 = 532. Overwriting deletes the branch-week before inserting each file, so after the three loads the partition holds the last file only: 176 rows. A second run gives the same table.",
+      "misconceptions": [
+        "",
+        "Removes exact duplicates only, so the first and the corrected version both stay: 180 + 176 = 356",
+        "Believes the load method does not change the result",
+        "Keeps the first version, which loses the branch's correction"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo6-limits-two",
+      "type": "multi",
+      "prompt": "The quality report of a rebuilt dataset is due to the programmes director. The build ran from the raw files and all 24 rules passed. Facts from the build: household size is missing for 6,354 of 36,100 households (17.6%), mostly large ones; the estimate is 2.05, with a plausible range of 2.01 to 2.09; 640 log rows were set aside with reasons; the register copy came from an extract of rows updated since the last refresh, and 52 households withdrew their consent during the quarter, so their rows were deleted from the register. Which TWO sentences belong in the limits section? (Choose TWO.)",
+      "options": [
+        "All 24 rules passed, so no limit on the accuracy of the values needs to be stated in the report",
+        "Size is missing for 17.6% of households, mostly large ones; the estimate could be 2.01 to 2.09",
+        "The copy may still hold the 52 withdrawn households until a full register extract replaces it",
+        "The build runs from the raw files with one command, so any reader can rebuild the dataset"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "A limit names the fault, its size and what it does to the reader's decision. 6,354 / 36,100 = 17.6% of households have no size, which moves the estimate across a range of 0.08. A deleted row sends no updated row, so the copy can still hold all 52 withdrawn households.",
+      "misconceptions": [
+        "Reads passing rules as proof of accuracy; rules test what a value may be, not whether it is true",
+        "",
+        "",
+        "States a strength that belongs in the method section; it limits nothing the reader decides"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 4,
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-capped-window",
+      "type": "multi",
+      "prompt": "Extraction log for three monthly windows of a cursor API:\nAll windows: page size 500 records; every request sent the cursor that the answer before returned;\nJanuary: 4 pages, 1,850 records, 1,850 distinct ids, stated total 1,850, last next cursor null;\nFebruary: 5 pages, 2,500 records, 2,500 distinct ids, stated total 3,140, last next cursor null;\nMarch: 4 pages, 1,990 records, 1,985 distinct ids, stated total 1,985, last next cursor null.\nWhich TWO statements are supported? (Choose TWO.)",
+      "options": [
+        "January is complete: the cursor chain, the end, the distinct ids and the total all agree",
+        "February stopped at a cap: split it into smaller windows and check each part",
+        "March is incomplete, since 1,990 records received do not equal its total of 1,985",
+        "February is complete, since its last page returned a null next cursor and no repeats"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "January passes the chain, the end, the keys and the count. February's 5 full pages of 500 = 2,500 records is a cap, not an end. February passes three checks but holds 2,500 of 3,140 records: 640 are missing behind a cap. March received 5 repeated ids; its 1,985 distinct ids equal the total, so it is complete once the repeats are dropped and recorded.",
+      "misconceptions": [
+        "",
+        "",
+        "Compares the raw count with the total instead of the distinct ids",
+        "Takes the end check for proof; a cap ends the chain cleanly and only the count shows it"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-form-number-join",
+      "type": "single",
+      "prompt": "Two collection systems number their forms. System P uses six digits from 000001 and has 1,200 forms; system Q uses five digits from 00001 and has 940 forms. Each form has exactly one delivery slip, which carries the form number as written on the form. A loader reads both files with default type inference and joins the 2,140 forms to the 2,140 slips on the form number. How many rows does the join return, and what is the fix?",
+      "options": [
+        "4,020 rows, because the 940 shared numbers match two slips each; read form numbers as text",
+        "3,080 rows, because each of the 940 shared numbers adds one extra row; read numbers as text",
+        "2,140 rows, because each form has one slip; nothing needs fixing in the loader",
+        "1,200 rows, because shared numbers collapse into one form; drop duplicate rows after the join"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Read as numbers, both systems use 1 to 940, so each of those numbers has 2 forms and 2 slips: 940 x 4 = 3,760 rows. Numbers 941 to 1,200 match once: 260 rows. 3,760 + 260 = 4,020. Read as text, the leading zeros keep every number distinct, and a one-to-one test passes.",
+      "misconceptions": [
+        "",
+        "Counts one extra row per collision, missing that both sides of the join hold the repeat",
+        "Assumes the join keeps one row per form whatever the keys look like after reading",
+        "Believes repeated keys collapse in a join; they multiply, and dropping duplicates hides it"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo6-watermark-count",
+      "type": "single",
+      "prompt": "A copy of the register is kept up to date from a change feed:\nStored watermark: 5,240;\nToday's file: events 5,201 to 5,330;\nEvents above 5,240: 12 inserts of new households, 74 updates and 4 deletes;\nThe copy held 8,400 households before today's run.\nHow many events does today's run apply, and how many households does the copy hold afterwards?",
+      "options": [
+        "130 events; 8,408 households, since applying the repeated events again does no harm",
+        "90 events; 8,490 households, since every applied event adds one row to the copy",
+        "90 events; 8,412 households, since a delete marks a household but keeps its row",
+        "90 events; 8,408 households, since only inserts and deletes change the count"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Events at or below the watermark are skipped: 5,241 to 5,330 is 90 events (12 + 74 + 4). Updates change rows, not the count: 8,400 + 12 - 4 = 8,408. The watermark then moves to 5,330.",
+      "misconceptions": [
+        "Replays 40 events already applied; an old update can undo a newer one",
+        "Appends events as rows instead of applying them to the copy",
+        "Ignores deletes, so households that left stay in every count",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo2-partner-list",
+      "type": "single",
+      "prompt": "A partner charity offers its list of 2,100 households, with phone numbers, to help find households missing from the network's register. What must be settled before the file is received?",
+      "options": [
+        "A lawful basis, with a sharing agreement that names the purpose, the fields and retention",
+        "Only the file format, since charities may share the personal data of their beneficiaries freely",
+        "An open licence for the list, since a licence makes the personal data in it free to use",
+        "Nothing, since the partner chose to send the list and answers for any later use of it"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Receiving personal data from another organisation is processing that needs its own lawful basis, decided by the data protection officer before the file arrives. The register's approval covers another source and another purpose.",
+      "misconceptions": [
+        "",
+        "Assumes a kind of organisation is exempt from the law",
+        "Confuses a licence for data with a lawful basis for personal data",
+        "Takes the sender's decision for the receiver's basis"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 3,
+      "level": "understand",
       "pool": "practice",
       "weight": 1
     }
