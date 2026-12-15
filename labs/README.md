@@ -2,7 +2,7 @@
 
 Hands-on notebooks for the SDAIA Academy course **DS-202 Data Acquisition, Preparation and Quality**. Every lab works on the data of **a fictional charity food bank network** (شبكة خيرية لبنوك الطعام), the case organisation, with 14 branches in 30 districts, and on one question of its programmes director: how many parcels does an eligible household receive per month, by district, against a standard of two? Each lab starts from a supplied reference state, so none depends on an earlier one.
 
-All data is **synthetic**: every name is a placeholder built on «فلان» and «علان», the Arabic words for "so-and-so" (a number word or a letter tells the names apart), and every phone number and ID number was drawn at random by `prepare_data.py` and belongs to nobody. Treat it as personal data all the same; that is the point of the course.
+All data is **synthetic**: every name is a placeholder built on «فلان» and «علان», the Arabic words for "so-and-so" (a number word, a digit or a letter tells the names apart). They are name-shaped on purpose: Labs 1.2 and 2.3 repair and match Arabic text, which coded labels such as "Household H-0412" could not exercise. Every phone number and ID number was drawn at random by `prepare_data.py` and belongs to nobody. Treat it as personal data all the same; that is the point of the course.
 
 **No lab calls a model.** There is no key, no account and nothing to download beyond the Python packages. A laptop CPU or a Colab CPU runtime is enough; the longest cell of the course, the reference build, runs for under a minute.
 
