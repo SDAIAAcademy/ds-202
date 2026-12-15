@@ -56,7 +56,7 @@ except UnicodeDecodeError as e:
 print("B08 begins with:", G.log_bytes("B08")[:6])
 
 # %% [markdown]
-# B03 is in the Windows Arabic code page (`cp1256`), as in FN-104. B08 begins with three bytes, `EF BB BF`, a
+# B03 is in the Windows Arabic encoding, Windows-1256 (`cp1256`). B08 begins with three bytes, `EF BB BF`, a
 # byte order mark that a spreadsheet wrote; the codec `utf-8-sig` removes it.
 #
 # ✏️ **Exercise** · Write `read_branch(b)`: the file of branch `b` as a table of **text** columns (`dtype=str`,

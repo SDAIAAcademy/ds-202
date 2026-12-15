@@ -6,33 +6,50 @@
   <aside class="notes"><p>Day 1 opens no file until the question is taken apart. By the end of the day participants hold a variable list, a source inventory, a provenance file and a coverage table: the first four sections of the quality report they draft on Day 4.</p></aside>
 </section>
 
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>The course map, drawn by the engine from the course plan: four days of four sessions, then the capstone. Walk it once, one column at a time: Day 1 finds and documents the four sources; Day 2 extracts, parses and reconciles them, row by row; Day 3 asks what is missing or recorded wrong, and how far the answer can move; Day 4 writes the rules, the loads that can run twice and the quality report. Each section slide shows the same map small, with where the room is.</p></aside>
+</section>
+
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="course-assumes">
+  <div class="kicker">Refresher</div>
+  <h2>What this course assumes</h2>
+  <ul class="bullets">
+    <li><dfn>Personal data</dfn> identifies a person, alone or with other data; the Personal Data Protection Law (PDPL) governs its use</li>
+    <li class="frag">An <dfn data-term="API|APIs">API</dfn> (application programming interface) lets one program request data from another system</li>
+    <li class="frag">An <dfn data-term="encoding|encodings">encoding</dfn> such as UTF-8 or Windows-1256 maps letters to bytes; the wrong one fails or garbles text</li>
+    <li class="frag">A <dfn data-term="join|joins|joined">join</dfn> combines rows of two tables that match on a key; an <dfn>inner join</dfn> keeps only rows matched on both sides</li>
+  </ul>
+  <p class="xsmall muted mt">More in FN-101, FN-104 and FN-106.</p>
+  <aside class="notes"><p>Two minutes: a refresher, not teaching. Before each press ask someone to say the next idea in their own words, then show the line. Where each is used: personal data on the next slide and all week (the register is personal data, and Day 4 pseudonymises it); the API in Session 2 and all of Day 2, Session 1; encodings in Session 2 (fourteen log files, two encodings); joins from Session 2, and the inner join in Session 4, where it loses two districts. If several people cannot say a line back, the line is still all the room needs today; joins are practised in the pre-work notebook, and depth is in FN-101 (encodings), FN-104 (joins) and FN-106 (the law).</p></aside>
+</section>
 
 <section class="slide" id="the-request" data-lo="LO6">
   <div class="kicker">The case</div>
   <h2>A charity food bank network asks one question of four sources</h2>
   <p class="lead">"In the third quarter of 2026, how many parcels did an eligible household receive per month in each district, and which districts are below our standard of two?"</p>
   <div class="cols cols-4">
-    <div class="card c-teal"><h4>The register</h4><p class="small mb0">40,000 registrations with personal data. The registration supervisor.</p></div>
-    <div class="card c-cyan"><h4>Branch logs</h4><p class="small mb0">210,000 handout rows in 14 files. The branch operations lead.</p></div>
-    <div class="card c-purple"><h4>Donations API</h4><p class="small mb0">Every delivery of food to a branch. The donations systems engineer.</p></div>
-    <div class="card c-amber"><h4>Open district table</h4><p class="small mb0">Population and households, 2022. The municipality.</p></div>
+    <div class="card c-teal frag" data-frag="a"><h4>The register</h4><p class="small mb0">40,000 registrations with personal data. The registration supervisor.</p></div>
+    <div class="card c-cyan frag" data-frag="a"><h4>Branch logs</h4><p class="small mb0">210,000 handout rows in 14 files. The branch operations lead.</p></div>
+    <div class="card c-purple frag" data-frag="b"><h4>Donations API</h4><p class="small mb0">Every delivery of food to a branch. The donations systems engineer.</p></div>
+    <div class="card c-amber frag" data-frag="b"><h4>Open district table</h4><p class="small mb0">Population and households, 2022. The municipality.</p></div>
   </div>
-  <aside class="notes"><p>The case organisation is a fictional charity food bank network with 14 branches; the question is its programmes director's. Participants play the junior analyst; the data protection officer approves every extract. Say plainly that the organisation, its city and every record are synthetic, generated with a fixed seed, and that the records are treated as personal data from the first lab all the same: beneficiaries are a vulnerable group.</p></aside>
+  <aside class="notes"><p>The case organisation is a fictional charity food bank network with 14 branches; the question is its programmes director's. Read the question aloud, then ask what data would answer it. Press: the two sources the network keeps itself, the register and the branch logs, each with its owner by role. Press: the two that come from elsewhere, the donations API and the open district table. Participants play the junior analyst; the data protection officer approves every extract. Say plainly that the organisation, its city and every record are synthetic, generated with a fixed seed, and that the records are treated as personal data from the first lab all the same: beneficiaries are a vulnerable group.</p></aside>
 </section>
 
 <section class="slide" id="four-parts" data-lo="LO6">
   <div class="kicker">Before any file</div>
-  <h2>A question fixes four things, and each one removes a way to be wrong</h2>
+  <h2>A question fixes four things; each removes a way to be wrong</h2>
   <table class="t small">
     <tr><th>Part</th><th>In this question</th><th>If you leave it open</th></tr>
-    <tr><td><b>Unit</b></td><td>a household</td><td>you count handouts, and a household served twice counts twice</td></tr>
-    <tr><td><b>Population</b></td><td>active, eligible, registered before 1 July 2026</td><td>September registrations get one month and look under-served</td></tr>
-    <tr><td><b>Period</b></td><td>1 July to 30 September 2026</td><td>each branch reports its own "last quarter"</td></tr>
-    <tr><td><b>Groups</b></td><td>the district of the household</td><td>you group by branch, and a branch is not a district</td></tr>
+    <tr class="frag"><td><b>Unit</b></td><td>a household</td><td>you count handouts: a household served twice counts twice</td></tr>
+    <tr class="frag"><td><b>Population</b></td><td>active, eligible, registered before 1 July 2026</td><td>September registrations get one month and look under-served</td></tr>
+    <tr class="frag"><td><b>Period</b></td><td>1 July to 30 September 2026</td><td>each branch reports its own "last quarter"</td></tr>
+    <tr class="frag"><td><b>Groups</b></td><td>the district of the household</td><td>you group by branch, which is not a district</td></tr>
   </table>
-  <aside class="notes"><p>Step 1 of Lab 1.1. Ask the room for the unit before showing the table; many answer "a parcel" or "a handout". The population row is the one to dwell on: giving every household the same three months of exposure is a decision the analyst proposes and the director confirms, and it is written into the report.</p></aside>
+  <aside class="notes"><p>Step 1 of Lab 1.1. Before the first press ask the room for the unit; many answer "a parcel" or "a handout". Press: the unit, a household, and what goes wrong without it. Press: the population, the row to dwell on: giving every household the same three months of exposure is a decision the analyst proposes and the director confirms, and it is written into the report. Press: the period. Press: the groups, the district and not the branch.</p></aside>
 </section>
 
 <section class="slide" id="eligibility-rule" data-lo="LO5 LO6">
@@ -41,13 +58,13 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Eligible: an active household whose monthly income per member is <b>at most 1,000 SAR</b></li>
-      <li>Income 6,000 SAR with 5 members: 1,200 per member, not eligible</li>
-      <li>The same income with 7 members: 857 per member, eligible</li>
-      <li>A household with no recorded size cannot be classified at all</li>
+      <li class="frag" data-frag="b">Income 6,000 SAR with 5 members: 1,200 per member, not eligible</li>
+      <li class="frag" data-frag="b">The same income with 7 members: 857 per member, eligible</li>
+      <li class="frag" data-frag="c">A household with no recorded size cannot be classified at all</li>
     </ul>
-    <div class="card c-coral"><h4>Why this matters on Day 3</h4><p class="small mb0">Size is blank for 18% of the population: the denominator depends on a field that is often missing.</p></div>
+    <div class="card c-coral frag" data-frag="d"><h4>On Day 3</h4><p class="small mb0">Size is blank for 18% of the population: the denominator rests on a field often missing.</p></div>
   </div>
-  <aside class="notes"><p>The rule is the network's own and is fictional; do not present it as a national rule. The 18% is measured in Lab 3.1 (18.1% of the 35,665 households of the target population). The point for now: a field is "needed" when a step of the answer cannot be computed without it, even when it is personal and often missing.</p></aside>
+  <aside class="notes"><p>The rule is the network's own and is fictional; do not present it as a national rule. Press: the same income with five and with seven members, on opposite sides of the line. Press: a household with no size, which no one can classify. Press: how often that happens. The 18% is measured in Lab 3.1 (18.1% of the 35,665 households of the target population). The point for now: a field is "needed" when a step of the answer cannot be computed without it, even when it is personal and often missing.</p></aside>
 </section>
 
 <section class="slide" id="variables-first" data-lo="LO2 LO6">
@@ -64,52 +81,52 @@
 </section>
 
 <section class="slide" id="nine-fields" data-lo="LO6">
-  <div class="kicker">Lab 1.1, step 2</div>
-  <h2>The answer needs 9 of the 34 fields</h2>
+  <div class="kicker">Fields, not files</div>
+  <h2>Which of the 34 fields does the answer need?</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Role</th><th>Field</th><th>Source</th></tr>
-      <tr><td>numerator</td><td>parcels, handout_date</td><td>branch logs</td></tr>
-      <tr><td>link</td><td>household_id</td><td>logs and register</td></tr>
-      <tr><td>population</td><td>status, registered_on</td><td>register</td></tr>
-      <tr><td>eligibility</td><td>household_size, monthly_income_sar</td><td>register</td></tr>
-      <tr><td>groups</td><td>district_id</td><td>register</td></tr>
+      <tr class="frag" data-frag="a"><td>numerator</td><td>parcels, handout_date</td><td>branch logs</td></tr>
+      <tr class="frag" data-frag="a"><td>link</td><td>household_id</td><td>logs and register</td></tr>
+      <tr class="frag" data-frag="b"><td>population</td><td>status, registered_on</td><td>register</td></tr>
+      <tr class="frag" data-frag="b"><td>eligibility</td><td>household_size, monthly_income_sar</td><td>register</td></tr>
+      <tr class="frag" data-frag="b"><td>groups</td><td>district_id</td><td>register</td></tr>
     </table>
-    <div class="stack">
-      <div class="stat"><div class="big">9 of 34</div><div class="lbl">fields in the four sources that the headline needs</div></div>
-      <p class="small">Two more, from the open table, are justified by the coverage check of Session 4.</p>
+    <div class="stack frag" data-frag="c">
+      <div class="stat"><div class="big">9 of 34</div><div class="lbl">fields that the headline needs</div></div>
+      <p class="small">Two more, from the open table, are justified in Session 4.</p>
     </div>
   </div>
-  <aside class="notes"><p>The catalogue is data/docs/field_catalogue.csv: 11 register fields, 8 log fields, 8 API fields, 7 open-table fields. The donations API gives nothing to the headline; it returns on Day 4 as a cross-source check. Not every source you were given is a source you need.</p></aside>
+  <aside class="notes"><p>Step 2 of Lab 1.1. Before the first press ask how many of the 34 fields the answer needs, and for which role. Press: the numerator and the link between the two sources. Press: the population, eligibility and the groups, all from the register. Press: the count, 9 of 34. The catalogue is data/docs/field_catalogue.csv: 11 register fields, 8 log fields, 8 API fields, 7 open-table fields. The donations API gives nothing to the headline; it returns on Day 4 as a cross-source check. Not every source you were given is a source you need.</p></aside>
 </section>
 
 <section class="slide" id="not-taken" data-lo="LO6">
-  <div class="kicker">Minimisation, at the first step</div>
+  <div class="kicker">Fields left behind</div>
   <h2>What the purpose does not need is not taken</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Field</th><th>Why it stays behind</th></tr>
-      <tr><td>national_id</td><td>household_id already links the sources</td></tr>
-      <tr><td>head_name</td><td>no step of the answer uses a name</td></tr>
-      <tr><td>phone</td><td>nobody is contacted</td></tr>
-      <tr><td>collected_by</td><td>does not change a count of parcels</td></tr>
-      <tr><td>note</td><td>free text can hold anything</td></tr>
+      <tr class="frag" data-frag="a"><td>national_id</td><td>household_id already links the sources</td></tr>
+      <tr class="frag" data-frag="a"><td>head_name</td><td>no step of the answer uses a name</td></tr>
+      <tr class="frag" data-frag="a"><td>phone</td><td>nobody is contacted</td></tr>
+      <tr class="frag" data-frag="b"><td>collected_by</td><td>does not change a count of parcels</td></tr>
+      <tr class="frag" data-frag="b"><td>note</td><td>free text can hold anything</td></tr>
     </table>
-    <div class="callout tip"><b>The law, in one line.</b> The Personal Data Protection Law limits personal data to the minimum the purpose needs. Apply it before the extract is requested.</div>
+    <div class="callout recap frag" data-frag="c"><b>Recap.</b> The PDPL limits personal data to the minimum the purpose needs: <dfn data-term="data minimisation|minimisation">data minimisation</dfn>, applied before the extract is requested.</div>
   </div>
-  <aside class="notes"><p>Sources: Personal Data Protection Law, the article on the purpose and content of collection (read in the English text on sdaia.gov.sa). FN-106 covered the law; here it becomes a column list. Be honest about the labs: names and ID numbers are in the teaching extract because Day 2 teaches text repair and matching and Day 4 pseudonymisation. In the capstone repository no raw personal field is committed.</p></aside>
+  <aside class="notes"><p>Before the first press ask which of the identifying fields the answer could do without. Press: the three identifiers, each with the reason it stays behind. Press: two fields that do not change a count. Press: the law behind it, in one line. Sources: Personal Data Protection Law, the article on the purpose and content of collection (read in the English text on sdaia.gov.sa); depth on the law is in FN-106, and here it becomes a column list. Be honest about the labs: names and ID numbers are in the teaching extract because Day 2 teaches text repair and matching and Day 4 pseudonymisation. In the capstone repository no raw personal field is committed.</p></aside>
 </section>
 
 <section class="slide" id="gaps" data-lo="LO2">
-  <div class="kicker">Lab 1.1, step 4</div>
+  <div class="kicker">What no source holds</div>
   <h2>Three things the question needs are in no source</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>Households that never registered</h4><p class="small mb0">The register lists who came. Session 4 measures how many did not.</p></div>
-    <div class="card c-purple"><h4>Verified household sizes</h4><p class="small mb0">Sizes are reported by the household. An audit verified 600 of them.</p></div>
-    <div class="card c-amber"><h4>A frame for D29 and D30</h4><p class="small mb0">Two districts established after the open table was made.</p></div>
+    <div class="card c-coral frag"><h4>Households that never registered</h4><p class="small mb0">The register lists who came. Session 4 measures how many did not.</p></div>
+    <div class="card c-purple frag"><h4>Verified household sizes</h4><p class="small mb0">Sizes are reported by the household. An audit verified 600 of them.</p></div>
+    <div class="card c-amber frag"><h4>Figures for D29 and D30</h4><p class="small mb0">Two districts established after the open table was made.</p></div>
   </div>
-  <div class="callout note mt"><b>Write gaps down on Day 1.</b> A gap named before the analysis is a limit. A gap found by a reader afterwards is an error.</div>
-  <aside class="notes"><p>Each gap has its session: coverage today, measurement error in Session 4 of Day 3, and the frame again today. The list goes into variables.json and from there into the quality report.</p></aside>
+  <div class="callout note mt frag"><b>Write gaps down today.</b> Named before the analysis, a gap is a limit; found by a reader afterwards, it is an error.</div>
+  <aside class="notes"><p>Step 4 of Lab 1.1. Ask what the question needs that none of the four sources holds. Press: households that never registered. Press: verified sizes. Press: the two newest districts, which the open table does not know. Press: why the list is written today. Each gap has its session: coverage today, measurement error in Session 4 of Day 3, and the two districts again today. The list goes into variables.json and from there into the quality report.</p></aside>
 </section>
 
 <section class="slide" id="check-question" data-lo="LO6">
@@ -139,23 +156,23 @@
   <div class="kicker">How data arrive</div>
   <h2>Files, an API and a database fail in three different ways</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Files</h4><p class="small mb0">Nothing describes them: encoding, layout and units are known only to the sender. A file can come twice or not at all.</p></div>
-    <div class="card c-purple"><h4>An API</h4><p class="small mb0">Data come in pages, the service can be busy, and records change while you read. It usually states a total.</p></div>
-    <div class="card c-cyan"><h4>A database</h4><p class="small mb0">Types and keys are declared, but only the ones somebody declared. Your query decides what you see.</p></div>
+    <div class="card c-teal frag"><h4>Files</h4><p class="small mb0">Nothing describes them: only the sender knows encoding, layout and units. A file can come twice or not at all.</p></div>
+    <div class="card c-purple frag"><h4>An API</h4><p class="small mb0">Data come in pages, the service can be busy, and records change while you read. It usually states a total.</p></div>
+    <div class="card c-cyan frag"><h4>A database</h4><p class="small mb0">Types and keys are declared, but only some. Your query decides what you see.</p></div>
   </div>
-  <aside class="notes"><p>One habit covers all three: before reading a value, count what arrived against what the source says it sent. In the labs the register is an in-memory DuckDB table loaded from the extract file, and the API is a small server started on the participant's own computer or Colab runtime by G.start_api(); nothing leaves the machine. Say so, so nobody looks for a network address.</p></aside>
+  <aside class="notes"><p>Before each press ask how this kind of source can fail. Press: files. Press: an API. Press: a database. One habit covers all three: before reading a value, count what arrived against what the source says it sent. In the labs the register is an in-memory DuckDB table loaded from the extract file, and the API is a small server started on the participant's own computer or Colab runtime by G.start_api(); nothing leaves the machine. Say so, so nobody looks for a network address.</p></aside>
 </section>
 
 <section class="slide" id="text-first" data-lo="LO6">
-  <div class="kicker">Recap of FN-101, one step further</div>
+  <div class="kicker">Text before types</div>
   <h2>Load every column as text first; decide types later, in steps you can count</h2>
   <ul class="bullets">
-    <li>B01 reads as UTF-8. <b>B03 fails</b> at its first Arabic name: it is in Windows-1256</li>
-    <li>B08 opens, but begins with <code>EF BB BF</code>: a byte order mark a spreadsheet wrote</li>
-    <li>As text, nothing is lost: 14 files, <b>210,000 rows</b>, every repair still ahead and countable</li>
+    <li class="frag">B01 reads as UTF-8. <b>B03 fails</b> at its first Arabic name: it is in Windows-1256</li>
+    <li class="frag">B08 opens, but begins with <code>EF BB BF</code>, three bytes a spreadsheet wrote: a <dfn>byte order mark</dfn></li>
+    <li class="frag">As text, nothing is lost: 14 files, <b>210,000 rows</b>, every repair still ahead</li>
   </ul>
-  <div class="callout warn mt"><b>What goes wrong.</b> The mark becomes part of the first column name, and <code>log_id</code> is "not found" in one file of fourteen.</div>
-  <aside class="notes"><p>Demonstrate: G.log_bytes("B03").decode("utf-8") raises UnicodeDecodeError at byte 0xcc; G.log_bytes("B08")[:6] shows the mark. FN-101 (text, bytes and encodings) taught UTF-8, Windows-1256 and decoding errors on one file; here the encodings are spread over fourteen files and nobody says which is which. The codec utf-8-sig removes the mark. A loader that guesses types reads 03/07/2026 as March or as July without saying which: Day 2 returns to it. Sources: Python codecs documentation.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> The mark becomes part of the first column name, and <code>log_id</code> is "not found" in one file of fourteen.</div>
+  <aside class="notes"><p>Demonstrate first: G.log_bytes("B03").decode("utf-8") raises UnicodeDecodeError at byte 0xcc; G.log_bytes("B08")[:6] shows the mark. Press: B01 and B03. Press: B08 and the name of its three bytes. Press: what reading as text keeps. Press: what the mark does if nobody removes it. The opening refresher named encodings; depth is in FN-101 (text, bytes and encodings). Here the encodings are spread over fourteen files and nobody says which is which. The codec utf-8-sig removes the mark. A loader that guesses types reads 03/07/2026 as March or as July without saying which: Day 2 returns to it. Sources: Python codecs documentation.</p></aside>
 </section>
 
 <section class="slide" id="paging" data-lo="LO6">
@@ -168,33 +185,33 @@ while url:
     records += page["data"]
     total, url = page["total"], page["next"]</code></pre>
     <ul class="bullets small">
-      <li>The address of the next page comes from the answer; do not compute it</li>
-      <li>503 means "busy, ask again"; how often, and then what, is Day 2</li>
-      <li>Keep the <code>total</code> the service reports: it is its claim about itself</li>
+      <li class="frag">One page per request: <dfn data-term="paging|paged|pagination">paging</dfn>. Take the next address from the answer; never compute it</li>
+      <li class="frag">503 means "busy, ask again"; Day 2 says how often</li>
+      <li class="frag">Keep the <code>total</code> the service reports: its claim about itself</li>
     </ul>
   </div>
-  <aside class="notes"><p>The first request for page 5 answers 503 once; G.get_json waits and asks again. Keep this slide short: Day 2, Session 1 is about proving a paged extract complete, retry policies and what to do when retries run out.</p></aside>
+  <aside class="notes"><p>Read the loop with the room. Press: the name of reading page by page, and where the next address comes from. Press: the busy answer. Press: the total, which the next slide uses. The first request for page 5 answers 503 once; G.get_json waits and asks again. Keep this slide short: Day 2, Session 1 is about proving a paged extract complete, retry policies and what to do when retries run out.</p></aside>
 </section>
 
 <section class="slide" id="api-total" data-lo="LO3 LO6">
-  <div class="kicker">Measured in Lab 1.2</div>
+  <div class="kicker">Your count against theirs</div>
   <h2>The API sent 12 records more than its own total</h2>
   <div class="cols cols-2">
     <div class="stack">
       <div class="stat"><div class="big">5,137 · 5,125</div><div class="lbl">records received, and the total the API reports</div></div>
     </div>
     <ul class="bullets">
-      <li>Donations kept arriving while the 26 pages were read</li>
-      <li>Four pages begin with records the page before ended with: 12 ids arrive twice; distinct ids are exactly 5,125</li>
-      <li>The inventory records the distinct count <b>and</b> the 12 that were dropped</li>
+      <li class="frag">Donations kept arriving while the 26 pages were read</li>
+      <li class="frag">Four pages repeat the last records of the page before: 12 ids twice; distinct ids, exactly 5,125</li>
+      <li class="frag">Explaining every gap between your count and the source's is to <dfn data-term="reconcile|reconciles|reconciled|reconciliation">reconcile</dfn>: record 5,125 and the 12 dropped</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the Lab 1.2 solution run: 5,137 received, 12 ids repeated, 5,125 distinct, equal to the total. The duplicates would have added whole deliveries to four branches. The lesson is the comparison, not the cause: a count from the source that disagrees with yours is the cheapest test there is.</p></aside>
+  <aside class="notes"><p>From the Lab 1.2 solution run: 5,137 received, 12 ids repeated, 5,125 distinct, equal to the total. Before the first press ask where 12 extra records could come from. Press: records arrived during the read. Press: the repeats, and the distinct count. Press: the name for explaining the difference, and what the inventory writes. The duplicates would have added whole deliveries to four branches. The lesson is the comparison, not the cause: a count from the source that disagrees with yours is the cheapest test there is.</p></aside>
 </section>
 
 <section class="slide" id="register-sql" data-lo="LO3">
   <div class="kicker">The register, in SQL</div>
-  <h2>40,000 rows describe 39,820 households</h2>
+  <h2>How many households do 40,000 register rows describe?</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="Lab 1.2 · register_counts"><code class="language-sql">SELECT count(*),
        count(DISTINCT household_id),
@@ -202,11 +219,11 @@ while url:
        max(registered_on)
 FROM registrations;</code></pre>
     <div class="stack">
-      <div class="stat"><div class="big">180</div><div class="lbl">household ids that are in the register twice</div></div>
-      <div class="card c-coral flat"><h4>Not an error, yet</h4><p class="small mb0">A household that registers again at another branch gets a second row. It becomes an error in the first join that assumes one row per id.</p></div>
+      <div class="stat frag"><div class="big">39,820</div><div class="lbl">households: 180 ids are in the register twice</div></div>
+      <div class="card c-coral flat frag"><h4>Not an error, yet</h4><p class="small mb0">A household that registers again at another branch gets a second row: an error only for a join that assumes one row per id.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Run the query live. Registrations run from 2021-01-03 to 2026-09-28. Show three repeated ids with their two branches. The build joins 210,000 log rows to this table; ask what happens to the handouts of those 180 households if nobody looks first.</p></aside>
+  <aside class="notes"><p>Ask for a guess, then run the query live. Press: 39,820 households, so 180 ids appear twice. Press: why that is not an error yet. Registrations run from 2021-01-03 to 2026-09-28. Show three repeated ids with their two branches. The build joins 210,000 log rows to this table; ask what happens to the handouts of those 180 households if nobody looks first.</p></aside>
 </section>
 
 <section class="slide" id="inventory" data-lo="LO2 LO6">
@@ -219,8 +236,8 @@ FROM registrations;</code></pre>
     <tr><td>donations</td><td>API, 26 pages</td><td>5,125</td><td>total = 5,125</td><td>yes</td></tr>
     <tr><td>open district table</td><td>one file</td><td>28</td><td>28 districts of 2022</td><td>yes</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> A week uploaded twice and a week never uploaded both pass this table. The logs hold one of each.</div>
-  <aside class="notes"><p>The table is the output of Lab 1.2, step 4. The logs' silence about themselves is a limit that goes into their provenance record in the next session. The week uploaded twice is found by the join log of the build (380 rows at B02), the missing days in Lab 3.1 (B12, nine days of August).</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> A week uploaded twice and a week never uploaded both pass this table. The logs hold one of each.</div>
+  <aside class="notes"><p>Read the table as a reference; then ask what "unknown" can hide. Press: a doubled week and a missing week, both invisible here. The table is the output of Lab 1.2, step 4. The logs' silence about themselves is a limit that goes into their provenance record in the next session. The week uploaded twice is found by the join log of the build (380 rows at B02), the missing days in Lab 3.1 (B12, nine days of August).</p></aside>
 </section>
 
 <section class="slide" id="check-total" data-lo="LO3">
@@ -251,14 +268,14 @@ FROM registrations;</code></pre>
   <h2>Somebody will ask where a number came from, and you will not be in the room</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Which extract was this, and from which day?</li>
-      <li>Who can say what a column means?</li>
-      <li>Were we allowed to use it for this?</li>
-      <li>What is it known not to cover?</li>
+      <li class="frag" data-frag="a">Which extract was this, and from which day?</li>
+      <li class="frag" data-frag="a">Who can say what a column means?</li>
+      <li class="frag" data-frag="b">Were we allowed to use it for this?</li>
+      <li class="frag" data-frag="b">What is it known not to cover?</li>
     </ul>
-    <div class="card c-teal"><h4>A provenance record</h4><p class="small mb0">One short record per source, kept in the repository beside the code, changed in the same commit as the extract it describes.</p></div>
+    <div class="card c-teal frag" data-frag="c"><h4>Written beside the code</h4><p class="small mb0">One short record per source that answers them: its <dfn data-term="provenance record|provenance">provenance record</dfn>, changed in the same commit as the extract.</p></div>
   </div>
-  <aside class="notes"><p>Return to the answers from the opening question of the day. Provenance here is deliberately modest: a file with one record per source, not a lineage system. The idea of a short standard document that travels with a dataset is the one behind "Datasheets for Datasets". Sources: Gebru and others, Datasheets for Datasets.</p></aside>
+  <aside class="notes"><p>Return to the answers from the opening question of the day, then ask what that person will want to know. Press: which extract, and who can explain it. Press: whether we were allowed, and what it does not cover. Press: where the answers live, and their name. Provenance here is deliberately modest: a file with one record per source, not a lineage system. The idea of a short standard document that travels with a dataset is the one behind "Datasheets for Datasets". Sources: Gebru and others, Datasheets for Datasets.</p></aside>
 </section>
 
 <section class="slide" id="six-fields" data-lo="LO2">
@@ -268,13 +285,13 @@ FROM registrations;</code></pre>
     <tr><th>Field</th><th>A reviewer needs</th></tr>
     <tr><td><b>origin</b></td><td>the system, and how the extract was made</td></tr>
     <tr><td><b>owner</b></td><td>the person to ask, by role</td></tr>
-    <tr><td><b>coverage</b></td><td>which units, which period, and who is not in it</td></tr>
+    <tr><td><b><dfn>coverage</dfn></b></td><td>which units, which period, and who is not in it</td></tr>
     <tr><td><b>sharing basis</b></td><td>the consent, agreement or approval, and its purpose</td></tr>
     <tr><td><b>refresh date</b></td><td>the day your copy was taken</td></tr>
     <tr><td><b>limits</b></td><td>what the data cannot be trusted for</td></tr>
   </table>
-  <p class="small mt-s">The labs add a seventh key, the classification level of the source.</p>
-  <aside class="notes"><p>These six are the fields of outcome LO2. The test of each field is whether a stranger could act on it: "operations" is not an owner, "Branch operations lead at head office, who receives the weekly uploads" is. The reviewer checklist of Lab 1.3 checks form (a full phrase, a real date, at least two limits); a trainer checks substance.</p></aside>
+  <div class="callout recap mt-s"><b>Recap.</b> The labs add a seventh key, the source's <dfn>classification level</dfn>: Top Secret, Secret, Restricted or Public, by the harm disclosure could cause.</div>
+  <aside class="notes"><p>A reference table: no presses. Read the six fields, then the recap line; depth on the levels is in FN-106. These six are the fields of outcome LO2. The test of each field is whether a stranger could act on it: "operations" is not an owner, "Branch operations lead at head office, who receives the weekly uploads" is. The reviewer checklist of Lab 1.3 checks form (a full phrase, a real date, at least two limits); a trainer checks substance.</p></aside>
 </section>
 
 <section class="slide" id="sharing-basis" data-lo="LO2">
@@ -283,81 +300,81 @@ FROM registrations;</code></pre>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The register extract came under approval DS-2026-041, for <b>service coverage analysis, Q3 2026</b></li>
-      <li>The approval names a purpose, the people who may see the data, and that identified records go no further</li>
-      <li>A new question next year is a new request to the data protection officer</li>
+      <li class="frag">The approval names a purpose, who may see the data, and that identified records go no further</li>
+      <li class="frag">A new question next year is a new request to the data protection officer</li>
     </ul>
-    <div class="card c-purple"><h4>In the Data Sharing Policy</h4><p class="small mb0">Among its principles: sharing serves a legitimate purpose, and access is authorised on a need-to-know and least-privilege basis.</p></div>
+    <div class="card c-purple frag"><h4>In the Data Sharing Policy</h4><p class="small mb0">Among its principles: sharing serves a legitimate purpose, and access is authorised on a need-to-know and least-privilege basis.</p></div>
   </div>
-  <aside class="notes"><p>The approval number is fictional. The policy is written for government entities; the food bank network is a charity that adopts its principles as its own procedure, and the slide should be presented that way. Sources: Data Sharing Policy (National Data Management Office), the principles "Legitimate Purpose" and "Authorized Access", read in the English text.</p></aside>
+  <aside class="notes"><p>Press: what the approval names. Press: what next year's question needs, a new request. Press: the national principles behind it. The approval number is fictional. The policy is written for government entities; the food bank network is a charity that adopts its principles as its own procedure, and the slide should be presented that way. Sources: Data Sharing Policy (National Data Management Office), the principles "Legitimate Purpose" and "Authorized Access", read in the English text.</p></aside>
 </section>
 
 <section class="slide" id="classification" data-lo="LO2">
   <div class="kicker">The seventh key</div>
-  <h2>Three of the four sources are Restricted; one is Public</h2>
+  <h2>Which level does each source take?</h2>
   <table class="t small">
     <tr><th>Source</th><th>Level</th><th>Because</th></tr>
-    <tr><td>register</td><td>Restricted</td><td>personal data of beneficiaries</td></tr>
-    <tr><td>branch logs</td><td>Restricted</td><td>household ids and names of collectors</td></tr>
-    <tr><td>donations API</td><td>Restricted</td><td>internal operations, no donor names</td></tr>
-    <tr class="hl"><td>open district table</td><td>Public</td><td>published under an open licence</td></tr>
+    <tr class="frag" data-frag="a"><td>register</td><td>Restricted</td><td>personal data of beneficiaries</td></tr>
+    <tr class="frag" data-frag="a"><td>branch logs</td><td>Restricted</td><td>household ids and names of collectors</td></tr>
+    <tr class="frag" data-frag="a"><td>donations API</td><td>Restricted</td><td>internal operations, no donor names</td></tr>
+    <tr class="hl frag" data-frag="b"><td>open district table</td><td>Public</td><td>published for anyone to reuse</td></tr>
   </table>
-  <p class="small mt-s">The national policy has four levels: Top Secret, Secret, Restricted and Public. Anything joined to a Restricted source is at least Restricted.</p>
-  <aside class="notes"><p>FN-106 taught the levels; this is the recap. The last sentence is the practical one: the joined table that carries a district name from the public table is not public. Day 4 returns to which outputs may leave the analysis environment. Sources: Data Classification Policy (National Data Management Office).</p></aside>
+  <p class="small mt-s frag" data-frag="c">Anything joined to a Restricted source is at least Restricted.</p>
+  <aside class="notes"><p>Ask the room for each source's level before the first press. Press: the three internal sources, Restricted. Press: the open table, Public. Press: the rule for a joined table. The last sentence is the practical one: the joined table that carries a district name from the public table is not public. Day 4 returns to which outputs may leave the analysis environment. Sources: Data Classification Policy (National Data Management Office).</p></aside>
 </section>
 
 <section class="slide" id="three-dates" data-lo="LO2">
   <div class="kicker">Open data has provenance too</div>
   <h2>The open table has three dates, and only one is the refresh date</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>2022</h4><p class="small mb0">The year the rows describe. It belongs in <b>coverage</b>.</p></div>
-    <div class="card c-purple"><h4>15 March 2023</h4><p class="small mb0">The day it was published. It identifies the release, in <b>origin</b>.</p></div>
-    <div class="card c-teal"><h4>2 October 2026</h4><p class="small mb0">The day our copy was downloaded: the <b>refresh date</b>.</p></div>
+    <div class="card c-coral frag"><h4>2022</h4><p class="small mb0">The year the rows describe. It belongs in <b>coverage</b>.</p></div>
+    <div class="card c-purple frag"><h4>15 March 2023</h4><p class="small mb0">The day it was published. It identifies the release, in <b>origin</b>.</p></div>
+    <div class="card c-teal frag"><h4>2 October 2026</h4><p class="small mb0">The day our copy was downloaded: the <b>refresh date</b>.</p></div>
   </div>
-  <div class="callout tip mt"><b>And the gap between them is a limit.</b> A table about 2022 used in 2026 describes a city that has since grown, unevenly.</div>
-  <aside class="notes"><p>The publisher, the open data portal of the city municipality, is fictional. A licence that allows free reuse with attribution is its sharing basis. The Open Data Policy lists licensing and being up to date among its principles; a user of open data still has to record which release was used. Sources: Open Data Policy (National Data Management Office).</p></aside>
+  <div class="callout tip mt frag"><b>The gap is a limit.</b> A table about 2022 used in 2026 describes a city that has grown since, unevenly.</div>
+  <aside class="notes"><p>Ask which date is the refresh date before the presses. Press: the year described. Press: the publication date. Press: the download date, the refresh date. Press: the gap between them as a limit. The publisher, the open data portal of the city municipality, is fictional. A licence that allows free reuse with attribution is its sharing basis. The Open Data Policy lists licensing and being up to date among its principles; a user of open data still has to record which release was used. Sources: Open Data Policy (National Data Management Office).</p></aside>
 </section>
 
 <section class="slide" id="licence" data-lo="LO2">
-  <div class="kicker">Open is a licence, and a licence has conditions</div>
+  <div class="kicker">Data from outside</div>
   <h2>Record the licence of external data, and meet its conditions</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Record</th><th>For the open district table</th></tr>
-      <tr><td>licence and version</td><td>open licence with attribution, as stated on the portal</td></tr>
+      <tr><td>licence and version</td><td>an <dfn data-term="open licence|open licences">open licence</dfn>: anyone may reuse it, with attribution</td></tr>
       <tr><td>attribution text</td><td>publisher, title, release</td></tr>
       <tr><td>conditions</td><td>say that values were changed; no endorsement implied</td></tr>
     </table>
     <ul class="bullets small">
-      <li>A table found online with no licence is not open: the publisher keeps its rights</li>
-      <li>Share-alike or non-commercial terms travel with every derived table</li>
-      <li>A licence covers the data; it does not make personal data in it free to use</li>
+      <li class="frag">A table found online with no licence is not open: the publisher keeps its rights</li>
+      <li class="frag">Share-alike or non-commercial terms travel with every derived table</li>
+      <li class="frag">A licence does not make personal data in the table free to use</li>
     </ul>
   </div>
-  <aside class="notes"><p>The licence is the sharing basis of an open source, so it belongs in that field of the record, with its version. A Creative Commons Attribution 4.0 licence, for example, asks for credit, a link to the licence and an indication of changes. The coverage table of Session 4 changes the open table (it joins and recomputes), so the report says so. Sources: Open Data Policy (National Data Management Office); Creative Commons, Attribution 4.0 legal code.</p></aside>
+  <aside class="notes"><p>Read the record for the open table first. Then ask what changes for a table found online with no licence. Press: no licence, no permission. Press: terms that travel with derived tables. Press: a licence and personal data. The licence is the sharing basis of an open source, so it belongs in that field of the record, with its version. A Creative Commons Attribution 4.0 licence, for example, asks for credit, a link to the licence and an indication of changes. The coverage table of Session 4 changes the open table (it joins and recomputes), so the report says so. Sources: Open Data Policy (National Data Management Office); Creative Commons, Attribution 4.0 legal code.</p></aside>
 </section>
 
 <section class="slide" id="lawful-basis" data-lo="LO2">
-  <div class="kicker">Applying FN-106 to an outside source</div>
-  <h2>Personal data from another organisation needs a lawful basis of its own</h2>
+  <div class="kicker">Personal data from outside</div>
+  <h2>May the network take a partner's list of households?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A partner charity offers its list of 2,100 households, with phones, to find households missing from the register</li>
-      <li>The register's approval does not cover it: another source, another purpose</li>
-      <li>The law lists the cases in which personal data may come from someone other than the person</li>
+      <li>A partner charity offers 2,100 households, with phones, to find unregistered ones</li>
+      <li class="frag">The register's approval does not cover it: another source, another purpose</li>
+      <li class="frag">The law lists when personal data may come from someone other than the person; the case that applies is the <dfn data-term="lawful basis|legal basis">lawful basis</dfn></li>
     </ul>
-    <div class="card c-purple"><h4>Before the file arrives</h4><p class="small mb0">The basis and who confirmed it · a sharing agreement · the purpose · the fields, no more · retention.</p></div>
+    <div class="card c-purple frag"><h4>Before the file arrives</h4><p class="small mb0">The basis and who confirmed it · a sharing agreement · the purpose · the fields, no more · retention.</p></div>
   </div>
-  <aside class="notes"><p>FN-106 taught the Personal Data Protection Law; this is its use on an incoming source. The data protection officer decides the basis, not the analyst; the analyst's job is to ask before the file arrives and to record the answer in the sharing-basis field. "It was public" or "they sent it" is not a basis. The partner, too, needs a basis to disclose the list. Sources: Personal Data Protection Law and its Implementing Regulation (SDAIA).</p></aside>
+  <aside class="notes"><p>Ask whether the register's approval covers the list. Press: it does not. Press: what the law asks for instead, and its name. Press: what to settle before the file arrives. The opening refresher named the law; depth is in FN-106, and here it is applied to an incoming source. The data protection officer decides the basis, not the analyst; the analyst's job is to ask before the file arrives and to record the answer in the sharing-basis field. "It was public" or "they sent it" is not a basis. The partner, too, needs a basis to disclose the list. Sources: Personal Data Protection Law and its Implementing Regulation (SDAIA).</p></aside>
 </section>
 
 <section class="slide" id="weak-record" data-lo="LO2">
-  <div class="kicker">Lab 1.3, step 3</div>
+  <div class="kicker">Testing a record</div>
   <h2>A record written in a hurry fails eight checks</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>The draft</h4><p class="small mb0">origin: "files" · owner: "operations" · coverage: "this year" · sharing basis: "internal" · refresh date: "October" · limits: "messy" · classification: "Internal"</p></div>
-    <div class="card c-teal"><h4>Repaired from the source note</h4><p class="small mb0">One row per handout, 1 January to 30 September 2026, all 14 branches. Copy of 2026-10-03. Four limits, among them: a week can be uploaded twice or be missing, and no file says so.</p></div>
+    <div class="card c-teal frag"><h4>Repaired from the source note</h4><p class="small mb0">One row per handout, 1 January to 30 September 2026, all 14 branches. Copy of 2026-10-03. Four limits, among them: a week can be uploaded twice or be missing, and no file says so.</p></div>
   </div>
-  <aside class="notes"><p>"Internal" is not one of the four levels, and "this year" will be false in January. G.review_provenance returns the eight complaints: four fields that are not a full phrase, a coverage with no year, a refresh date that is not a date, fewer than two limits, a level that does not exist. The checklist cannot tell whether a limit is true; that is why the lab makes participants repair the record from the note and not from imagination.</p></aside>
+  <aside class="notes"><p>Step 3 of Lab 1.3. Read the draft aloud and ask which fields a stranger could act on. Press: the same record repaired from the source note. "Internal" is not one of the four levels, and "this year" will be false in January. G.review_provenance returns the eight complaints: four fields that are not a full phrase, a coverage with no year, a refresh date that is not a date, fewer than two limits, a level that does not exist. The checklist cannot tell whether a limit is true; that is why the lab makes participants repair the record from the note and not from imagination.</p></aside>
 </section>
 
 <section class="slide" id="check-provenance" data-lo="LO2">
@@ -388,27 +405,27 @@ FROM registrations;</code></pre>
   <h2>The question is about households in need; the register lists households that came</h2>
   <div class="flow">
     <div class="step c-coral"><b>In need</b>every low-income household of the city. Nobody has this list.</div>
-    <div class="arrow">→</div><div class="step c-purple"><b>The frame</b>a 2022 survey estimate of low-income households, by district</div>
-    <div class="arrow">→</div><div class="step c-teal"><b>The register</b>households that registered, by district</div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-purple frag" data-frag="b"><b>The <dfn data-term="sampling frame|frame">frame</dfn></b>the best count a study can reach: a 2022 survey estimate, by district</div>
+    <div class="arrow frag" data-frag="c">→</div><div class="step c-teal frag" data-frag="c"><b>The register</b>households that registered, by district</div>
   </div>
-  <div class="callout note mt"><b>Coverage</b> is the register divided by the frame. It says how much of the population of interest the data can speak for.</div>
-  <aside class="notes"><p>A sampling frame is the list a study can reach; the gap between the frame and the population is coverage error. Here even the frame is an estimate. The headline will describe eligible registered households; this session measures how far that is from households in need, district by district.</p></aside>
+  <div class="callout note mt frag" data-frag="d"><b>Coverage</b> is the register divided by the frame: how much of the population of interest the data can speak for.</div>
+  <aside class="notes"><p>Read the first box: nobody has the list of households in need. Press: the frame, the nearest thing to a list of households in need; the full name is sampling frame. Press: the register. Press: coverage as a ratio of the two. The gap between the frame and the population is coverage error. Here even the frame is an estimate. The headline will describe eligible registered households; this session measures how far that is from households in need, district by district.</p></aside>
 </section>
 
 <section class="slide" id="outer-join" data-lo="LO3">
-  <div class="kicker">Lab 1.4, step 2</div>
+  <div class="kicker">Joining an outside list</div>
   <h2>A join against an outside list has three outcomes; an inner join shows one</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>In both · 28</h4><p class="small mb0">Districts with a registered count and a frame.</p></div>
-    <div class="card c-coral"><h4>Register only · 2</h4><p class="small mb0">D29 and D30: 2,523 registered households, no row in the frame.</p></div>
-    <div class="card c-purple"><h4>Frame only · 0</h4><p class="small mb0">No district of the frame is without registrations.</p></div>
+    <div class="card c-teal frag"><h4>In both · 28</h4><p class="small mb0">Districts with a registered count and a frame.</p></div>
+    <div class="card c-coral frag"><h4>Register only · 2</h4><p class="small mb0">D29 and D30: 2,523 registered households, no row in the frame.</p></div>
+    <div class="card c-purple frag"><h4>Frame only · 0</h4><p class="small mb0">No district of the frame is without registrations.</p></div>
   </div>
-  <p class="small mt">With an inner join the table has 28 tidy rows, and 2,523 households leave the analysis without a message.</p>
-  <aside class="notes"><p>From the Lab 1.4 run: 37,333 active registered households in 30 districts; D29 has 1,039 and D30 has 1,484. The lab uses a full outer join with an indicator column and validate="one_to_one". Tomorrow's rule, "no row silently lost", starts here: the rows that do not match are the finding.</p></aside>
+  <p class="small mt frag">With an inner join the table has 28 tidy rows, and 2,523 households leave the analysis without a message.</p>
+  <aside class="notes"><p>Step 2 of Lab 1.4. Ask what can happen to a district when the register meets the frame. Press: in both. Press: register only, the two new districts. Press: frame only, none. Press: what an inner join would have shown. From the Lab 1.4 run: 37,333 active registered households in 30 districts; D29 has 1,039 and D30 has 1,484. The lab uses a full outer join with an indicator column and validate="one_to_one". Tomorrow's rule, "no row silently lost", starts here: the rows that do not match are the finding.</p></aside>
 </section>
 
 <section class="slide" id="coverage-numbers" data-lo="LO1">
-  <div class="kicker">Measured in Lab 1.4</div>
+  <div class="kicker">Coverage by district</div>
   <h2>In four districts the register reaches about a third of the households in need</h2>
   <div class="bars">
     <div class="row"><span>District D07</span><div class="bar c-coral" style="--w:31%"></div><span class="val">0.31</span></div>
@@ -423,17 +440,17 @@ FROM registrations;</code></pre>
 
 <section class="slide" id="over-100" data-lo="LO1 LO2">
   <div class="kicker">A ratio above 1</div>
-  <h2>Coverage of 118% says the frame is old, not that the register is wrong</h2>
+  <h2>What does a coverage of 118% say about D03?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>D03: 1,113 registered households against an estimate of 940</li>
-      <li>The frame describes 2022; the district has grown since</li>
-      <li>The estimate is from a survey, with no published margin of error</li>
-      <li>"Low income" in the survey is not the eligibility rule of the network</li>
+      <li class="frag">The frame describes 2022; the district has grown since</li>
+      <li class="frag" data-frag="c">A survey estimate, with no published margin of error</li>
+      <li class="frag" data-frag="c">The survey's "low income" is not the network's eligibility rule</li>
     </ul>
-    <div class="callout warn"><b>What goes wrong.</b> Reading the ratio as a fact about the register: "178 fabricated households". The denominator is the uncertain part.</div>
+    <div class="callout warn frag"><b>What goes wrong.</b> Reading the ratio as a fact about the register: "178 fabricated households". The denominator is the uncertain part.</div>
   </div>
-  <aside class="notes"><p>All three limits were written into the provenance record of the open table in Lab 1.3. Coverage ratios are approximate in every district, not only in the one where the approximation happens to show. Report them to one decimal less than you computed.</p></aside>
+  <aside class="notes"><p>Ask what 118% means before the first press: fabricated households, or something else? Press: the frame is old. Press: the frame is a survey estimate, and its "low income" is not our rule. Press: the misreading to avoid; the denominator is the uncertain part. All three limits were written into the provenance record of the open table in Lab 1.3. Coverage ratios are approximate in every district, not only in the one where the approximation happens to show. Report them to one decimal less than you computed.</p></aside>
 </section>
 
 <section class="slide" id="missing-units" data-lo="LO1">
@@ -442,25 +459,25 @@ FROM registrations;</code></pre>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Missing <b>values</b>: the household is there, a field is blank (Day 3)</li>
-      <li>Missing <b>units</b>: the household is not in the data at all</li>
-      <li>Households far from a branch register less; they are also the ones served least</li>
-      <li>The headline is therefore too kind to exactly the districts it is meant to find</li>
+      <li class="frag">Missing <b>units</b>: the household is not in the data at all</li>
+      <li class="frag">Households far from a branch register less; they are also the ones served least</li>
+      <li class="frag">So the headline is too kind to exactly the districts it should find</li>
     </ul>
-    <div class="card c-coral"><h4>No repair, only a report</h4><p class="small mb0">No imputation of a field brings back a household that was never listed. The coverage table goes beside the headline.</p></div>
+    <div class="card c-coral frag"><h4>No repair, only a report</h4><p class="small mb0">No value filled into a field brings back a household that was never listed. The coverage table goes beside the headline.</p></div>
   </div>
-  <aside class="notes"><p>This is the first of the scenarios of LO1: the mechanism (absence related to the outcome itself) and the direction of bias (the figure for under-covered districts is too high as a description of households in need). Day 3 gives the vocabulary; today participants meet the thing itself.</p></aside>
+  <aside class="notes"><p>Press: missing units, against the missing values of Day 3. Press: who is missing, and whether that is chance. Before the next press ask which way the headline leans. Press: too kind where it matters most. Press: what can be done, a report and no repair. This is the first of the scenarios of LO1: the mechanism (absence related to the outcome itself) and the direction of bias (the figure for under-covered districts is too high as a description of households in need). Day 3 gives the vocabulary; today participants meet the thing itself.</p></aside>
 </section>
 
 <section class="slide" id="coverage-note" data-lo="LO2">
-  <div class="kicker">Lab 1.4, step 4</div>
+  <div class="kicker">The coverage note</div>
   <h2>Three sentences go under the headline</h2>
   <ul class="bullets">
-    <li>The figure describes registered households only; in D07, D15, D22 and D26 fewer than half of the estimated low-income households are registered</li>
-    <li>For D29 and D30 the share of households in need that are registered is unknown: the frame has no row</li>
-    <li>The frame is a 2022 survey estimate; coverage ratios are approximate</li>
+    <li class="frag">The figure describes registered households only; in D07, D15, D22 and D26 fewer than half of the estimated low-income households are registered</li>
+    <li class="frag">For D29 and D30 the share of households in need that are registered is unknown: the frame has no row</li>
+    <li class="frag">The frame is a 2022 survey estimate; coverage ratios are approximate</li>
   </ul>
-  <div class="callout warn mt"><b>And two that must not.</b> "Low coverage means low need." "Coverage above 100% shows fabricated households."</div>
-  <aside class="notes"><p>The catalog entry asks that coverage gaps do not hide under-served districts: this note is how. It is written once, on Day 1, and reused in the quality report of Lab 4.4.</p></aside>
+  <div class="callout warn mt frag"><b>And two that must not.</b> "Low coverage means low need." "Coverage above 100% shows fabricated households."</div>
+  <aside class="notes"><p>Step 4 of Lab 1.4. Ask the room to draft the first sentence before the presses. Press, three times: the sentence for the four low districts, for the two without a frame, and for the frame itself. Press: the two sentences that must not appear. The catalog entry asks that coverage gaps do not hide under-served districts: this note is how. It is written once, on Day 1, and reused in the quality report of Lab 4.4.</p></aside>
 </section>
 
 <section class="slide" id="check-coverage" data-lo="LO1">
@@ -488,21 +505,21 @@ FROM registrations;</code></pre>
   <div class="kicker">Day 1 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>The question chooses the fields</h4><p class="small mb0">Unit, population, period, groups. Nine fields of 34; five identifying fields stay behind.</p></div>
-    <div class="card c-purple"><h4>Count before you read</h4><p class="small mb0">What arrived against what the source says: 5,125 of 5,125, 40,000 rows for 39,820 households, and logs that say nothing.</p></div>
-    <div class="card c-coral"><h4>Write down what a source cannot do</h4><p class="small mb0">Six fields per source, and a coverage table that keeps four districts from looking well served.</p></div>
+    <div class="card c-teal frag"><h4>The question chooses the fields</h4><p class="small mb0">Unit, population, period, groups. Nine fields of 34; five identifying fields stay behind.</p></div>
+    <div class="card c-purple frag"><h4>Count before you read</h4><p class="small mb0">What arrived against what the source says: 5,125 of 5,125, 40,000 rows for 39,820 households, and logs that say nothing.</p></div>
+    <div class="card c-coral frag"><h4>Write down what a source cannot do</h4><p class="small mb0">Six fields per source, and a coverage table that keeps four districts from looking well served.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant for the limit they would have missed. Collect provenance.json from two volunteers and read one field of each aloud: is it something a stranger could act on?</p></aside>
+  <aside class="notes"><p>Before each press ask the room for the idea of one session. Press: the question and the fields. Press: counting. Press: provenance and coverage. Ask each participant for the limit they would have missed. Collect provenance.json from two volunteers and read one field of each aloud: is it something a stranger could act on?</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Day 2">
   <div class="kicker">Next · Day 2</div>
   <h2>Extract, parse and reconcile: every row counted</h2>
   <ul class="bullets">
-    <li>An API that caps, throttles and fails: a complete extract or a loud failure</li>
-    <li>1,300 intake forms with quoted commas, three ways of writing money and leading zeros</li>
-    <li>300 walk-in records with no key at all</li>
-    <li>Three sources that disagree about the same households</li>
+    <li class="frag">An API that caps, throttles and fails: a complete extract or a loud failure</li>
+    <li class="frag">1,300 intake forms with quoted commas, three ways of writing money and leading zeros</li>
+    <li class="frag">300 walk-in records with no key at all</li>
+    <li class="frag">Three sources that disagree about the same households</li>
   </ul>
-  <aside class="notes"><p>Nothing to prepare. Tomorrow's labs each start from the raw files, not from today's outputs. Remind participants that the first attempt at the retry function, the parser and the survivorship rules is AI-off.</p></aside>
+  <aside class="notes"><p>One press per session of Day 2: the API, the forms, the walk-ins, the three sources. Nothing to prepare. Tomorrow's labs each start from the raw files, not from today's outputs. Remind participants that the first attempt at the retry function, the parser and the survivorship rules is AI-off.</p></aside>
 </section>
