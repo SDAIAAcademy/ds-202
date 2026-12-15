@@ -45,7 +45,7 @@
       <li>The same income with 7 members: 857 per member, eligible</li>
       <li>A household with no recorded size cannot be classified at all</li>
     </ul>
-    <div class="card c-coral"><h4>Why this matters on Day 3</h4><p class="small mb0">Household size is blank for 18% of the population of the question. The denominator of the headline depends on a field that is often missing.</p></div>
+    <div class="card c-coral"><h4>Why this matters on Day 3</h4><p class="small mb0">Size is blank for 18% of the population: the denominator depends on a field that is often missing.</p></div>
   </div>
   <aside class="notes"><p>The rule is the network's own and is fictional; do not present it as a national rule. The 18% is measured in Lab 3.1 (18.1% of the 35,665 households of the target population). The point for now: a field is "needed" when a step of the answer cannot be computed without it, even when it is personal and often missing.</p></aside>
 </section>
@@ -59,7 +59,7 @@
     <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Fields</b>one source field for each variable</div>
     <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>4 · Files</b>request only those fields</div>
   </div>
-  <div class="callout warn mt frag"><b>What goes wrong.</b> Starting from the files: every column looks useful, all of them are taken, and the question is bent to fit what happened to be there.</div>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Starting from the files: every column looks useful, all are taken, and the question bends to fit them.</div>
   <aside class="notes"><p>Press once per step. For step 2 ask which variables make the numerator (parcels, the date that puts them in the quarter), which decide the denominator (status, registration date, size, income) and which link the two sources (the household id on both sides).</p></aside>
 </section>
 
@@ -95,7 +95,7 @@
       <tr><td>collected_by</td><td>does not change a count of parcels</td></tr>
       <tr><td>note</td><td>free text can hold anything</td></tr>
     </table>
-    <div class="callout tip"><b>The law, in one line.</b> The Personal Data Protection Law limits the content of personal data to the minimum necessary for the purpose. The cheapest moment to apply it is before the extract is requested.</div>
+    <div class="callout tip"><b>The law, in one line.</b> The Personal Data Protection Law limits personal data to the minimum the purpose needs. Apply it before the extract is requested.</div>
   </div>
   <aside class="notes"><p>Sources: Personal Data Protection Law, the article on the purpose and content of collection (read in the English text on sdaia.gov.sa). FN-106 covered the law; here it becomes a column list. Be honest about the labs: names and ID numbers are in the teaching extract because Day 2 teaches text repair and matching and Day 4 pseudonymisation. In the capstone repository no raw personal field is committed.</p></aside>
 </section>
@@ -116,7 +116,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which field do you ask for?</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">The registration supervisor offers to add any register field to your extract. The headline is parcels per eligible household per month, by district. Which one do you ask her to include?</p>
+    <p class="lead">The registration supervisor offers any register field for your extract. The headline is parcels per eligible household per month, by district. Which field do you ask for?</p>
     <div class="opts">
       <div class="opt" data-ok>household_size, because eligibility is income per member</div>
       <div class="opt" data-why="Takes an identifier as a safer link, when household_id already joins the sources and the question names nobody">national_id, to be sure of linking the right household</div>
@@ -139,7 +139,7 @@
   <div class="kicker">How data arrive</div>
   <h2>Files, an API and a database fail in three different ways</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Files</h4><p class="small mb0">Nothing describes them. Encoding, date layout and units are in nobody's head but the sender's. A file can come twice or not at all.</p></div>
+    <div class="card c-teal"><h4>Files</h4><p class="small mb0">Nothing describes them: encoding, layout and units are known only to the sender. A file can come twice or not at all.</p></div>
     <div class="card c-purple"><h4>An API</h4><p class="small mb0">Data come in pages, the service can be busy, and records change while you read. It usually states a total.</p></div>
     <div class="card c-cyan"><h4>A database</h4><p class="small mb0">Types and keys are declared, but only the ones somebody declared. Your query decides what you see.</p></div>
   </div>
@@ -151,7 +151,7 @@
   <h2>Load every column as text first; decide types later, in steps you can count</h2>
   <ul class="bullets">
     <li>B01 reads as UTF-8. <b>B03 fails</b> at its first Arabic name: it is in Windows-1256</li>
-    <li>B08 opens, but begins with three extra bytes, <code>EF BB BF</code>: a byte order mark that a spreadsheet wrote</li>
+    <li>B08 opens, but begins with <code>EF BB BF</code>: a byte order mark a spreadsheet wrote</li>
     <li>As text, nothing is lost: 14 files, <b>210,000 rows</b>, every repair still ahead and countable</li>
   </ul>
   <div class="callout warn mt"><b>What goes wrong.</b> The mark becomes part of the first column name, and <code>log_id</code> is "not found" in one file of fourteen.</div>
@@ -169,11 +169,11 @@ while url:
     total, url = page["total"], page["next"]</code></pre>
     <ul class="bullets small">
       <li>The address of the next page comes from the answer; do not compute it</li>
-      <li>503 means "busy, ask again"; how often, and then what, follows the paging proof</li>
+      <li>503 means "busy, ask again"; how often, and then what, is Day 2</li>
       <li>Keep the <code>total</code> the service reports: it is its claim about itself</li>
     </ul>
   </div>
-  <aside class="notes"><p>The first request for page 5 answers 503 once; G.get_json waits and asks again. Keep this slide short: the retry policy has its own slide after the paging proof.</p></aside>
+  <aside class="notes"><p>The first request for page 5 answers 503 once; G.get_json waits and asks again. Keep this slide short: Day 2, Session 1 is about proving a paged extract complete, retry policies and what to do when retries run out.</p></aside>
 </section>
 
 <section class="slide" id="api-total" data-lo="LO3 LO6">
@@ -192,69 +192,6 @@ while url:
   <aside class="notes"><p>From the Lab 1.2 solution run: 5,137 received, 12 ids repeated, 5,125 distinct, equal to the total. The duplicates would have added whole deliveries to four branches. The lesson is the comparison, not the cause: a count from the source that disagrees with yours is the cheapest test there is.</p></aside>
 </section>
 
-<section class="slide" id="cursor-proof" data-lo="LO3 LO6">
-  <div class="kicker">Proving the end</div>
-  <h2>A page number shifts while records arrive; a cursor does not, and four checks prove you read it all</h2>
-  <div class="cols cols-2">
-    <div class="stack">
-      <div class="card c-coral"><h4>Page numbers</h4><p class="small mb0">"Rows 401 to 600" of a table that grows. A new record shifts the rows after it: rows repeat across pages, or are skipped.</p></div>
-      <div class="card c-teal"><h4>A cursor</h4><p class="small mb0">The answer says "continue after this record". New arrivals do not move what is left to read.</p></div>
-    </div>
-    <ol class="bullets small">
-      <li><b>Chain:</b> every request sent the cursor the answer before returned</li>
-      <li><b>End:</b> the last answer's next cursor is null</li>
-      <li><b>Keys:</b> no id twice, or the repeats counted and dropped</li>
-      <li><b>Count:</b> distinct ids equal the total the source states, or a count from a second route</li>
-    </ol>
-  </div>
-  <aside class="notes"><p>About two minutes. The donations API of the lab pages by number on a live source, and its 12 repeats are the kind of fault page numbers allow. The four checks are what "complete" means for any paged source, whatever the paging style. When a source states no total, the fourth check needs another route: a count endpoint, a daily summary from the owner, or yesterday's count plus today's arrivals. Without one, the inventory says "complete as far as the chain shows" and no more.</p></aside>
-</section>
-
-<section class="slide" id="paging-log" data-lo="LO3 LO6">
-  <div class="kicker">Read the log, then decide</div>
-  <h2>The stock-movements API reports 2,346 records: was the retrieval complete?</h2>
-  <table class="t small">
-    <tr><th>Request</th><th>Cursor sent</th><th>Records (ids)</th><th>Next cursor</th></tr>
-    <tr><td>1</td><td>none</td><td>500 (1 to 500)</td><td>c1</td></tr>
-    <tr><td>2</td><td>c1</td><td>500 (501 to 1,000)</td><td>c2</td></tr>
-    <tr><td>3</td><td>c2</td><td>500 (1,001 to 1,500)</td><td>c3</td></tr>
-    <tr class="hl"><td>4</td><td>c4</td><td>346 (2,001 to 2,346)</td><td>null</td></tr>
-  </table>
-  <div class="callout warn mt frag"><b>No.</b> The end check passes and the keys are unique, but request 4 sent <code>c4</code> where the answer before returned <code>c3</code>. Ids 1,501 to 2,000 were never asked for: 1,846 received of 2,346.</div>
-  <aside class="notes"><p>A parallel example, not the donations API of the lab: a warehouse stock-movements API of the network, read with cursors. Give the room a minute with the four checks before the reveal. The cause: request 4 timed out after the service had answered for <code>c3</code>; the client kept the next cursor of that answer, <code>c4</code>, and dropped its records. The next slide is about retries. Figures from labs/_tools/practice_figures.py (cursor_paging).</p></aside>
-</section>
-
-<section class="slide" id="retry-backoff" data-lo="LO6">
-  <div class="kicker">When the source is busy</div>
-  <h2>Retry only what may pass next time, wait longer each time, and stop at a limit</h2>
-  <div class="cols cols-2">
-    <table class="t small">
-      <tr><th>Attempt</th><th>Answer</th><th>Wait before the next</th></tr>
-      <tr><td>1</td><td>503 busy</td><td>1 s</td></tr>
-      <tr><td>2</td><td>503 busy</td><td>2 s</td></tr>
-      <tr><td>3</td><td>timeout</td><td>4 s</td></tr>
-      <tr><td>4</td><td>429 too many</td><td>8 s, the cap</td></tr>
-      <tr class="hl"><td>5</td><td>503 busy</td><td>none: give up</td></tr>
-    </table>
-    <ul class="bullets small">
-      <li><b>Retry:</b> 503, 429 and timeouts. <b>Never:</b> 400, 401, 404; asking again gives the same answer</li>
-      <li>The wait doubles up to a cap, with a little random jitter so many clients do not retry in step</li>
-      <li>Five attempts and 15 seconds of waiting, then the run stops</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>The nightly ingestion of the stock-movements API on one night; the policy is base 1 second, factor 2, cap 8 seconds, five attempts (labs/_tools/practice_figures.py, retry_log). When a 429 answer carries a Retry-After header, wait at least that long. The helper of Lab 1.2 waits less, because its server is on the participant's own machine; its stretch asks participants to write this policy themselves.</p></aside>
-</section>
-
-<section class="slide" id="retry-alert" data-lo="LO6">
-  <div class="kicker">When retries run out</div>
-  <h2>A failed ingestion stops the build and tells a person; it never continues with what it has</h2>
-  <div class="cols cols-2">
-    <div class="card c-coral"><h4>What goes wrong</h4><p class="small mb0">The loop catches the last error, logs "warning" and moves on. The build finishes green with a page missing, and the paging log that would show it is what nobody reads.</p></div>
-    <div class="card c-teal"><h4>The alert</h4><p class="small mb0">Source, request and cursor, attempts and the last answer, the time of the last good extract, and the owner to call, by role. The build keeps yesterday's extract and says so.</p></div>
-  </div>
-  <aside class="notes"><p>The decision is binary: either the extract is complete by the four checks, or the run fails loudly. A partial extract labelled as complete is the worst outcome, because every later count reconciles against the wrong number. An alert goes to a person who can act, by role, and is written to a file the run keeps, so the next run can see that the last one failed.</p></aside>
-</section>
-
 <section class="slide" id="register-sql" data-lo="LO3">
   <div class="kicker">The register, in SQL</div>
   <h2>40,000 rows describe 39,820 households</h2>
@@ -269,7 +206,7 @@ FROM registrations;</code></pre>
       <div class="card c-coral flat"><h4>Not an error, yet</h4><p class="small mb0">A household that registers again at another branch gets a second row. It becomes an error in the first join that assumes one row per id.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Run the query live. Registrations run from 2021-01-03 to 2026-09-28. Show three repeated ids with their two branches. Tomorrow's Lab 2.2 joins 210,000 log rows to this table; ask what happens to the handouts of those 180 households if nobody looks first.</p></aside>
+  <aside class="notes"><p>Run the query live. Registrations run from 2021-01-03 to 2026-09-28. Show three repeated ids with their two branches. The build joins 210,000 log rows to this table; ask what happens to the handouts of those 180 households if nobody looks first.</p></aside>
 </section>
 
 <section class="slide" id="inventory" data-lo="LO2 LO6">
@@ -283,7 +220,7 @@ FROM registrations;</code></pre>
     <tr><td>open district table</td><td>one file</td><td>28</td><td>28 districts of 2022</td><td>yes</td></tr>
   </table>
   <div class="callout warn mt"><b>What goes wrong.</b> A week uploaded twice and a week never uploaded both pass this table. The logs hold one of each.</div>
-  <aside class="notes"><p>The table is the output of Lab 1.2, step 4. The logs' silence about themselves is a limit that goes into their provenance record in the next session. The week uploaded twice is found in Lab 2.2 (380 rows at B02), the missing days in Lab 3.1 (B12, nine days of August).</p></aside>
+  <aside class="notes"><p>The table is the output of Lab 1.2, step 4. The logs' silence about themselves is a limit that goes into their provenance record in the next session. The week uploaded twice is found by the join log of the build (380 rows at B02), the missing days in Lab 3.1 (B12, nine days of August).</p></aside>
 </section>
 
 <section class="slide" id="check-total" data-lo="LO3">
@@ -380,6 +317,39 @@ FROM registrations;</code></pre>
   <aside class="notes"><p>The publisher, the "Open Data Portal of Madinat Al-Sidr Municipality", is fictional. A licence that allows free reuse with attribution is its sharing basis. The Open Data Policy lists licensing and being up to date among its principles; a user of open data still has to record which release was used. Sources: Open Data Policy (National Data Management Office).</p></aside>
 </section>
 
+<section class="slide" id="licence" data-lo="LO2">
+  <div class="kicker">Open is a licence, and a licence has conditions</div>
+  <h2>Record the licence of external data, and meet its conditions</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Record</th><th>For the open district table</th></tr>
+      <tr><td>licence and version</td><td>open licence with attribution, as stated on the portal</td></tr>
+      <tr><td>attribution text</td><td>publisher, title, release</td></tr>
+      <tr><td>conditions</td><td>say that values were changed; no endorsement implied</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>A table found online with no licence is not open: the publisher keeps its rights</li>
+      <li>Share-alike or non-commercial terms travel with every derived table</li>
+      <li>A licence covers the data; it does not make personal data in it free to use</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The licence is the sharing basis of an open source, so it belongs in that field of the record, with its version. A Creative Commons Attribution 4.0 licence, for example, asks for credit, a link to the licence and an indication of changes. The coverage table of Session 4 changes the open table (it joins and recomputes), so the report says so. Sources: Open Data Policy (National Data Management Office); Creative Commons, Attribution 4.0 legal code.</p></aside>
+</section>
+
+<section class="slide" id="lawful-basis" data-lo="LO2">
+  <div class="kicker">Applying FN-106 to an outside source</div>
+  <h2>Personal data from another organisation needs a lawful basis of its own</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A partner charity offers its list of 2,100 households, with phones, to find households missing from the register</li>
+      <li>The register's approval does not cover it: another source, another purpose</li>
+      <li>The law lists the cases in which personal data may come from someone other than the person</li>
+    </ul>
+    <div class="card c-purple"><h4>Before the file arrives</h4><p class="small mb0">The basis and who confirmed it · a sharing agreement · the purpose · the fields, no more · retention.</p></div>
+  </div>
+  <aside class="notes"><p>FN-106 taught the Personal Data Protection Law; this is its use on an incoming source. The data protection officer decides the basis, not the analyst; the analyst's job is to ask before the file arrives and to record the answer in the sharing-basis field. "It was public" or "they sent it" is not a basis. The partner, too, needs a basis to disclose the list. Sources: Personal Data Protection Law and its Implementing Regulation (SDAIA).</p></aside>
+</section>
+
 <section class="slide" id="weak-record" data-lo="LO2">
   <div class="kicker">Lab 1.3, step 3</div>
   <h2>A record written in a hurry fails eight checks</h2>
@@ -387,20 +357,7 @@ FROM registrations;</code></pre>
     <div class="card c-coral"><h4>The draft</h4><p class="small mb0">origin: "files" · owner: "operations" · coverage: "this year" · sharing basis: "internal" · refresh date: "October" · limits: "messy" · classification: "Internal"</p></div>
     <div class="card c-teal"><h4>Repaired from the source note</h4><p class="small mb0">One row per handout, 1 January to 30 September 2026, all 14 branches. Copy of 2026-10-03. Four limits, among them: a week can be uploaded twice or be missing, and no file says so.</p></div>
   </div>
-  <p class="small mt">"Internal" is not one of the four levels. "This year" will be false in January.</p>
-  <aside class="notes"><p>G.review_provenance returns the eight complaints: four fields that are not a full phrase, a coverage with no year, a refresh date that is not a date, fewer than two limits, a level that does not exist. The checklist cannot tell whether a limit is true; that is why the lab makes participants repair the record from the note and not from imagination.</p></aside>
-</section>
-
-<section class="slide" id="limits-feed-later" data-lo="LO2 LO1">
-  <div class="kicker">Why limits earn their place</div>
-  <h2>A limit written on Day 1 is an explanation on Day 3</h2>
-  <ul class="bullets">
-    <li>"The online form and the call script offer sizes 1 to 6 only": why sizes are missing for large households</li>
-    <li>"No size field on the paper form of B03 and B11 before March 2025": why they are missing at two branches</li>
-    <li>"Sizes are reported, not verified": why an audit was needed</li>
-    <li>"A week can be missing, and no file says so": why a district can look under-served</li>
-  </ul>
-  <aside class="notes"><p>Each line is a planted problem that a named lab finds: Lab 3.1 for the first two and the last, Lab 3.4 for the third. Ask participants to keep the register note open tomorrow and on Day 3. A limit nobody wrote down is rediscovered, at ten times the cost, by whoever analyses the data next.</p></aside>
+  <aside class="notes"><p>"Internal" is not one of the four levels, and "this year" will be false in January. G.review_provenance returns the eight complaints: four fields that are not a full phrase, a coverage with no year, a refresh date that is not a date, fewer than two limits, a level that does not exist. The checklist cannot tell whether a limit is true; that is why the lab makes participants repair the record from the note and not from imagination.</p></aside>
 </section>
 
 <section class="slide" id="check-provenance" data-lo="LO2">
@@ -484,7 +441,7 @@ FROM registrations;</code></pre>
   <h2>Under-coverage is whole households missing, and not at random</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Missing <b>values</b>: the household is there, a field is blank. Day 3, Sessions 1 to 3</li>
+      <li>Missing <b>values</b>: the household is there, a field is blank (Day 3)</li>
       <li>Missing <b>units</b>: the household is not in the data at all</li>
       <li>Households far from a branch register less; they are also the ones served least</li>
       <li>The headline is therefore too kind to exactly the districts it is meant to find</li>
@@ -540,12 +497,12 @@ FROM registrations;</code></pre>
 
 <section class="slide dark" id="next" data-label="Day 2">
   <div class="kicker">Next · Day 2</div>
-  <h2>Join and clean: every repair counted</h2>
+  <h2>Extract, parse and reconcile: every row counted</h2>
   <ul class="bullets">
-    <li>One register file in three states of encoding, and names that must match</li>
-    <li>210,000 log rows joined to the register without losing or adding a row</li>
+    <li>An API that caps, throttles and fails: a complete extract or a loud failure</li>
+    <li>1,300 intake forms with quoted commas, three ways of writing money and leading zeros</li>
     <li>300 walk-in records with no key at all</li>
-    <li>Three date layouts and two weight units that no file declares</li>
+    <li>Three sources that disagree about the same households</li>
   </ul>
-  <aside class="notes"><p>Nothing to prepare. Tomorrow's labs each start from the raw files, not from today's outputs. Remind participants that the first attempt at each join is AI-off; a hint-only tutor is allowed for regular expressions.</p></aside>
+  <aside class="notes"><p>Nothing to prepare. Tomorrow's labs each start from the raw files, not from today's outputs. Remind participants that the first attempt at the retry function, the parser and the survivorship rules is AI-off.</p></aside>
 </section>

@@ -1,21 +1,21 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Yesterday described the sources without changing a value. Today every session changes values, and the discipline is the same in all four: a repair is a rule, the rule has a count, and the original is kept. Each lab starts from the raw files, so nobody depends on yesterday's outputs or on an earlier lab of today.</p></aside>
+  <aside class="notes"><p>Yesterday described and counted the sources. Today turns them into tables you can trust: a complete extract from an API, intake forms parsed without losing a value, records matched without a key, and one golden record per household. The discipline is the same in all four: a rule, a count, and the original kept. Each lab starts from its own raw files, so nobody depends on yesterday's outputs or on an earlier lab of today.</p></aside>
 </section>
 
 <section class="slide" id="review-day-1" data-lo="LO2">
   <div class="kicker">Review of Day 1</div>
   <h2>A count that nobody can check</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">The inventory of Day 1 shows 210,000 log rows from 14 files, and the logs state no total of their own. What does that line of the inventory allow you to say?</p>
+    <p class="lead">The inventory shows 210,000 log rows from 14 files; the logs state no total. What may you say?</p>
     <div class="opts">
       <div class="opt" data-why="Takes the absence of a contradiction for a confirmation; nothing was compared">The logs are complete: 210,000 rows arrived</div>
       <div class="opt" data-ok>210,000 rows arrived; whether any are missing or doubled is unknown</div>
       <div class="opt" data-why="Believes a large round number signals an error by itself">The logs are wrong: a round number is suspicious</div>
       <div class="opt" data-why="Discards a source for lacking metadata instead of recording the limit and testing for it">The logs cannot be used until the branches state totals</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A count with nothing to reconcile against is a fact about what arrived, not about what happened. Today finds a week that arrived twice; Day 3 finds days that never arrived.</div>
+    <div class="callout tip why"><b>Why.</b> A count with nothing to reconcile against describes what arrived, not what happened. Day 3 finds days that never arrived.</div>
   </div>
-  <aside class="notes"><p>Answer: B. The limit was written into the provenance record of the logs: "a week can be uploaded twice or be missing, and no file says so". Lab 2.2 finds the 380 doubled rows of B02.</p></aside>
+  <aside class="notes"><p>Answer: B. The limit was written into the provenance record of the logs: "a week can be uploaded twice or be missing, and no file says so". The join log of the build finds 380 doubled rows of B02 (Session 2).</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -23,214 +23,244 @@
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" id="three-states" data-lo="LO6">
-  <div class="kicker">One file, appended from 14 exports</div>
-  <h2>A line of the register is in one of three states, and no encoding reads them all</h2>
-  <table class="t small">
-    <tr><th>State</th><th>What you see</th><th>Lines</th></tr>
-    <tr><td>UTF-8, correct</td><td><span dir="rtl">علان-واحد فلان-ست الفلاني-س</span></td><td>most</td></tr>
-    <tr><td>Windows-1256 bytes (B03, B11)</td><td>fails as UTF-8</td><td>5,458</td></tr>
-    <tr><td>UTF-8 that was decoded twice (B06)</td><td><span dir="rtl">ظپظ„ط§ظ†-ط§ط«ظ†ط§ظ† …</span>: valid UTF-8, wrong letters</td><td>2,732 names</td></tr>
-  </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> Reading the whole file as Windows-1256 raises no error: every byte is a letter in that code page. The 34,542 UTF-8 lines become nonsense, quietly.</div>
-  <aside class="notes"><p>FN-104 taught the two repairs on separate files (Lab 4.2 there). What is new is the mixture inside one file, which is what appending branch exports produces. Numbers from the Lab 2.1 run: 34,542 lines decode as UTF-8, 5,458 only as Windows-1256, 2,732 names at B06 were decoded twice. No error is not the same as correct: say it twice.</p></aside>
-</section>
-
-<section class="slide" id="line-by-line" data-lo="LO6">
-  <div class="kicker">The decision rule</div>
-  <h2>Decide per line: valid UTF-8 is UTF-8; what is not is the legacy code page</h2>
+<section class="slide" id="cap-per-window" data-lo="LO3">
+  <div class="kicker">The stock-movements API, third quarter</div>
+  <h2>One request for the quarter returns 2,500 records of 6,893, and no error</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="Lab 2.1 · decode"><code class="language-python">def decode(b: bytes):
-    try:
-        return b.decode("utf-8"), "utf-8"
-    except UnicodeDecodeError:
-        return b.decode("cp1256"), "cp1256"</code></pre>
+    <pre class="code" data-file="Lab 2.1 · the fifth page"><code class="language-python">{"data": [... 500 records],
+ "next": None,
+ "total": 6893,
+ "truncated": True}</code></pre>
     <ul class="bullets small">
-      <li>Arabic in Windows-1256 is almost never valid UTF-8, so the test is safe in this direction</li>
-      <li>Return the encoding with the text and <b>count</b> it</li>
-      <li>The count has a shape: all 5,458 lines are from two branches. A scatter over all branches would mean the rule is wrong</li>
+      <li>The service returns at most 2,500 records per window: five pages of 500</li>
+      <li>The last page says <code>next</code> is null, so a loop ends cleanly</li>
+      <li>Only the count fails: 2,500 distinct ids against a total of 6,893</li>
+      <li>Split the window by month: 2,310 + 2,196 + 2,387 = 6,893, each under the cap</li>
     </ul>
   </div>
-  <aside class="notes"><p>The order matters: try the strict encoding first. UTF-8 has structure (lead and continuation bytes) that random legacy bytes almost never satisfy; cp1256 accepts anything. Lines with only Latin letters and digits are the same bytes in both and decode as UTF-8, which is harmless. Sources: Python codecs documentation.</p></aside>
+  <aside class="notes"><p>The stock-movements API of the network's warehouse is simulated inside Python in Lab 2.1: no server, no port, and a virtual clock that adds the waits without making anyone wait. Many real services cap a result set or a time window; the documentation may say so, a flag such as truncated may say so, and often nothing does. The count against the stated total is the check that catches it. Figures from the Lab 2.1 run.</p></aside>
 </section>
 
-<section class="slide" id="decoded-twice" data-lo="LO6">
-  <div class="kicker">The state that raises no error anywhere</div>
-  <h2>Undo the wrong step, and prove the rule leaves correct text alone</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>1 · Typed</b><span dir="rtl">فلان-اثنان</span> stored as UTF-8 bytes</div>
-    <div class="arrow">→</div><div class="step c-coral"><b>2 · Misread</b>the branch system read the bytes as Windows-1256 and saved the result</div>
-    <div class="arrow">→</div><div class="step c-purple"><b>3 · Repair</b><code>s.encode("cp1256").decode("utf-8")</code></div>
-  </div>
-  <ul class="bullets small mt">
-    <li>Correct Arabic does not survive that round trip: the decode fails and the function returns the text unchanged</li>
-    <li>So the function is safe on all 40,000 names, and changes 2,732, every one at B06</li>
-  </ul>
-  <aside class="notes"><p>The tell is the repeated ط and ظ: the bytes D8 and D9 that begin every Arabic letter in UTF-8. Show head_name_raw beside head_name for three rows of B06. The check that all repaired rows are at one branch is the evidence that the rule did what it claims.</p></aside>
-</section>
-
-<section class="slide" id="letters-and-keys" data-lo="LO6">
-  <div class="kicker">After the bytes, the letters</div>
-  <h2>A key is a normalised copy for matching; the stored name is never replaced</h2>
-  <table class="t small">
-    <tr><th>Rule</th><th>Example</th></tr>
-    <tr><td>drop marks and the stretch mark</td><td><span dir="rtl">عِلّان</span> → <span dir="rtl">علان</span></td></tr>
-    <tr><td>one alef; <span dir="rtl">ى</span> → <span dir="rtl">ي</span>; <span dir="rtl">ة</span> → <span dir="rtl">ه</span></td><td><span dir="rtl">أحد</span> → <span dir="rtl">احد</span></td></tr>
-    <tr><td>join <span dir="rtl">عبد</span> to the next word</td><td><span dir="rtl">عبد الفلان</span> → <span dir="rtl">عبدالفلان</span></td></tr>
-    <tr><td>one space between words</td><td>trailing and double spaces go</td></tr>
-  </table>
-  <p class="small mt-s">24,391 distinct Arabic names as typed are 21,252 distinct keys: about one "different" name in eight was a spelling variant.</p>
-  <aside class="notes"><p>Recap of FN-104, in one slide. The key loses information on purpose (ة and ه are different letters), which is why it sits in its own column. Unicode normalisation form NFKC folds presentation forms first. Sources: Unicode Standard Annex 15; Python unicodedata documentation. Numbers from the Lab 2.1 repair log.</p></aside>
-</section>
-
-<section class="slide" id="digits-hide" data-lo="LO3 LO6">
-  <div class="kicker">Digits are text too</div>
-  <h2>An ID number typed in Arabic-Indic digits is a different string</h2>
+<section class="slide" id="cursor-proof" data-lo="LO3">
+  <div class="kicker">Proving the end</div>
+  <h2>A page number shifts while records arrive; a cursor does not. Four checks prove the end</h2>
   <div class="cols cols-2">
     <div class="stack">
-      <div class="stat"><div class="big">39,851 → 39,820</div><div class="lbl">distinct national ids, before and after the digit rule</div></div>
+      <div class="card c-coral"><h4>Page numbers</h4><p class="small mb0">"Rows 401 to 600" of a table that grows. A new record shifts the rows after it: rows repeat across pages, or are skipped.</p></div>
+      <div class="card c-teal"><h4>A cursor</h4><p class="small mb0">The answer says "continue after this record". New arrivals do not move what is left to read.</p></div>
     </div>
-    <ul class="bullets">
-      <li>One branch typed 2,784 ID numbers as <span dir="rtl">١٠٩٠…</span></li>
-      <li>31 households registered there and again elsewhere: one person, two strings</li>
-      <li>A count of distinct people, or a join on the id, was wrong with no error</li>
-      <li>Normalise digits in every key before you compare it with anything</li>
+    <ol class="bullets small">
+      <li><b>Chain:</b> every request sent the cursor the answer before returned</li>
+      <li><b>End:</b> the last answer's next cursor is null</li>
+      <li><b>Keys:</b> no id twice, or the repeats counted and dropped</li>
+      <li><b>Count:</b> distinct ids equal the total the source states, or a count from a second route</li>
+    </ol>
+  </div>
+  <aside class="notes"><p>About two minutes. The donations API of Lab 1.2 pages by number on a live source, and its 12 repeats are the kind of fault page numbers allow. The four checks are what "complete" means for any paged source, whatever the paging style. When a source states no total, the fourth check needs another route: a count endpoint, a daily summary from the owner, or yesterday's count plus today's arrivals. Without one, the inventory says "complete as far as the chain shows" and no more.</p></aside>
+</section>
+
+<section class="slide" id="paging-log" data-lo="LO3">
+  <div class="kicker">Read the log, then decide</div>
+  <h2>The stock-movements API reports 2,346 records: was the retrieval complete?</h2>
+  <table class="t small">
+    <tr><th>Request</th><th>Cursor sent</th><th>Records (ids)</th><th>Next cursor</th></tr>
+    <tr><td>1</td><td>none</td><td>500 (1 to 500)</td><td>c1</td></tr>
+    <tr><td>2</td><td>c1</td><td>500 (501 to 1,000)</td><td>c2</td></tr>
+    <tr><td>3</td><td>c2</td><td>500 (1,001 to 1,500)</td><td>c3</td></tr>
+    <tr class="hl"><td>4</td><td>c4</td><td>346 (2,001 to 2,346)</td><td>null</td></tr>
+  </table>
+  <div class="callout warn mt frag"><b>No.</b> The end check passes and the keys are unique, but request 4 sent <code>c4</code> where the answer before returned <code>c3</code>. Ids 1,501 to 2,000 were never asked for: 1,846 received of 2,346.</div>
+  <aside class="notes"><p>A parallel example, not the run of Lab 2.1: the same stock-movements API on another night, read by a client with a fault. Give the room a minute with the four checks before the reveal. The cause: request 4 timed out after the service had answered for <code>c3</code>; the client kept the next cursor of that answer, <code>c4</code>, and dropped its records. The next slide is about retries. Figures from labs/_tools/practice_figures.py (cursor_paging).</p></aside>
+</section>
+
+<section class="slide" id="retry-backoff" data-lo="LO3">
+  <div class="kicker">When the source is busy</div>
+  <h2>Retry only what may pass next time, wait longer each time, and stop at a limit</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Attempt</th><th>Answer</th><th>Wait before the next</th></tr>
+      <tr><td>1</td><td>503 busy</td><td>1 s</td></tr>
+      <tr><td>2</td><td>503 busy</td><td>2 s</td></tr>
+      <tr><td>3</td><td>timeout</td><td>4 s</td></tr>
+      <tr><td>4</td><td>429 too many</td><td>8 s, the cap</td></tr>
+      <tr class="hl"><td>5</td><td>503 busy</td><td>none: give up</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li><b>Retry:</b> 503, 429 and timeouts. <b>Never:</b> 400, 401, 404; asking again gives the same answer</li>
+      <li>The wait doubles up to a cap, with random jitter so clients do not retry in step</li>
+      <li>A 429 with <code>Retry-After: 4</code>: wait at least 4 s, whatever your own schedule says</li>
+      <li>Five attempts and 15 seconds of waiting, then the run stops</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the Lab 2.1 run. The rule maps both the Arabic-Indic digits and the Eastern (Persian) forms to 0 to 9. After it, distinct ids equal the 39,820 households of yesterday's SQL count, which is the reconciliation that tells you the rule is complete.</p></aside>
+  <aside class="notes"><p>The nightly ingestion of the stock-movements API on one night; the policy is base 1 second, factor 2, cap 8 seconds, five attempts (labs/_tools/practice_figures.py, retry_log). Lab 2.1 writes this policy, with jitter drawn between half and all of each wait. The helper of Lab 1.2 waited less, because its server was on the participant's own machine. Sources: RFC 9110 (503 and Retry-After); RFC 6585 (429).</p></aside>
 </section>
 
-<section class="slide" id="repair-log" data-lo="LO6">
-  <div class="kicker">The habit of the day</div>
-  <h2>A repair that is not counted cannot be checked, repeated or reversed</h2>
-  <div class="cols cols-3">
-    <div class="card c-teal"><h4>A rule</h4><p class="small mb0">Written as code, applied to every row, never by hand to a few.</p></div>
-    <div class="card c-cyan"><h4>A count</h4><p class="small mb0">One line per rule in a log: how many rows it changed, and where.</p></div>
-    <div class="card c-purple"><h4>The original</h4><p class="small mb0">Kept beside the repaired value, so a reviewer can disagree.</p></div>
+<section class="slide" id="retry-alert" data-lo="LO3">
+  <div class="kicker">When retries run out</div>
+  <h2>A failed ingestion stops the build and tells a person; it never continues with what it has</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>What goes wrong</h4><p class="small mb0">The loop catches the last error, logs a warning and moves on. The build finishes green with a page missing.</p></div>
+    <div class="card c-teal"><h4>The alert</h4><p class="small mb0">Source, request and cursor, attempts and the last answer, the time of the last good extract, and the owner to call, by role. The build keeps yesterday's extract and says so.</p></div>
   </div>
-  <div class="callout tip mt"><b>The same three in every lab today:</b> a repair log, a join log, a threshold table, a change log.</div>
-  <aside class="notes"><p>These four files are sections of the quality report on Day 4, and of the capstone README: the rubric gives 25 points to joins and reconciliation and 25 to cleaning and validation, and the evidence for both is counts per step.</p></aside>
+  <aside class="notes"><p>The decision is binary: either the extract is complete by the four checks, or the run fails loudly. A partial extract labelled as complete is the worst outcome, because every later count reconciles against the wrong number. An alert goes to a person who can act, by role, and is written to a file the run keeps, so the next run can see that the last one failed. In Lab 2.1 the alert names the warehouse systems engineer.</p></aside>
 </section>
 
-<section class="slide" id="check-encoding" data-lo="LO6">
+<section class="slide" id="extraction-log" data-lo="LO3">
+  <div class="kicker">Lab 2.1, step 4</div>
+  <h2>The extraction log: one line per window, with its four checks, retries and waits</h2>
+  <table class="t small">
+    <tr><th>Window</th><th>Pages</th><th>Records</th><th>Total</th><th>Four checks</th><th>Retries</th><th>Waited</th></tr>
+    <tr><td>July</td><td>5</td><td>2,310</td><td>2,310</td><td>pass</td><td>2 × 429</td><td>8.0 s</td></tr>
+    <tr><td>August</td><td>5</td><td>2,196</td><td>2,196</td><td>pass</td><td>503, timeout, 503</td><td>2.3 s</td></tr>
+    <tr><td>September</td><td>5</td><td>2,387</td><td>2,387</td><td>pass</td><td>2 × 503</td><td>1.4 s</td></tr>
+    <tr class="hl"><td>Quarter</td><td>15</td><td>6,893</td><td>6,893</td><td>pass</td><td>7</td><td>11.7 s</td></tr>
+  </table>
+  <p class="small mt-s">On a night of outage, September answers 503 five times: the run stops, an alert goes to the warehouse systems engineer, and the build keeps the last good extract.</p>
+  <aside class="notes"><p>From the Lab 2.1 run. July waited 4 seconds twice because each 429 carried Retry-After: 4, longer than the policy's own 1 and 2 seconds. The extraction log goes into the source inventory beside Day 1's line for the donations API. A reviewer reads one line per window and can see that every window was proved, not assumed.</p></aside>
+</section>
+
+<section class="slide" id="check-extract" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
-  <h2>Which loader do you trust?</h2>
-  <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">A file was appended from several systems. Four loaders are proposed. Which one do you run?</p>
+  <h2>Five pages, a null cursor, and a count that does not match</h2>
+  <div class="quiz" data-type="single" data-lo="LO3">
+    <p class="lead">A quarter's extract returns five pages, the last with a null next cursor, no id twice: 2,500 records. The API states a total of 6,893. What do you do?</p>
     <div class="opts">
-      <div class="opt" data-why="Believes the absence of an error proves a correct reading; this code page accepts every byte">Read it all as Windows-1256: it raises no error</div>
-      <div class="opt" data-why="Keeps the file loading by throwing away the bytes that carry the names">Read it as UTF-8 and replace undecodable bytes with a mark</div>
-      <div class="opt" data-why="Lets a library guess one encoding for a file that has several">Let a detection library pick the encoding of the file</div>
-      <div class="opt" data-ok>Decode line by line, UTF-8 first, and count the lines of each encoding</div>
+      <div class="opt" data-why="Takes two of the four checks for proof; the count is the one that fails">Accept it: the chain and the end check pass</div>
+      <div class="opt" data-why="Treats a cap as a busy answer; the same request returns the same 2,500">Retry the same request with longer waits</div>
+      <div class="opt" data-ok>Split the window under the cap, and accept each part only when its count equals its total</div>
+      <div class="opt" data-why="Discards the source's claim about itself instead of reconciling with it">Ignore the total: the service reports it wrongly</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The file has no single encoding, so the decision has to be made where the encoding changes, per line, and the count per encoding is the check on the decision.</div>
+    <div class="callout tip why"><b>Why.</b> A cap passes the chain and end checks; only the count catches it.</div>
   </div>
-  <aside class="notes"><p>Answer: D. Option B is the common one in practice (errors="replace") and destroys 5,458 names for good. A detection library answers a different question: the most likely single encoding.</p></aside>
+  <aside class="notes"><p>Answer: C. If someone argues for A, show the four checks again: all four, or the inventory says "incomplete". B is the reflex after a morning of retries; ask what answer code the request returned (200 every time).</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
-  <aside class="notes"><p>AI-tutor, hinting only, for regular expressions. Typical problems: trying cp1256 before UTF-8 (everything "decodes"); a repair function without the except branch, which fails on the first correct name; mapping digits in the name. If decode is not finished the next cells use G.decode_line, and the reference steps of build_dataset stand in for the others, so everyone reaches the log. The lab starts from the bytes of the extract and needs nothing from Day 1.</p></aside>
+  <aside class="notes"><p>AI-off for the first attempt at the retry function. The API is simulated in Python, so there is no server to start and no real waiting. Typical problems: building the next request from a page number instead of the returned cursor; retrying the 400; ignoring Retry-After; retrying the truncated quarter instead of splitting it; catching the last error and writing what was read. Every unfinished function has a reference stand-in, so everyone reaches the extraction log and the alert.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="three-silent-failures" data-lo="LO3">
-  <div class="kicker">Many handouts, one household</div>
-  <h2>A join can lose rows, add rows, and report neither</h2>
-  <div class="cols cols-3">
-    <div class="card c-coral"><h4>Lost</h4><p class="small mb0">A key typed by hand does not match. In an inner join the handout disappears.</p></div>
-    <div class="card c-purple"><h4>Added</h4><p class="small mb0">A household that is in the register twice gets every handout twice.</p></div>
-    <div class="card c-amber"><h4>Unnoticed</h4><p class="small mb0">The result is a table of plausible size. Nothing compares it with what went in.</p></div>
-  </div>
-  <p class="small mt">The remedy has three parts, in this order: repair keys by rule, test the cardinality, count rows at every step.</p>
-  <aside class="notes"><p>FN-104 showed fan-out in SQL and validate= in pandas. Outcome LO3 asks for more: a join log of row counts per step and set-aside rows with reasons. That log is 25 of the 100 points of the capstone rubric.</p></aside>
-</section>
-
-<section class="slide" id="key-repair" data-lo="LO3">
-  <div class="kicker">Lab 2.2, step 1</div>
-  <h2>A repair is safe when it cannot change which household is meant</h2>
+<section class="slide" id="three-states" data-lo="LO4">
+  <div class="kicker">Recap of FN-104, on the register</div>
+  <h2>Bytes first: the register extract mixes encodings, so it is decoded line by line</h2>
   <table class="t small">
-    <tr><th>As typed</th><th>Rule</th><th>Safe because</th></tr>
-    <tr><td><code>h482913</code></td><td>upper-case</td><td>case carries no information in this id</td></tr>
-    <tr><td><code>&nbsp;H482913&nbsp;&nbsp;</code></td><td>strip spaces</td><td>nor do spaces</td></tr>
-    <tr><td><code>H-482913</code></td><td>remove the hyphen</td><td>nor a separator</td></tr>
-    <tr><td><code>H48O913</code></td><td>letter O to digit 0</td><td>after the H only digits are possible</td></tr>
+    <tr><th>State of a line</th><th>Lines</th><th>Rule</th></tr>
+    <tr><td>UTF-8, correct</td><td>34,542</td><td>keep</td></tr>
+    <tr><td>Windows-1256 bytes (B03, B11)</td><td>5,458</td><td>UTF-8 fails, so decode as Windows-1256</td></tr>
+    <tr><td>UTF-8 decoded twice (B06)</td><td>2,732 names</td><td>undo the wrong step</td></tr>
   </table>
-  <div class="callout warn mt"><b>Never a repair:</b> replacing an id by "the most similar one in the register". That picks a household, and it can pick the wrong one.</div>
-  <aside class="notes"><p>From the Lab 2.2 run: 2,757 keys are not in the form H plus six digits; 2,446 are repaired by the four rules; 311 are blank. Ask the room about the O rule: it is safe only because the form of the id is known. In an id that mixes letters and digits it would be a guess.</p></aside>
+  <div class="callout warn mt"><b>What goes wrong.</b> Reading it all as Windows-1256 raises no error: every byte is a letter there. <code>G.registry_text()</code> decodes line by line and counts each state.</div>
+  <aside class="notes"><p>FN-104 taught the repairs; this slide only places them in the build. UTF-8 first, because it has structure that legacy bytes almost never satisfy; Windows-1256 accepts anything. The count by branch is the check: all 5,458 legacy lines come from two branches. The rest of the session is about what comes after the bytes: fields and numbers.</p></aside>
 </section>
 
-<section class="slide" id="cardinality-test" data-lo="LO3">
-  <div class="kicker">Lab 2.2, step 2</div>
-  <h2>Without the test, 209,620 rows went in and 210,585 came out</h2>
+<section class="slide" id="quoted-commas" data-lo="LO4">
+  <div class="kicker">1,300 intake forms from three collection systems</div>
+  <h2>A comma inside a field is safe only inside quotes</h2>
+  <pre class="code" data-file="intake_2026-10.csv"><code>000192,A,…,D14,6,,"lives alone, cannot carry"
+00008,C,…,D22,4,٣٬٤٥٠ ر.س,lives alone, cannot carry</code></pre>
+  <ul class="bullets small mt-s">
+    <li>A field that holds a comma, a quote or a line break is enclosed in quotes (RFC 4180). Systems A and B quote; C does not: 38 rows have 10 fields</li>
+    <li>pandas stops at line 30; told to skip bad lines it returns 1,262 rows and no count of the 38</li>
+    <li>Read with the <code>csv</code> module, count the fields of every row, and set the 38 aside with a reason</li>
+  </ul>
+  <aside class="notes"><p>From the Lab 2.2 run. The skip option is the trap: the error disappears and 38 households with it. The 38 are not damaged beyond repair: when the extra comma is in the note, the first eight fields are still right, which is the stretch of the lab. The repair is a rule with a count, like every other today. Sources: RFC 4180; Python csv documentation; pandas read_csv, on_bad_lines.</p></aside>
+</section>
+
+<section class="slide" id="separators" data-lo="LO4">
+  <div class="kicker">One amount, three ways of writing it</div>
+  <h2>2.400,50 and 2,400.50 are the same income: the separator belongs to the system, not the value</h2>
+  <table class="t small">
+    <tr><th>System</th><th>Writes</th><th>Thousands · decimals</th></tr>
+    <tr><td>A · tablet app, English settings</td><td><code>SAR 2,400</code> · <code>2,400.50</code> · <code>2400</code></td><td>comma · dot</td></tr>
+    <tr><td>B · spreadsheet, European settings</td><td><code>2.400,50</code> · <code>3.650</code></td><td>dot · comma</td></tr>
+    <tr><td>C · forms typed in Arabic</td><td><span dir="rtl">٢٬٤٠٠ ر.س</span> · <code>2٬400</code></td><td><span dir="rtl">٬</span> · <span dir="rtl">٫</span></td></tr>
+  </table>
+  <p class="small mt-s">Decide per system from its own rows, as for a date layout: in B a comma is always followed by two digits and a dot by three, so the comma is the decimal mark.</p>
+  <aside class="notes"><p>Shapes from the Lab 2.2 run, system B: 9.999,99 in 208 forms, 9.999 in 106, 999,99 in 37. The same idea decides the date layout of a branch file (03/07/2026 is read once per source, from a part above 12) and the unit of a weight column; the reference build applies all three and lists them in its change log. The Arabic thousands separator is U+066C and the decimal separator U+066B.</p></aside>
+</section>
+
+<section class="slide" id="currency-text" data-lo="LO4">
+  <div class="kicker">What a quick conversion does</div>
+  <h2>One line of code blanked 871 written amounts and created 109 incomes under 100 SAR</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="Lab 2.2"><code class="language-python">logs.merge(reg, on="household_id",
-           how="left",
-           validate="many_to_one")
-# MergeError: Merge keys are not unique
-# in right dataset</code></pre>
+    <pre class="code" data-file="the quick way"><code class="language-python">pd.to_numeric(forms.monthly_income,
+              errors="coerce")</code></pre>
     <ul class="bullets small">
-      <li>A left join never loses a left row; it <b>adds</b> one for every extra match on the right</li>
-      <li>180 household ids are in the register twice: +965 rows, every one a handout counted double</li>
-      <li><code>validate</code> turns the assumption "one row per household" into a test that stops the join</li>
+      <li><code>SAR 2,400</code> and every amount in Arabic-Indic digits become blank, with no count</li>
+      <li>B's <code>3.650</code> becomes 3.65 SAR: plausible, and enough to make any household eligible</li>
+      <li>The rule: remove the currency text, map digits and separators for the system, convert, and test against amounts you know</li>
     </ul>
   </div>
-  <aside class="notes"><p>Run both lines live. Then the rule of the network, which is a decision and not a technical default: the first registration stands; the 180 later registrations of the same id are set aside and reported to the registration supervisor. Keeping the latest one instead would date some households after their own handouts. Sources: pandas documentation, DataFrame.merge.</p></aside>
+  <aside class="notes"><p>From the Lab 2.2 run: of 1,262 readable forms, 53 were blank on paper and 871 more became blank in the conversion; the 109 small incomes are B's whole-riyal amounts written with a thousands dot. A blank made by the loader then looks like missing data on Day 3, with a mechanism nobody can find. errors="coerce" is useful only with a count of what it coerced.</p></aside>
 </section>
 
-<section class="slide" id="set-aside" data-lo="LO3">
-  <div class="kicker">What cannot be joined</div>
-  <h2>Rows without a household are set aside with a reason, not deleted</h2>
+<section class="slide" id="digits-hide" data-lo="LO3 LO4">
+  <div class="kicker">Digits are text too</div>
+  <h2>A number typed in Arabic-Indic digits is a different string until a rule maps it</h2>
   <div class="cols cols-2">
-    <table class="t small">
-      <tr><th>Reason</th><th>Rows</th></tr>
-      <tr><td>key not in the register</td><td>421</td></tr>
-      <tr><td>blank key</td><td>311</td></tr>
-      <tr class="hl"><td>set aside</td><td>732</td></tr>
-    </table>
-    <ul class="bullets small">
-      <li>They are handouts that happened: deleting them is an undercount with no trace</li>
-      <li>The file goes to the owner of the logs; a corrected key enters the next build</li>
-      <li>Unknown keys are spread over every branch: well-formed typing errors</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>732 rows are 0.35% of the logs. Whether that matters is not for the cleaning step to decide: the join log states it and the quality report carries it. The stretch finds 79 more rows whose key exists and is still wrong, because the handout is dated before the household registered; the reference build sets those aside as well.</p></aside>
-</section>
-
-<section class="slide" id="join-log" data-lo="LO3">
-  <div class="kicker">The evidence of LO3</div>
-  <h2>The join log: every row that came in is on one of its lines</h2>
-  <table class="t small">
-    <tr><th>Step</th><th>Rows</th><th>Note</th></tr>
-    <tr><td>log rows read</td><td>210,000</td><td>14 branch files</td></tr>
-    <tr><td>exact copies dropped</td><td>209,620</td><td>380 rows: a week of B02 uploaded twice</td></tr>
-    <tr><td>keys repaired</td><td>209,620</td><td>2,446 keys by four rules</td></tr>
-    <tr><td>set aside</td><td>732</td><td>421 unknown, 311 blank</td></tr>
-    <tr class="hl"><td>joined to a household</td><td>208,888</td><td>many to one, tested</td></tr>
-  </table>
-  <p class="small mt-s">210,000 = 380 copies + 732 set aside + 208,888 joined.</p>
-  <aside class="notes"><p>The 380 copies are safe to drop because the log_id itself repeats with every field equal: a copy of a record, not a second handout. Two handouts to one household on one day with different log ids are not duplicates. Ask participants to do the sum on the slide; a log whose lines do not add up is the first thing an assessor checks.</p></aside>
-</section>
-
-<section class="slide" id="check-join" data-lo="LO3">
-  <div class="kicker">Checkpoint</div>
-  <h2>More rows out than in</h2>
-  <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A left join of 209,620 log rows to the register returns 210,585 rows and no error. What is the first thing you check?</p>
-    <div class="opts">
-      <div class="opt" data-ok>Whether household_id is unique in the register</div>
-      <div class="opt" data-why="Looks for unmatched keys, which leave the row count of a left join unchanged">How many log keys have no match in the register</div>
-      <div class="opt" data-why="Suspects the reader, when the two tables had their expected sizes before the join">Whether a branch file was loaded twice</div>
-      <div class="opt" data-why="Removes the symptom after the join; the repeated rows differ in register columns and stay">Nothing: drop duplicate rows from the result</div>
+    <div class="stack">
+      <div class="stat"><div class="big">39,851 → 39,820</div><div class="lbl">distinct national IDs in the register, before and after the digit rule</div></div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Only a key that matches several rows on the right can add rows to a left join. Test uniqueness on the right before joining, and the join cannot surprise you.</div>
+    <ul class="bullets">
+      <li>One branch typed 2,784 ID numbers as <span dir="rtl">١٠٩٠…</span>: 31 households counted twice</li>
+      <li>System C writes six amounts in ten, and some phones, in the same digits</li>
+      <li>Map <span dir="rtl">٠</span> to <span dir="rtl">٩</span> to 0 to 9 in every key and amount before you compare or convert</li>
+    </ul>
   </div>
-  <aside class="notes"><p>Answer: A. If the room says B, draw a left join on the board: an unmatched left row stays exactly one row. D is what happens under time pressure, and it hides the fan-out without removing it.</p></aside>
+  <aside class="notes"><p>The register figure comes from the reference build (G.registry_text and the build script): after the rule, distinct IDs equal the 39,820 households of the SQL count of Day 1, which is the reconciliation that tells you the rule is complete. The rule maps both the Arabic-Indic digits and the Eastern (Persian) forms. In Lab 2.2 it is one str.maketrans table, applied to the phone key and to system C's amounts.</p></aside>
+</section>
+
+<section class="slide" id="leading-zeros" data-lo="LO3 LO4">
+  <div class="kicker">Lab 2.2, step 3</div>
+  <h2>Read as a number, form 000123 and form 00123 become the same form</h2>
+  <div class="cols cols-2">
+    <pre class="code" data-file="Lab 2.2 · keys"><code class="language-python">pd.read_csv(f)             # 930 distinct of 1,262
+pd.read_csv(f, dtype=str)  # 1,262 distinct
+forms.merge(slips, on="form_no",
+            validate="one_to_one")</code></pre>
+    <ul class="bullets small">
+      <li>System A numbers its forms 000001 onwards, system C 00001 onwards: as numbers they collide</li>
+      <li>The join to the delivery slips then returns 1,964 rows for 1,262 forms</li>
+      <li>An identifier made of digits is still text: form numbers, phones, national IDs</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>From the Lab 2.2 run. FN-104 taught validate= on joins; here the duplicate keys are made by the reader, not by the source, which is why the test belongs after every read. Phones lose their leading 0 in the same way and must be compared as text, with digits mapped first.</p></aside>
+</section>
+
+<section class="slide" id="parse-log" data-lo="LO4">
+  <div class="kicker">The evidence of the session</div>
+  <h2>The parse log: every form is on one line, with a reason</h2>
+  <table class="t small">
+    <tr><th>System</th><th>Amount parsed</th><th>Blank on the form</th><th>Row set aside</th></tr>
+    <tr><td>A</td><td>501</td><td>19</td><td>0</td></tr>
+    <tr><td>B</td><td>390</td><td>20</td><td>0</td></tr>
+    <tr><td>C</td><td>318</td><td>14</td><td>38: unquoted comma</td></tr>
+    <tr class="hl"><td>All</td><td>1,209</td><td>53</td><td>38</td></tr>
+  </table>
+  <p class="small mt-s">1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 732 set aside + 208,888 joined.</p>
+  <aside class="notes"><p>In the lab every parsed amount is checked against the amount on the form, which a synthetic dataset allows. In real work the test is a sample of forms read by a person, and a handful of tricky values written into the tests. The join log of the build is supplied in labs/data/reference/join_log.csv; the 380 copies are a week of B02 uploaded twice, the kind of fault Day 4 shows how to prevent.</p></aside>
+</section>
+
+<section class="slide" id="check-parse" data-lo="LO4">
+  <div class="kicker">Checkpoint</div>
+  <h2>A conversion without an error</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">System B writes amounts such as <code>2.400,50</code> and <code>3.650</code>. A loader runs <code>pd.to_numeric</code> on the column and reports no error. What did <code>3.650</code> become, and what is the fix?</p>
+    <div class="opts">
+      <div class="opt" data-why="Assumes the conversion knows the system's separators; it reads the dot as a decimal mark">3,650 SAR; nothing needs fixing</div>
+      <div class="opt" data-ok>3.65 SAR; swap B's separators before converting, then test against known amounts</div>
+      <div class="opt" data-why="Believes a wrong conversion raises an error; a dot is a valid decimal mark">Nothing: the loader would have stopped</div>
+      <div class="opt" data-why="Treats a parsing fault as missing data and fills it, which hides it twice">A blank; fill it with the median income</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The dot is a decimal mark to the converter, so 3.650 becomes a small, believable income. The separator belongs to system B, so the rule is written per system and tested.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. Ask what the eligibility rule does with 3.65 SAR: the household passes at any size. Then ask how they would have noticed without the test: a minimum of income by system, which is a validation rule of Day 4.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
-  <aside class="notes"><p>AI-off for the first attempt at the join. Typical problems: forgetting keep_default_na=False somewhere, so a blank key becomes NaN and never equals ""; replacing every O in the whole id including a possible letter position; keeping the latest registration; an inner join, after which the counts cannot add up. The lab starts from G.logs_raw() and G.registry_text(). The last check prints the sum 210,000 = 380 + 732 + 208,888: nobody leaves without seeing it.</p></aside>
+  <aside class="notes"><p>AI-off for the first attempt at parse_sar. Typical problems: removing every dot in all systems; forgetting the Arabic separators ٬ and ٫; reading the file with pandas before counting fields; a phone key that keeps Arabic-Indic digits. The tests cell of parse_sar names the failing value. The last check prints 1,300 and nobody leaves without seeing the parse log add up.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
@@ -259,7 +289,7 @@
     <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Decide</b>accept, reject, or send to a person</div>
   </div>
   <p class="small mt frag">Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs survive it.</p>
-  <aside class="notes"><p>A true pair that disagrees on the blocking field is never compared: check that on the labelled pairs.The score in the lab is token_sort_ratio from RapidFuzz: sort the words, then an edit-based similarity. It is one of many; the method of measuring does not depend on the choice. Sources: RapidFuzz documentation.</p></aside>
+  <aside class="notes"><p>A true pair that disagrees on the blocking field is never compared: check that on the labelled pairs. The score in the lab is token_sort_ratio from RapidFuzz: sort the words, then an edit-based similarity. It is one of many; the method of measuring does not depend on the choice. Sources: RapidFuzz documentation.</p></aside>
 </section>
 
 <section class="slide" id="threshold-trade" data-lo="LO3">
@@ -303,41 +333,6 @@
   <aside class="notes"><p>The 45 new households are known only because the data is synthetic; in real work the unmatched pile mixes new people with missed matches, and the review queue is how you find out. The stretch counts 127 walk-ins with no accepted candidate.</p></aside>
 </section>
 
-<section class="slide" id="master-record-rules" data-lo="LO3">
-  <div class="kicker">After the match</div>
-  <h2>A match joins records that disagree: decide field by field which value survives</h2>
-  <div class="cols cols-2">
-    <table class="t small">
-      <tr><th>Field</th><th>Trusted first</th><th>Then</th></tr>
-      <tr><td>phone</td><td>the most recent the household gave</td><td>the older one</td></tr>
-      <tr><td>district</td><td>seen at a home visit</td><td>the latest form</td></tr>
-      <tr><td>size</td><td>verified at a visit</td><td>the register</td></tr>
-      <tr><td>income</td><td>the register</td><td>nothing else asks</td></tr>
-    </table>
-    <ul class="bullets small">
-      <li><b>Precedence:</b> per field, the most trusted source that has a value; a blank never wins</li>
-      <li><b>Tie:</b> two sources of equal trust that disagree go to the most recent, or to review</li>
-      <li><b>Lineage:</b> every surviving value keeps its source and date</li>
-    </ul>
-  </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Keeping one whole row, the first or the newest: an old phone survives a new one.</div>
-  <aside class="notes"><p>About two minutes. Lab 2.2 keeps the whole first registration of a repeated id, which is right for a join and would be wrong for a contact list. A master record (a golden record) is one row per real household, built from all the records a match put together. The rules are the network's own, written by the analyst and agreed with the owner of each field: the registration supervisor for the register. Trust follows how a value was obtained (verified, observed, reported) and how old it is, not which system is bigger.</p></aside>
-</section>
-
-<section class="slide" id="master-record-example" data-lo="LO3">
-  <div class="kicker">One household, three records</div>
-  <h2>Each field of the master record comes from a different source</h2>
-  <table class="t small">
-    <tr><th>Field</th><th>Register, 2023</th><th>Walk-in form, March 2026</th><th>Home visit, Sept. 2026</th></tr>
-    <tr><td>phone</td><td>ending 870</td><td><b>ending 225</b></td><td>blank</td></tr>
-    <tr><td>district</td><td>D11</td><td>D12</td><td><b>D12</b></td></tr>
-    <tr><td>size</td><td>5</td><td>7</td><td><b>6</b></td></tr>
-    <tr><td>income</td><td><b>4,800</b></td><td>blank</td><td>blank</td></tr>
-  </table>
-  <p class="small mt-s">The register alone says 5 members in D11 on an old phone. The master record says 6 members in D12 on the phone ending 225, and names the source of each value.</p>
-  <aside class="notes"><p>A parallel example, not from the lab files: one household of B04 that a match linked to a walk-in form and to a home visit. Cover the bold values (the survivors) and ask the room to choose each value with the rules of the previous slide before showing them. The size 7 on the walk-in form is reported; the visit verified 6. Figures from labs/_tools/practice_figures.py (master_record).</p></aside>
-</section>
-
 <section class="slide" id="check-threshold" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>Which rule goes into the build?</h2>
@@ -355,114 +350,122 @@
 </section>
 
 <section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
-  <aside class="notes"><p>AI-tutor, hinting only. The register used here is the reference clean register (B.clean_registry), so the lab does not depend on Lab 2.1. Typical problems: scoring raw names instead of keys; blocking on the family name, which loses pairs with a typing error there; computing the false-match rate over all labelled pairs instead of over the accepted ones. Scoring 311,703 pairs takes a few seconds on a laptop CPU.</p></aside>
+  <aside class="notes"><p>AI-tutor, hinting only. The register used here is the reference clean register (B.clean_registry), so the lab does not depend on any earlier lab. Typical problems: scoring raw names instead of keys; blocking on the family name, which loses pairs with a typing error there; computing the false-match rate over all labelled pairs instead of over the accepted ones. Scoring 311,703 pairs takes a few seconds on a laptop CPU.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="value-has-no-evidence" data-lo="LO6">
-  <div class="kicker">The same string, two days</div>
-  <h2><code>03/07/2026</code> is 3 July at one branch and 7 March at another</h2>
+<section class="slide" id="golden-why" data-lo="LO3">
+  <div class="kicker">Before a home-delivery pilot</div>
+  <h2>Three sources hold the same 900 households, and they disagree</h2>
+  <table class="t small">
+    <tr><th>Source</th><th>What it holds</th><th>Rows</th></tr>
+    <tr><td>register</td><td>what the household reported when it registered</td><td>900</td></tr>
+    <tr><td>call centre</td><td>updates of 2026: phone, district, sometimes a size</td><td>662</td></tr>
+    <tr><td>home visits</td><td>a size counted in the home, a district seen</td><td>318</td></tr>
+  </table>
+  <p class="small mt-s">Linked by household id, they disagree on the phone for 202 households, the district for 79, the size for 109.</p>
+  <aside class="notes"><p>Two branches, B04 and B05. Matching was Session 3; here the match is given, so the session is only about which value survives. A record built from all the records of one real household is a golden record, or master record. Its rules belong to the network and are agreed with the owner of each field: the registration supervisor for the register, the call-centre supervisor for the calls.</p></aside>
+</section>
+
+<section class="slide" id="master-record-rules" data-lo="LO3">
+  <div class="kicker">Survivorship rules</div>
+  <h2>Decide field by field which value survives, and write down why</h2>
   <div class="cols cols-2">
-    <ul class="bullets">
-      <li>8 branches write <code>2026-07-03</code></li>
-      <li>4 branches write day first: <code>03/07/2026</code></li>
-      <li>2 branches, on donated software, write month first: <code>07/03/2026</code></li>
-      <li>No file says which</li>
+    <table class="t small">
+      <tr><th>Field</th><th>Rule</th><th>Because</th></tr>
+      <tr><td>phone</td><td>recency</td><td>it changes; the latest is the best guess</td></tr>
+      <tr><td>district</td><td>recency</td><td>households move</td></tr>
+      <tr><td>size</td><td>rank: visit, register, call</td><td>counted at a visit, reported on a call</td></tr>
+      <tr><td>income</td><td>rank: register</td><td>nothing else asks</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li><b>Source rank:</b> the most trusted source with a value wins, whatever its date</li>
+      <li><b>Recency:</b> the most recent value wins</li>
+      <li>A blank never wins; a tie goes to the later date, or to review</li>
+      <li><b>Lineage:</b> every surviving value keeps its source and date</li>
     </ul>
-    <div class="stat"><div class="big">36,002 of 91,403</div><div class="lbl">slash dates in which both parts are 12 or less: the value alone cannot be read</div></div>
   </div>
-  <aside class="notes"><p>From the Lab 2.4 run. FN-104 covered calendars (Hijri to Gregorian) and time zones; that is not repeated here. The problem today is more ordinary and more common: the same calendar written in different orders by different systems.</p></aside>
+  <aside class="notes"><p>Trust follows how a value was obtained (counted, observed, reported) and how fast it changes, not which system is bigger. The rules are the network's own, written by the analyst and agreed with the owner of each field. Session 3's matching ends where this starts: a match puts records together, survivorship decides what the one record says.</p></aside>
 </section>
 
-<section class="slide" id="layout-per-source" data-lo="LO6">
-  <div class="kicker">Where the evidence is</div>
-  <h2>A layout belongs to the source: one unambiguous date settles the whole file</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>1 · Group by branch</b>a branch uses one layout</div>
-    <div class="arrow">→</div><div class="step c-cyan"><b>2 · Look for a part above 12</b>if the first part ever exceeds 12 it is the day</div>
-    <div class="arrow">→</div><div class="step c-purple"><b>3 · Parse strictly</b>with that one format; a value that does not fit is an error</div>
-  </div>
-  <div class="callout tip mt"><b>And then test the result.</b> Every branch has handouts in every month. A branch read with the wrong layout would have none after day 12.</div>
-  <aside class="notes"><p>Two details. Raise an error when the evidence does not decide, rather than defaulting: a file of twelve days could be honestly ambiguous. And use an explicit format in pd.to_datetime; the convenient options (dayfirst, errors="coerce") are how wrong dates get in.</p></aside>
+<section class="slide" id="master-record-example" data-lo="LO3">
+  <div class="kicker">One household, three records</div>
+  <h2>Each field of the master record comes from a different source</h2>
+  <table class="t small">
+    <tr><th>Field</th><th>Register, 2023</th><th>Walk-in form, March 2026</th><th>Home visit, Sept. 2026</th></tr>
+    <tr><td>phone</td><td>ending 870</td><td><b>ending 225</b></td><td>blank</td></tr>
+    <tr><td>district</td><td>D11</td><td>D12</td><td><b>D12</b></td></tr>
+    <tr><td>size</td><td>5</td><td>7</td><td><b>6</b></td></tr>
+    <tr><td>income</td><td><b>4,800</b></td><td>blank</td><td>blank</td></tr>
+  </table>
+  <p class="small mt-s">The register alone says 5 members in D11 on an old phone. The master record says 6 members in D12 on the phone ending 225, and names the source of each value.</p>
+  <aside class="notes"><p>A parallel example, not from the lab files: one household of B04 that the match of Session 3 linked to a walk-in form and to a home visit. Cover the bold values (the survivors) and ask the room to choose each value with the rules of the previous slide before showing them. The size 7 on the walk-in form is reported; the visit verified 6. Figures from labs/_tools/practice_figures.py (master_record).</p></aside>
 </section>
 
-<section class="slide" id="guessing-cost" data-lo="LO6">
-  <div class="kicker">The stretch of Lab 2.4</div>
-  <h2>Guessing day first for a month-first branch loses 61% and corrupts 36%</h2>
-  <div class="bars">
-    <div class="row"><span>lost: no such date</span><div class="bar c-coral" style="--w:61%"></div><span class="val">11,625</span></div>
-    <div class="row"><span>wrong, silently</span><div class="bar c-purple" style="--w:36%"></div><span class="val">6,960</span></div>
-    <div class="row"><span>right by luck</span><div class="bar c-teal" style="--w:3%"></div><span class="val">620</span></div>
-  </div>
-  <p class="small mt">The 19,205 handouts of B05, parsed day first with unreadable values turned into "no date". The 6,960 are the dangerous ones: a real-looking date, in the wrong month.</p>
-  <aside class="notes"><p>From the Lab 2.4 stretch. The 620 that come out right are the dates whose day equals their month. A quarter built on these dates would move thousands of handouts between quarters and nothing would fail.</p></aside>
+<section class="slide" id="whole-row-fails" data-lo="LO3">
+  <div class="kicker">Lab 2.4, step 2</div>
+  <h2>Keeping one whole row suits no field: the first keeps old phones, the newest loses sizes</h2>
+  <table class="t small">
+    <tr><th>Rule, on households whose sources disagree</th><th>Phone right</th><th>District right</th><th>Size right</th></tr>
+    <tr><td>the first registration</td><td>5.9%</td><td>0.0%</td><td>66.1%</td></tr>
+    <tr><td>the newest record, whatever its source</td><td>87.1%</td><td>100%</td><td>39.4%</td></tr>
+  </table>
+  <p class="small mt-s">The newest record also leaves the size blank for 228 households: its call did not ask. A blank must never win over a value.</p>
+  <aside class="notes"><p>From the Lab 2.4 run, scored against the true values that the generator of the synthetic data knows. No real project has them; it has a sample checked by a person, which is how the network would test its rules before the pilot. The newest record is usually a call, and the call centre often counts relatives who stay for a while.</p></aside>
 </section>
 
-<section class="slide" id="units-evidence" data-lo="LO6">
+<section class="slide" id="rank-vs-recency" data-lo="LO3">
   <div class="kicker">Lab 2.4, step 3</div>
-  <h2>The weight per parcel shows which unit a number is in</h2>
+  <h2>Recency suits a value that changes; source rank suits a value one source measures better</h2>
   <table class="t small">
-    <tr><th>Branch, unit as labelled</th><th>Median per parcel</th><th>Reading</th></tr>
-    <tr><td>B01, kg</td><td>12.0</td><td>kilograms: the packing standard</td></tr>
-    <tr><td>B05, lb</td><td>26.4</td><td>pounds, labelled as pounds</td></tr>
-    <tr><td>B13, kg (1,312 rows)</td><td>26.4</td><td>pounds labelled as kilograms</td></tr>
-    <tr><td>B09, kg (150 rows)</td><td>above 9,000</td><td>grams typed into a kilogram field</td></tr>
+    <tr><th>Field, on households whose sources disagree</th><th>Recency</th><th>Rank: visit, register, call</th></tr>
+    <tr><td>phone</td><td><b>93.6%</b></td><td>5.9%</td></tr>
+    <tr><td>district</td><td><b>100%</b></td><td>38.0%</td></tr>
+    <tr><td>size</td><td>42.2%</td><td><b>89.0%</b></td></tr>
   </table>
-  <p class="small mt-s">Between 15 and 19.8 per parcel there is no value at all: the two clouds do not touch, so a rule can separate them.</p>
-  <aside class="notes"><p>From the Lab 2.4 run: 37,360 rows converted from labelled pounds, 1,312 rows at B13 from 14 September relabelled, 150 gram rows at B09. One pound is 0.45359237 kg. The mislabelled rows are all one branch after one date, which is what makes the rule defensible, and why the change log names branches.</p></aside>
+  <div class="callout note mt"><b>The network's rules:</b> phone and district by recency, size by rank. Over all 900 households: 79.9%, 94.3% and 95.7% right. One phone in five is still wrong, because no source holds the new number.</div>
+  <aside class="notes"><p>From the Lab 2.4 run. A visit is the best source of a size and a poor source of a district: a household seen in March may have moved by September. That is why the rule is chosen per field and never per source. The stretch of the lab treats a phone last confirmed before 2025 as unknown and sends it to the branch.</p></aside>
 </section>
 
-<section class="slide" id="blanks-stay" data-lo="LO1 LO6">
-  <div class="kicker">What cleaning must not do</div>
-  <h2>734 blank weights stay blank</h2>
+<section class="slide" id="survivorship-log" data-lo="LO3">
+  <div class="kicker">Lineage</div>
+  <h2>Every value names its source and date; the survivorship log counts what each source supplied</h2>
   <div class="cols cols-2">
-    <ul class="bullets">
-      <li>All at B09, 4 to 17 May: the scale was away for repair</li>
-      <li>A blank is not zero and is not 12 kg per parcel</li>
-      <li>Filling it is a decision about missing data, with consequences for every average of weight</li>
-      <li>The change log says "left missing", with the count</li>
+    <table class="t small">
+      <tr><th>Field</th><th>Rule</th><th>Values by source</th></tr>
+      <tr><td>phone</td><td>recency</td><td>call 506 · register 394</td></tr>
+      <tr><td>district</td><td>recency</td><td>call 476 · register 256 · visit 168</td></tr>
+      <tr><td>size</td><td>rank</td><td>register 582 · visit 318</td></tr>
+      <tr><td>income</td><td>rank</td><td>register 900</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>Each field adds up to 900: every household has a value and its source</li>
+      <li>Ties go to the later date, then the source name, so shuffled input gives the same table</li>
     </ul>
-    <div class="card c-purple"><h4>Tomorrow</h4><p class="small mb0">Day 3 asks why a value is missing before deciding what to do about it. This one has a known cause and a recorded date range.</p></div>
   </div>
-  <aside class="notes"><p>The provenance record of the logs already holds this limit. It is the fourth of the six patterns of Lab 3.1. The headline counts parcels and is not touched; a weight-based question would be.</p></aside>
+  <aside class="notes"><p>From the Lab 2.4 run: the fingerprint of the golden table is the same when the input is shuffled, which is the test of a rule that does not depend on the order of the records. The survivorship log is a section of the quality report on Day 4, beside the parse log and the extraction log.</p></aside>
 </section>
 
-<section class="slide" id="change-log" data-lo="LO6">
-  <div class="kicker">Lab 2.4, step 4</div>
-  <h2>The change log names every rule, its rows and its branches</h2>
-  <table class="t small">
-    <tr><th>Change</th><th>Rows</th><th>Branches</th></tr>
-    <tr><td>dates read as ISO</td><td>118,217</td><td>8 branches</td></tr>
-    <tr><td>dates read day first</td><td>52,731</td><td>B03, B08, B10, B11</td></tr>
-    <tr><td>dates read month first</td><td>38,672</td><td>B05, B13</td></tr>
-    <tr><td>pounds to kilograms</td><td>37,360</td><td>B05, B13</td></tr>
-    <tr><td>pounds labelled kg</td><td>1,312</td><td>B13</td></tr>
-    <tr><td>grams to kilograms</td><td>150</td><td>B09</td></tr>
-    <tr><td>weight missing, left missing</td><td>734</td><td>B09</td></tr>
-  </table>
-  <aside class="notes"><p>The date lines add up to the 209,620 rows after copies were dropped, and so do the weight lines once the 170,064 unchanged rows are added. The branch operations lead can confirm each line with one telephone call per branch: that is what a change log is for.</p></aside>
-</section>
-
-<section class="slide" id="check-date" data-lo="LO6">
+<section class="slide" id="check-survivorship" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
-  <h2>A date that could be two days</h2>
-  <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">A branch file holds <code>05/06/2026</code> and, further down, <code>09/27/2026</code>. How do you read the first date?</p>
+  <h2>Which rule for the household size?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3">
+    <p class="lead">The register has a size for every household; the call centre for about half, newer and often counting relatives who stay for a while; home visits for a third, counted in the home. Which rule do you write for the size?</p>
     <div class="opts">
-      <div class="opt" data-why="Applies the local habit to a file whose own rows contradict it">5 June: day first is the convention here</div>
-      <div class="opt" data-ok>6 May: the file holds a second part above 12, so the month comes first</div>
-      <div class="opt" data-why="Treats each value alone and discards what the rest of the file says">It cannot be known: set it aside as ambiguous</div>
-      <div class="opt" data-why="Lets a library decide value by value, which can read one file both ways">Either: let the date parser infer it</div>
+      <div class="opt" data-ok>Visit first, then register, then call centre, whatever the dates</div>
+      <div class="opt" data-why="Treats every field as one that changes; the newest size is often the least accurate">The most recent value wins</div>
+      <div class="opt" data-why="Takes completeness for accuracy; a visit counted the household">The register's value: it is complete</div>
+      <div class="opt" data-why="Invents a size nobody reported and loses the source of the value">The average of the sources that have a value</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> 27 cannot be a month, so in this file the second part is the day, for every row. The evidence is in the source, not in the value.</div>
+    <div class="callout tip why"><b>Why.</b> A size is measured better at a visit than it is reported on a call, so source rank decides. Recency suits values that change, such as the phone.</div>
   </div>
-  <aside class="notes"><p>Answer: B. If C is popular, agree that the value alone is ambiguous and ask what else they know about it: which file it came from.</p></aside>
+  <aside class="notes"><p>Answer: A. Ask what would change it: if visits were years old and households grew, a time limit on the visit would be added (visit first if less than two years old). Rules can combine rank and recency, as long as they are written down.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
-  <aside class="notes"><p>AI-tutor, hinting only, for format codes. Typical problems: deciding the layout on the first rows only (January dates are all ambiguous); pd.to_datetime with dayfirst=True and no format; converting the mislabelled pounds before computing the per-parcel evidence; filling blank weights. Every check prints a count; the last one verifies that the log lines add up to 209,620. The lab starts from G.logs_raw().</p></aside>
+  <aside class="notes"><p>AI-off for the first attempt at the rules. Typical problems: letting a blank win because it is newer; sorting without a tie-break, so that the result changes with the order of the input; choosing one rule for every field; dropping the source and date columns. If survive is not finished, the reference step stands in, so everyone reaches the survivorship log. The lab starts from data/raw/golden/ and needs nothing from Session 3.</p></aside>
 </section>
 
 <!-- ======================= CLOSING ======================= -->
@@ -470,11 +473,11 @@
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>No error is not correct</h4><p class="small mb0">The wrong encoding, the wrong date order and a doubled household all run without a message.</p></div>
-    <div class="card c-purple"><h4>Rows in = rows out + rows set aside</h4><p class="small mb0">210,000 = 380 + 732 + 208,888. Each line has a reason.</p></div>
-    <div class="card c-coral"><h4>Evidence lives in the source</h4><p class="small mb0">The layout, the unit and the encoding are decided per file or per line, and measured before they are trusted.</p></div>
+    <div class="card c-teal"><h4>Complete, or a loud failure</h4><p class="small mb0">Four checks per window. A cap, a busy answer or an outage never becomes a quiet partial extract.</p></div>
+    <div class="card c-purple"><h4>Every row on one line of a log</h4><p class="small mb0">1,300 forms = 1,209 parsed + 53 blank + 38 set aside. A conversion without a count is a guess.</p></div>
+    <div class="card c-coral"><h4>A rule per field, with its source</h4><p class="small mb0">Recency for the phone, rank for the size, and a source and date beside every value.</p></div>
   </div>
-  <aside class="notes"><p>Ask which of the four logs they would least like to defend to an assessor, and why. That is the one to rehearse before the capstone.</p></aside>
+  <aside class="notes"><p>Ask which of the four logs of the day (extraction, parse, threshold, survivorship) they would least like to defend to an assessor, and why. That is the one to rehearse before the capstone.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Day 3">
@@ -482,9 +485,9 @@
   <h2>Missing data and measurement: how far can the headline move?</h2>
   <ul class="bullets">
     <li>Household size is blank for 18% of the population of the question</li>
-    <li>Three reasons for a blank, and what each does to the estimate</li>
+    <li>Three reasons for a blank, and an audit drawn at two rates</li>
     <li>Three estimates of one number, then a range you can defend</li>
-    <li>Sizes that are recorded, and wrong</li>
+    <li>Sizes that are recorded and wrong, and a scale that was replaced</li>
   </ul>
   <aside class="notes"><p>Nothing to prepare. Day 3 starts from a supplied household table, so a participant who struggled today is not behind tomorrow. Ask them to reread the limits in the source note of the register tonight: two of them explain tomorrow's first lab.</p></aside>
 </section>

@@ -2,20 +2,20 @@
   <aside class="notes"><p>Days 1 and 2 dealt with what is in the files. Today is about what is not: values that are blank, rows that never arrived, and values that are recorded and wrong. No new tool is needed, only a household table and arithmetic. Every lab starts from the supplied table data/reference/household_q3.csv.gz, so yesterday's results are not required. This course gives ranges that follow from stated assumptions; intervals from sampling are the subject of DS-201.</p></aside>
 </section>
 
-<section class="slide" id="review-day-2" data-lo="LO3">
+<section class="slide" id="review-day-2" data-lo="LO4">
   <div class="kicker">Review of Day 2</div>
-  <h2>Rows that could not be joined</h2>
-  <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">After key repair, 732 log rows have no household: 421 carry an id that is not in the register and 311 are blank. What happens to them?</p>
+  <h2>Blanks that a loader made</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">53 intake forms had no income on paper. A quick conversion turned 871 more written amounts into blanks, uncounted. Had it run, what would today's analysis see?</p>
     <div class="opts">
-      <div class="opt" data-why="Lets an inner join remove them without a trace, so the join log no longer adds up">They drop out in the join; no action is needed</div>
-      <div class="opt" data-why="Invents a link from similarity; a wrong household gains parcels it never received">Each gets the most similar id in the register</div>
-      <div class="opt" data-ok>They go to a set-aside file with a reason, and the join log counts them</div>
-      <div class="opt" data-why="Keeps rows without a household in the table, where they enter totals but no district">They stay in the joined table with blank household fields</div>
+      <div class="opt" data-ok>924 missing incomes, most of them made by the loader</div>
+      <div class="opt" data-why="Believes coerced values are flagged; they look exactly like blank answers">53 missing incomes, and 871 conversion errors</div>
+      <div class="opt" data-why="Confuses coercion with imputation; nothing is filled in">No missing incomes: the loader fills what it cannot read</div>
+      <div class="opt" data-why="Takes a loader fault for chance; the blanks follow how each system writes money">871 incomes missing at random, and 53 for a reason</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Rows in equal rows out plus rows set aside: 210,000 = 380 + 732 + 208,888. A set-aside row keeps its reason so the branch can repair the key.</div>
+    <div class="callout tip why"><b>Why.</b> A blank made by code looks like one on the form. The first reason for a blank to rule out is our own loader.</div>
   </div>
-  <aside class="notes"><p>Answer: C. The 732 handouts happened. Today's theme begins here: these are missing data that you created, visibly, with a count. The rest of the day is about missing data nobody counted.</p></aside>
+  <aside class="notes"><p>Answer: A. The parse log of Lab 2.2 is what keeps the 871 out of today's analysis. Today's theme begins here: missing data that you would have created yourself. The rest of the day is about missing data nobody counted.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -29,8 +29,7 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Household size is blank for <b>18.1%</b> of the 35,665 households of the question</li>
-      <li>Without a size, a household cannot be classified as eligible or not</li>
-      <li>Dropping them, filling them, or reporting a range: each is right under one reason for the blank and wrong under another</li>
+      <li>Dropping, filling or a range: each is right under one reason for the blank and wrong under another</li>
     </ul>
     <div class="card c-teal"><h4>Where reasons come from</h4><p class="small mb0">From the people who produced the data, the source note, and data from outside. Rarely from the column itself.</p></div>
   </div>
@@ -46,7 +45,7 @@
     <tr><td><b>MAR</b> · at random given what is recorded</td><td>fields you can see: a branch, a date</td><td>biased, unless you work within those fields</td></tr>
     <tr><td><b>MNAR</b> · not at random</td><td>the missing value itself</td><td>biased, and the recorded data cannot show by how much</td></tr>
   </table>
-  <p class="small mt-s">The names are Rubin's (1976). They describe the relation between a blank and the data, not a property of a column: one column can hold all three.</p>
+  <p class="small mt-s">Rubin's terms (1976): a relation between a blank and the data, not a property of a column.</p>
   <aside class="notes"><p>Keep the definitions short and use the case for everything else. The third column is what matters for an analyst. Sources: Rubin, Inference and missing data, Biometrika 1976; van Buuren, Flexible Imputation of Missing Data, chapter 1.</p></aside>
 </section>
 
@@ -63,7 +62,7 @@
       <tr><td>B03, at the desk, from March 2025</td><td>4.1%</td></tr>
     </table>
     <ul class="bullets small">
-      <li>The source note of Day 1 holds both reasons: the old paper form of B03 and B11 had no size field; the online form and the call script offer sizes 1 to 6</li>
+      <li>The source note holds both reasons: an old paper form with no size field; online and phone lists that stop at 6</li>
       <li>A missing rate that differs between groups rules out MCAR. It does not tell MAR from MNAR</li>
     </ul>
   </div>
@@ -75,16 +74,41 @@
   <h2>The audit shows what the register cannot: blank sizes are large sizes</h2>
   <div class="cols cols-2">
     <div class="stack">
-      <div class="stat"><div class="big">7.2 · 5.3</div><div class="lbl">verified members on average: households with a blank size, and households with a recorded one</div></div>
+      <div class="stat"><div class="big">7.2 · 5.3</div><div class="lbl">verified members on average: blank size, recorded size</div></div>
     </div>
     <ul class="bullets">
-      <li>600 home visits in September 2026; the size was verified</li>
       <li>Of the households with a blank size, 68% have 7 members or more; of the others, 25%</li>
       <li>The value itself decided whether it was recorded: <b>MNAR</b></li>
-      <li>No table of the register alone could have shown this</li>
     </ul>
   </div>
   <aside class="notes"><p>From the Lab 3.1 run: 290 audited households with a blank size average 7.21 verified members, 289 with a recorded size average 5.26. The stretch makes the last bullet concrete: two columns with the same missing rate, one blank at random and one blank for large values, cannot be told apart from their recorded rows.</p></aside>
+</section>
+
+<section class="slide" id="audit-strata" data-lo="LO1">
+  <div class="kicker">How the audit was drawn</div>
+  <h2>The audit is a stratified sample: 300 from each group, at very different rates</h2>
+  <table class="t small">
+    <tr><th>Stratum, active households</th><th>Households</th><th>Visited</th><th>Rate</th><th>Verified mean size</th></tr>
+    <tr><td>size blank</td><td>6,704</td><td>300</td><td>4.5%</td><td>7.22</td></tr>
+    <tr><td>size recorded</td><td>30,629</td><td>300</td><td>1.0%</td><td>5.26</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> Pooling the 600 visits gives 6.24 members. Weighted by 1 ÷ rate, the mean is 5.61: half the visits come from the 18% with a blank size.</div>
+  <aside class="notes"><p>The network drew the audit this way on purpose: blank sizes are the question, so they were sampled more heavily. That is good design and bad pooling. Weighted mean: (6,704 × 7.22 + 30,629 × 5.26) ÷ 37,333 = 5.61. Within a stratum the visits are a simple random sample, so each stratum's mean is fine on its own; Lab 3.1 compares them, which is why it never needs the weights. Sources: Lohr, Sampling: Design and Analysis, chapter 3.</p></aside>
+</section>
+
+<section class="slide" id="recorded-rates" data-lo="LO1 LO2">
+  <div class="kicker">Keep the design with the data</div>
+  <h2>A sample can be used only if each row says its stratum and its rate</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>The audit file holds 600 verified sizes and nothing about how they were drawn</li>
+      <li>The design had to be rebuilt from the register</li>
+      <li>Record for every row: stratum, households in the stratum, number drawn, weight</li>
+      <li>Estimate within strata, then combine with the stratum shares; never pool</li>
+    </ul>
+    <div class="card c-purple"><h4>In the provenance record</h4><p class="small mb0">Coverage: "600 visits, 300 per stratum (size blank, size recorded)". Limits: "strata rebuilt from the register of 31 August".</p></div>
+  </div>
+  <aside class="notes"><p>A size filled in after the draw would put a household in the wrong stratum if the design were rebuilt from today's register, which is why the limit names the date. The same holds for any outside sample the network receives, such as a partner's survey: ask for the design with the file, or the file cannot be weighted.</p></aside>
 </section>
 
 <section class="slide" id="rows-not-cells" data-lo="LO1">
@@ -92,12 +116,12 @@
   <h2>B12 sent no rows for nine days of August</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>10 to 18 August 2026: not one log row from B12, and rows on every other day of nine months</li>
+      <li>10 to 18 August 2026: not one log row from B12</li>
       <li>No blank cell marks it. You find it only by counting rows per branch per day</li>
       <li>The households of its districts show fewer parcels than they received</li>
-      <li>No field to impute: the remedy is to ask the branch operations lead for the file, or to report the gap</li>
+      <li>Nothing to impute: ask the branch for the file, or report the gap</li>
     </ul>
-    <div class="card c-coral"><h4>A blank with a known cause</h4><p class="small mb0">734 weights at B09 are blank from 4 to 17 May: the scale was away. Cause and dates are recorded, so it is MAR. Parcels were counted as usual.</p></div>
+    <div class="card c-coral"><h4>A blank with a known cause</h4><p class="small mb0">734 weights at B09 are blank from 4 to 17 May: the scale was away for repair. A recorded cause and dates: MAR.</p></div>
   </div>
   <aside class="notes"><p>The B12 gap is the "week that never arrived" of the Day 1 inventory. Its cost becomes visible in Session 3: one district served by B12 looks below the standard under every assumption about sizes, and is not.</p></aside>
 </section>
@@ -128,7 +152,7 @@
       <div class="opt" data-why="Believes any gap that a form causes is random with respect to the data">MCAR, since a form is not a person; the mean is unbiased</div>
       <div class="opt" data-why="Gets the mechanism and reverses the direction: the large values are the ones removed">MNAR, since the value decides; the mean is too high</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Above 6 the size cannot be entered: whether it is blank depends on the size itself. The recorded sizes are a selection of the small ones.</div>
+    <div class="callout tip why"><b>Why.</b> Above 6 the size cannot be entered: the blank depends on the size itself, and the recorded sizes are the small ones.</div>
   </div>
   <aside class="notes"><p>Answer: B. Option A is the instructive mistake: the channel is recorded and the missing rate does depend on it, but conditioning on the channel does not make the blanks random. Within the online channel, it is still the large households that are blank.</p></aside>
 </section>
@@ -158,10 +182,10 @@
     <ul class="bullets">
       <li>29,204 households take part; 6,461 do not</li>
       <li>The 6,461 are larger, more often eligible, and receive 2 or 3 parcels per visit</li>
-      <li>Remove them, and the average of the eligible households that remain is too low</li>
+      <li>Without them, the average of the eligible households is too low</li>
       <li>1.985 is below the standard of 2: the network "fails"</li>
     </ul>
-    <div class="callout warn"><b>What goes wrong.</b> The code runs, no value was changed, and the result is reported as "the data". The assumption was never written down.</div>
+    <div class="callout warn"><b>What goes wrong.</b> No value changed, and the result is reported as "the data": the assumption was never written down.</div>
   </div>
   <aside class="notes"><p>The estimate: among households with a known size and income per member at most 1,000 SAR, parcels in the quarter divided by households, divided by three months. Most libraries drop rows with missing values silently in a group-by or a model; complete-case analysis is the default nobody chose.</p></aside>
 </section>
@@ -175,7 +199,7 @@
       <li>But most blank households have 7 members or more: 6,000 SAR over 7 is 857, eligible; over the imputed 5 it is 1,200, "not eligible"</li>
       <li>Their parcels leave the numerator with them</li>
     </ul>
-    <div class="card c-purple"><h4>And the spread shrinks</h4><p class="small mb0">6,461 households at exactly one size: the distribution of sizes gets a spike that was never there.</p></div>
+    <div class="card c-purple"><h4>And the spread shrinks</h4><p class="small mb0">6,461 households at one size: a spike that was never there.</p></div>
   </div>
   <aside class="notes"><p>The worked household is the same one as on Day 1, eligibility slide. Single-value imputation is acceptable for a field that feeds nothing downstream; it is poor exactly when a rule or a comparison depends on the field.</p></aside>
 </section>
@@ -209,67 +233,24 @@
     <tr><td>median imputed</td><td>2.003</td><td>11</td></tr>
     <tr class="hl"><td>imputed within groups</td><td>2.060</td><td>7</td></tr>
   </table>
-  <div class="callout warn mt"><b>Six districts change side.</b> D04, D08, D09, D12, D17 and D24 are below the standard by one method and above it by another. A director who acts on the first table sends help to the wrong places.</div>
+  <div class="callout warn mt"><b>Six districts change side.</b> D04, D08, D09, D12, D17 and D24 are below the standard by one method and above it by another: act on the first table and help goes to the wrong places.</div>
   <aside class="notes"><p>From the Lab 3.2 run. The overall difference, 0.075, looks small. Its effect on the decision is not: the list of districts to act on nearly halves. This is why the outcome asks for the estimate by district.</p></aside>
-</section>
-
-<section class="slide" id="synthetic-reveal" data-lo="LO5">
-  <div class="kicker">What only synthetic data can show</div>
-  <h2>With no size missing, the estimate would have been 2.062</h2>
-  <div class="bars">
-    <div class="row"><span>complete case</span><div class="bar c-coral" style="--w:100%"></div><span class="val">−0.077</span></div>
-    <div class="row"><span>median imputed</span><div class="bar c-purple" style="--w:77%"></div><span class="val">−0.059</span></div>
-    <div class="row"><span>imputed within groups</span><div class="bar c-teal" style="--w:3%"></div><span class="val">−0.002</span></div>
-  </div>
-  <p class="small mt">Distance from the value that complete data would have given. The generator knows the size every household would have reported; in real work this cell does not exist.</p>
-  <aside class="notes"><p>The reveal is in the last cell of Lab 3.2 and reads data/reference/sealed_sizes.csv.gz. Be careful with the lesson: imputation within groups is not always right. It was right here because the group field was strongly related to the missing value. In real work you cannot check, which is why the next session replaces "the answer" by "a range".</p></aside>
-</section>
-
-<section class="slide" id="unit-nonresponse" data-lo="LO1 LO5">
-  <div class="kicker">When whole answers are missing</div>
-  <h2>A survey's nonrespondents are not filled in: you go back for a sample of them</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>Phase 1 · phone</b>1,200 households sampled; 639 answer (53%)</div>
-    <div class="arrow">→</div><div class="step c-purple"><b>Phase 2 · follow-up</b>a random 1 in 4 of the 561 who did not: 140 visited at home, 123 answer</div>
-    <div class="arrow">→</div><div class="step c-coral"><b>Weight</b>each phase 2 answer stands for 561 ÷ 123 = 4.56 nonrespondents</div>
-  </div>
-  <div class="callout note mt"><b>Unit nonresponse</b> is a whole household with no answer, not a blank field. A small follow-up, chased hard, beats a large one chased lightly: it is the only evidence about the people who do not answer.</div>
-  <aside class="notes"><p>A parallel example: an October phone survey of the network, "did last month's parcels last the month?". Two-phase sampling for nonresponse means: take a random subsample of the nonrespondents, spend effort on them (a visit, a second language, a better time), and weight their answers by the inverse of the subsampling rate among responders. The 17 subsampled households who still did not answer are assumed to be like the 123 who did: say so. Figures from labs/_tools/practice_figures.py (nonresponse).</p></aside>
-</section>
-
-<section class="slide" id="nonresponse-weights" data-lo="LO1 LO5">
-  <div class="kicker">Three estimates of one share</div>
-  <h2>Weights for distance help a little; only the follow-up sees that nonrespondents differ</h2>
-  <div class="cols cols-2">
-    <table class="t small">
-      <tr><th>Method</th><th>"Parcels lasted"</th><th>Assumes</th></tr>
-      <tr><td>phone respondents only</td><td>64.8%</td><td>nonrespondents answer like respondents</td></tr>
-      <tr><td>weighted by distance class</td><td>63.4%</td><td>alike within near and far</td></tr>
-      <tr class="hl"><td>two-phase, with the follow-up</td><td>55.4%</td><td>the 123 speak for the 561</td></tr>
-    </table>
-    <ul class="bullets small">
-      <li>Class weights: near households answered 63% of the time (weight 1.58), far ones 42% (weight 2.40)</li>
-      <li>They fix the share of far households, not who answers within a class</li>
-      <li>The follow-up shows nonrespondents in difficulty more often: MNAR, measured</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>Two-phase arithmetic: (414 + 4.56 × 55) ÷ 1,200 = 55.4%. The generator's own value is 54.2%, which only synthetic data can show. Weighting classes are the survey version of imputing within groups: right when the class explains who answers. Report the weighted and the follow-up figures side by side when they differ, with the response rate of each phase.</p></aside>
 </section>
 
 <section class="slide" id="check-imputation" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
   <h2>Which estimate do you put first?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Sizes are blank mostly for large households, and branches hand out more parcels per visit to large households. Three estimates are on your desk. Which one do you present first, and why?</p>
+    <p class="lead">Sizes are blank mostly for large households, which receive more parcels per visit. Which of the three estimates do you present first?</p>
     <div class="opts">
       <div class="opt" data-why="Believes leaving the data untouched means making no assumption">Complete case: it changes no value</div>
       <div class="opt" data-why="Chooses by simplicity; one size for all misclassifies exactly the large households">Median: simple and easy to explain</div>
       <div class="opt" data-why="Averages three answers as if their errors were unrelated; two of them err in the same direction">The mean of the three, to be fair to each</div>
       <div class="opt" data-ok>Within groups: it uses a recorded field related to the size</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A method earns first place by its assumption, not by its result: within a parcels group, blank and recorded households are plausibly alike. The other estimates stay in the table.</div>
+    <div class="callout tip why"><b>Why.</b> A method earns first place by its assumption: within a parcels group, blank and recorded households are plausibly alike.</div>
   </div>
-  <aside class="notes"><p>Answer: D. The table still shows all three: outcome LO5 asks for a comparison table and a recommended estimate with its reason. If someone chooses by "the one closest to 2.062", remind them that 2.062 is not available outside this room.</p></aside>
+  <aside class="notes"><p>Answer: D. The table still shows all three: outcome LO5 asks for a comparison table and a recommended estimate with its reason. If someone chooses by the complete-data value revealed at the end of Lab 3.2, remind them that it is not available outside this room.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
@@ -278,18 +259,6 @@
 
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
-
-<section class="slide" id="answerable-question" data-lo="LO5">
-  <div class="kicker">Change the question</div>
-  <h2>"Which estimate is right?" cannot be answered. "How far can it move?" can</h2>
-  <div class="flow">
-    <div class="step c-coral"><b>1 · Logical bounds</b>assume nothing about the blank households</div>
-    <div class="arrow">→</div><div class="step c-purple"><b>2 · A plausible range</b>assumptions you can defend, stated</div>
-    <div class="arrow">→</div><div class="step c-teal"><b>3 · A recommendation</b>one estimate, its range, its reason</div>
-  </div>
-  <div class="callout note mt"><b>A sensitivity analysis</b> varies what you assumed and reports what happens to the conclusion. It does not make the missing data less missing.</div>
-  <aside class="notes"><p>The range of this session comes from assumptions, not from sampling: it would not shrink with more households, only with more knowledge about the blank ones. Intervals for sampling variation are DS-201. Sources: van Buuren, Flexible Imputation of Missing Data, on sensitivity analysis.</p></aside>
-</section>
 
 <section class="slide" id="logical-bounds" data-lo="LO5">
   <div class="kicker">Lab 3.3, step 1</div>
@@ -301,7 +270,7 @@
       <li><b>Highest:</b> exactly those that collected many are eligible</li>
       <li>No assumption about sizes can leave this interval</li>
     </ul>
-    <div class="card c-coral"><h4>Honest, and too wide</h4><p class="small mb0">The bounds straddle the standard of 2. They take "every blank household that collected nothing is eligible" as seriously as anything else.</p></div>
+    <div class="card c-coral"><h4>Honest, and too wide</h4><p class="small mb0">The bounds straddle the standard of 2: they treat the most extreme case as seriously as any other.</p></div>
   </div>
   <aside class="notes"><p>The recipe in the lab: sort the blank households by parcels, add them to the eligible group one at a time, track the running average, keep the minimum (and, sorted the other way, the maximum). These are worst-case bounds in the spirit of partial identification. Their use is to show the reader what the missing field could do at worst, before any assumption is spent.</p></aside>
 </section>
@@ -317,7 +286,7 @@
     <tr><td>imputed size + 2</td><td>2.020</td></tr>
     <tr><td>phone and online blanks are at least 7</td><td>2.040</td></tr>
   </table>
-  <p class="small mt-s">Recorded sizes never change. Only the guess is varied, by amounts the audit makes believable: blank households were about two members larger.</p>
+  <p class="small mt-s">Only the guesses vary, by amounts the audit makes believable.</p>
   <aside class="notes"><p>From the Lab 3.3 run. The estimate falls as imputed sizes grow: more blank households become eligible, and among them are households that collected little. The whole plausible range sits at or above 2: for the network as a whole, the conclusion does not depend on the assumption. For districts it can.</p></aside>
 </section>
 
@@ -329,7 +298,7 @@
     <div class="card c-purple"><h4>Depends · 3</h4><p class="small mb0">D09, D17, D24: between 1.98 and 2.02. Reported as "cannot be classified with these data".</p></div>
     <div class="card c-teal"><h4>At or above · 20</h4><p class="small mb0">Above the standard whichever scenario is taken.</p></div>
   </div>
-  <div class="callout tip mt"><b>Three verdicts, not two.</b> "Depends on the assumption" is a finding. It tells the director where one more audit would change a decision.</div>
+  <div class="callout tip mt"><b>Three verdicts, not two.</b> "Depends" is a finding: it shows where one more audit would change a decision.</div>
   <aside class="notes"><p>From the Lab 3.3 run. The four districts at 1.3 to 1.5 are the four under-covered districts of Day 1: the households that did register there are also served least.</p></aside>
 </section>
 
@@ -352,7 +321,7 @@
   <div class="kicker">Lab 3.3, step 4</div>
   <h2>A recommendation has four parts</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>The paragraph</h4><p class="small mb0">About 2.06 parcels per eligible household per month (2.02 to 2.07 under different assumptions about the 18% of households with no recorded size). Seven districts are below the standard under every assumption; for three the answer depends on it. We recommend filling blank sizes from similar households, because blank sizes are mostly large households.</p></div>
+    <div class="card c-teal"><h4>The paragraph</h4><p class="small mb0">About 2.06 parcels per eligible household per month (2.02 to 2.07 under different assumptions about the 18% with no recorded size). Seven districts are below the standard under every assumption; three depend on it. Blank sizes are filled from similar households, because they are mostly large households.</p></div>
     <ul class="bullets small">
       <li><b>An estimate</b>, not a list of three</li>
       <li><b>Its range</b>, and what was varied</li>
@@ -374,7 +343,7 @@
       <div class="opt" data-why="Averages two scenarios as if they were two measurements of the same thing">At the standard: the midpoint is 2.0</div>
       <div class="opt" data-why="Removes from the table exactly the district where the uncertainty matters">It is left out until sizes are complete</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> When the side of the line depends on the assumption, the honest verdict is "undecided", with the values. Acting on one of them is acting on an artefact of the imputation.</div>
+    <div class="callout tip why"><b>Why.</b> When the side of the line depends on the assumption, the honest verdict is "undecided", with both values.</div>
   </div>
   <aside class="notes"><p>Answer: A. Ask what would settle D17: verified sizes for its blank households, which is a small, targeted audit. A good sensitivity analysis ends with the cheapest piece of data that would remove the uncertainty.</p></aside>
 </section>
@@ -392,7 +361,7 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Household size is <b>reported by the household</b> at registration and is not verified</li>
-      <li>It passes every rule, an integer between 1 and 20, and no rule can see that 7 should have been 5</li>
+      <li>It passes every rule; no rule can see that 7 should have been 5</li>
       <li>Only a second measurement can: here, 289 audited households with a recorded size</li>
     </ul>
     <div class="card c-purple"><h4>Two kinds of error</h4><p class="small mb0"><b>Random:</b> up as often as down, for anybody.<br><b>Systematic:</b> in one direction, or for one kind of household.</p></div>
@@ -444,7 +413,7 @@
     <div class="row"><span>over-report, 2.6%</span><div class="bar c-coral" style="--w:51%"></div><span class="val">−0.055</span></div>
     <div class="row"><span>over-report, 5.2%</span><div class="bar c-coral" style="--w:100%"></div><span class="val">−0.107</span></div>
   </div>
-  <p class="small mt">Shift of the headline from 2.060, averaged over 200 simulated registers. Over-reporters enter the denominator as eligible and collect almost nothing: the desk hands out by the family card.</p>
+  <p class="small mt">Shift of the headline from 2.060, averaged over 200 simulated registers.</p>
   <aside class="notes"><p>From the Lab 3.4 run (GH_QUICK=1 uses 20 runs). The over-reporting model: a household with income per member between 1,000 and 1,350 SAR adds one or two members with probability 0.1, 0.2 or 0.4. Random error moves households across the line in both directions and mostly cancels; error in one direction does not.</p></aside>
 </section>
 
@@ -456,7 +425,6 @@
       <div class="stat"><div class="big">2.062 → 2.131</div><div class="lbl">the estimate with every size as reported, and with every size as it truly is</div></div>
     </div>
     <ul class="bullets">
-      <li>The direction was predictable from the audit; the size needed the simulation</li>
       <li>Missing sizes cost up to 0.077; mis-reported sizes cost 0.069</li>
       <li>Only the first had a column of blanks to warn you</li>
     </ul>
@@ -473,46 +441,46 @@
       <li>It disagrees with the recorded size for 1.5% of households that collected: a list for review</li>
       <li>It is silent about households that never collected: 323 eligible by the register, none in nine months</li>
     </ul>
-    <div class="callout warn"><b>What goes wrong.</b> Defining "eligible" as "collected regularly". Every eligible household that was not served leaves the denominator, and every district looks well served.</div>
+    <div class="callout warn"><b>What goes wrong.</b> Defining "eligible" as "collected regularly": unserved households leave the denominator, and every district looks well served.</div>
   </div>
   <aside class="notes"><p>The 323 are two groups the proxy cannot separate: households that over-reported and were turned away at the desk, and under-served households, who are the reason for the whole analysis. Use a proxy to flag records for review; do not let it redefine the question.</p></aside>
 </section>
 
 <section class="slide" id="instrument-change" data-lo="LO1">
-  <div class="kicker">When the question itself changes</div>
-  <h2>Ask the old and the new question side by side for a while, and link the series with the ratio</h2>
+  <div class="kicker">When the instrument changes</div>
+  <h2>Weigh on the old and the new scale side by side, and put the old readings on the new basis</h2>
   <div class="cols cols-2">
     <table class="t small">
-      <tr><th>Month</th><th>Old: last month</th><th>New: last 7 days</th><th>Ratio</th></tr>
-      <tr><td>2026-01</td><td>31.5%</td><td>24.8%</td><td>0.787</td></tr>
-      <tr><td>2026-02</td><td>32.1%</td><td>24.8%</td><td>0.773</td></tr>
-      <tr><td>2026-03</td><td>32.7%</td><td>25.1%</td><td>0.768</td></tr>
+      <tr><th>Weighed on both, 14 days</th><th>Old</th><th>New</th><th>Ratio</th></tr>
+      <tr><td>dry goods, 54 parcels</td><td>12.49 kg</td><td>12.02 kg</td><td>0.962</td></tr>
+      <tr><td>rice, 53 parcels</td><td>10.45 kg</td><td>10.05 kg</td><td>0.962</td></tr>
+      <tr><td>dates, 53 parcels</td><td>8.39 kg</td><td>8.06 kg</td><td>0.960</td></tr>
     </table>
     <ul class="bullets small">
-      <li>Share of households at the desk who say someone skipped a meal for lack of food; the wording changed in January 2026</li>
-      <li>Three months of overlap, half the households asked each version</li>
-      <li>Linking factor 0.776: October 2025 at 32.9% on the old question reads 25.5% on the new basis</li>
+      <li>B05 replaced its platform scale on 1 August 2026; the old one read about 4% high</li>
+      <li>Without the overlap, dry goods fall from 12.47 to 12.01 kg per parcel in August: the scale's drop</li>
+      <li>Factor 0.962: July reads 12.00 kg on the new basis, level with August</li>
     </ul>
   </div>
-  <aside class="notes"><p>A parallel series of the network, not from the lab files. Without the overlap the chart would fall from 34.3% in December 2025 to 24.8% in January 2026: about nine and a half points that are only the new wording. The factor is the overlap's new total divided by its old total; the three monthly ratios are within 0.02 of each other, which is what makes one factor defensible. Figures from labs/_tools/practice_figures.py (instrument_change).</p></aside>
+  <aside class="notes"><p>A parallel example of the network, not from the lab files. The factor is the overlap's new total divided by its old total; the ratios by kind agree within 0.002, which is what makes one factor defensible. The same method links a survey series across a changed question: ask both versions for a few months. Record the change, the overlap and the factor in the change log, and keep the original readings. Figures from labs/_tools/practice_figures.py (calibration_change).</p></aside>
 </section>
 
 <section class="slide" id="comparability-break" data-lo="LO1">
   <div class="kicker">When not to link</div>
-  <h2>If the ratio is not stable across months or groups, the series breaks: report two</h2>
+  <h2>If the ratio differs by group or drifts, one factor distorts: report the break</h2>
   <div class="cols cols-2">
     <table class="t small">
-      <tr><th>A partner network's overlap</th><th>Old</th><th>New</th><th>Ratio</th></tr>
-      <tr><td>at the desk, on a card</td><td>33.4%</td><td>30.1%</td><td>0.90</td></tr>
-      <tr class="hl"><td>by phone, read aloud</td><td>29.6%</td><td>16.8%</td><td>0.57</td></tr>
+      <tr><th>B09's overlap</th><th>Old</th><th>New</th><th>Ratio</th></tr>
+      <tr><td>light parcels, under 8 kg</td><td>6.12 kg</td><td>6.06 kg</td><td>0.99</td></tr>
+      <tr class="hl"><td>heavy parcels, 12 kg and over</td><td>13.41 kg</td><td>12.49 kg</td><td>0.93</td></tr>
     </table>
     <ul class="bullets small">
-      <li>One factor would move desk and phone households by different amounts</li>
-      <li>Break the series when the ratio drifts, differs by group, the reference period or definition changes, or there is no overlap</li>
+      <li>One factor would over-correct light parcels and under-correct heavy ones</li>
+      <li>Break the series when the ratio drifts, differs by group, or there is no overlap</li>
       <li>Then: two series with a marked break, and no trend drawn across it</li>
     </ul>
   </div>
-  <aside class="notes"><p>A second, unnamed partner network made the same change of wording and split its overlap by channel. Read aloud by phone, the new question lost more than the card at the desk: the instrument is the question and the way it is asked. Ask the room what a district comparison would show if one district registered mostly by phone. A changed instrument is measurement error that arrives on one date; Day 4's quality report names it as a limit.</p></aside>
+  <aside class="notes"><p>B09's old scale was wrong by more under a heavy load, which is common for mechanical scales. With a long enough overlap a factor per band, or a calibration curve, is defensible; with 14 days it is the most the data support. Ask what a comparison of kilograms per household between B05 and B09 would show across August if nobody had noticed. A changed instrument is measurement error that arrives on one date; Day 4's quality report names it as a limit.</p></aside>
 </section>
 
 <section class="slide" id="check-direction" data-lo="LO1">
@@ -526,7 +494,7 @@
       <div class="opt" data-ok>It falls: they enter the denominator and collect almost nothing</div>
       <div class="opt" data-why="Believes direction cannot be reasoned from the mechanism without a full audit">It cannot be said without verifying every household</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The error is in one direction and at the threshold: it adds households to the eligible group that the desk does not serve, so the average per eligible household goes down.</div>
+    <div class="callout tip why"><b>Why.</b> One direction, at the threshold: it adds eligible households the desk does not serve, so the average goes down.</div>
   </div>
   <aside class="notes"><p>Answer: C. This is the measurement-error scenario of LO1: the kind of error (systematic, self-report) and the direction of the bias (downwards). Ask what would reverse the direction: if desks handed out by the register instead of the family card, over-reporters would collect more, and the bias would be in the cost, not in the headline.</p></aside>
 </section>
@@ -540,7 +508,7 @@
   <div class="kicker">Day 3 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Why, before what</h4><p class="small mb0">The reason for a blank comes from the source note and from outside data, and it decides which remedy is honest.</p></div>
+    <div class="card c-teal"><h4>Why, before what</h4><p class="small mb0">The reason for a blank, from the source note and outside data, decides which remedy is honest.</p></div>
     <div class="card c-purple"><h4>An estimate, a range, a reason</h4><p class="small mb0">2.06, between 2.02 and 2.07; seven districts below under every assumption, three undecided.</p></div>
     <div class="card c-coral"><h4>A range covers what you varied</h4><p class="small mb0">Not the nine days of B12, and not sizes that were recorded wrong.</p></div>
   </div>
@@ -549,10 +517,10 @@
 
 <section class="slide dark" id="next" data-label="Day 4">
   <div class="kicker">Next · Day 4</div>
-  <h2>Validate and protect, then choose your capstone question</h2>
+  <h2>Validate, load and report, then choose your capstone question</h2>
   <ul class="bullets">
     <li>Rules that run on every rebuild, and a batch that breaks them</li>
-    <li>ID numbers replaced by a keyed hash, and an attempt to link them back</li>
+    <li>Loads that give the same table when they run twice, and a change feed with deletes</li>
     <li>The quality report, written from the outputs of one command</li>
     <li>Three capstone questions on a second extract with other faults</li>
   </ul>

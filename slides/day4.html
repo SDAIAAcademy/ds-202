@@ -1,19 +1,19 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Three days produced a dataset and an estimate with a range. Today makes both last: rules that run on every rebuild, identifiers that cannot be linked back, and one page that says what the dataset can and cannot support. Every lab starts from a supplied state: the joined table data/reference/joined_q3.csv.gz, the October batches, or the reference build. The capstone brief is handed out in the last session.</p></aside>
+  <aside class="notes"><p>Three days produced a dataset and an estimate with a range. Today makes both last: rules that run on every rebuild, loads that can run twice, and one page that says what the dataset can and cannot support. Every lab starts from a supplied state: the joined table data/reference/joined_q3.csv.gz, the October batches and deliveries, or the reference build. The capstone brief is handed out in the last session.</p></aside>
 </section>
 
 <section class="slide" id="review-day-3" data-lo="LO5">
   <div class="kicker">Review of Day 3</div>
   <h2>One number, or a number with a range</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Complete cases give 1.985 parcels per eligible household per month; imputing within groups gives 2.060; scenarios about the missing sizes run from 2.02 to 2.07. The standard is 2. What goes to the programmes director?</p>
+    <p class="lead">Complete cases give 1.985 parcels per eligible household per month; imputing within groups, 2.060; scenarios, 2.02 to 2.07. The standard is 2. What goes to the programmes director?</p>
     <div class="opts">
       <div class="opt" data-why="Treats dropping rows as the method that assumes nothing, although the dropped households are the larger ones">1.985: it uses only values that were recorded</div>
       <div class="opt" data-why="Reports the best single estimate and hides that it rests on an assumption about 18% of the households">2.060: it is the best estimate, so it is the answer</div>
       <div class="opt" data-ok>2.06, between 2.02 and 2.07, with the reason and the districts that stay below</div>
       <div class="opt" data-why="Averages methods as if each were an equally good measurement of the same thing">2.02: the mean of the two methods, to be fair to both</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The audit showed that blank sizes are large sizes, so complete cases are biased low. The range says how far the remaining assumption can move the figure.</div>
+    <div class="callout tip why"><b>Why.</b> Blank sizes are large sizes, so complete cases are biased low; the range shows how far the assumption moves the figure.</div>
   </div>
   <aside class="notes"><p>Answer: C. Seven districts are below the standard in every scenario and three change their verdict with the assumption. Today's last lab turns exactly this sentence into the headline of the quality report.</p></aside>
 </section>
@@ -28,8 +28,8 @@
   <h2>A repair fixes this file. A rule protects every file after it</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Day 2 repaired what was found: encodings, keys, date layouts, units</li>
-      <li>The next extract arrives in three months, from the same 14 branches, with faults nobody has seen yet</li>
+      <li>Day 2 parsed and reconciled what it found</li>
+      <li>The next extract arrives with faults nobody has seen yet</li>
       <li>A <b>rule</b> states what must hold. A program checks it on every rebuild and says which rows break it</li>
     </ul>
     <div class="card c-teal"><h4>The evidence of LO4</h4><p class="small mb0">A rule suite that passes on the clean build and fails, readably, on a corrupted batch.</p></div>
@@ -48,7 +48,7 @@
     <tr><td><b>Uniqueness</b></td><td>Does a key identify one row?</td><td><code>log_id</code> never repeats</td></tr>
     <tr><td><b>Consistency</b></td><td>Do fields and sources agree?</td><td>weight is 9 to 15 kg per parcel</td></tr>
   </table>
-  <p class="small mt-s">Frameworks name and count the dimensions differently. The names matter less than this: every rule in your suite says which one it tests.</p>
+  <p class="small mt-s">Frameworks name the dimensions differently; what matters is that every rule says which one it tests.</p>
   <aside class="notes"><p>Session 1 covers the first four, which need one column each. Consistency needs two columns or two sources and is Session 2. Timeliness, which many frameworks add, belongs to the provenance record of Day 1 (the refresh date), not to a row rule.</p></aside>
 </section>
 
@@ -88,7 +88,7 @@ schema.validate(df, lazy=True)</code></pre>
     <tr><td>validity: district_id is one of the 30 districts</td><td>district_id</td><td>2</td><td>D99</td></tr>
     <tr><td>type: handout_date is a date written YYYY-MM-DD</td><td>handout_date</td><td>5</td><td>03/07/2026</td></tr>
   </table>
-  <p class="small mt-s">The first 2,000 rows of the clean build, broken on purpose in five places. The same table, without the suite, raises no error anywhere.</p>
+  <p class="small mt-s">2,000 rows of the clean build, broken on purpose in five places.</p>
   <aside class="notes"><p>Each rule is given a name: the dimension, then what must hold. Without the name the library reports the check in its own words, which the owner of the data cannot read. The repeated log_id counts two rows because both copies fail.</p></aside>
 </section>
 
@@ -102,7 +102,7 @@ schema.validate(df, lazy=True)</code></pre>
       <li>Break a copy on purpose, one fault per rule, and watch each rule fail</li>
       <li>Decide in advance, per rule: does a failure <b>stop</b> the build, or <b>warn</b>?</li>
     </ul>
-    <div class="callout warn"><b>What goes wrong.</b> A suite is written after the cleaning, from the cleaned data, so that it passes. It then describes this file and protects nothing.</div>
+    <div class="callout warn"><b>What goes wrong.</b> A suite written from the cleaned data, so that it passes, describes this file and protects nothing.</div>
   </div>
   <aside class="notes"><p>Stop or warn is the stretch of Lab 4.1. A repeated key or an unknown district corrupts every count: stop. An odd weight leaves the parcel count intact: warn, and count it in the log. The decision is the network's, and it is written down before the failure happens.</p></aside>
 </section>
@@ -115,7 +115,7 @@ schema.validate(df, lazy=True)</code></pre>
       <div class="stat"><div class="big">0</div><div class="lbl">rows of the clean build fail "household_size between 1 and 20"</div></div>
     </div>
     <ul class="bullets">
-      <li>Lab 3.4: the audit found recorded sizes that differ from the verified size, more often above than below</li>
+      <li>Lab 3.4: the audit found recorded sizes that differ from verified ones</li>
       <li>Every one of those sizes is a whole number between 1 and 20</li>
       <li>A rule tests what a value <b>may be</b>. Whether it <b>is</b> so needs a second measurement</li>
     </ul>
@@ -201,7 +201,7 @@ def before_registration(df):
               &lt; date(df.registered_on)]</code></pre>
     <ul class="bullets small">
       <li>9 to 15 kg per parcel: all <b>377</b> rows of B05, and no row of any other branch</li>
-      <li>Handout on or after registration: <b>30</b> rows in 12 branches. A household cannot collect before it exists: a wrong key or a wrong date</li>
+      <li>Handout before registration: <b>30</b> rows in 12 branches: a wrong key or a wrong date</li>
       <li>Each rule skips rows that another rule already reports, so one fault gives one line</li>
     </ul>
   </div>
@@ -217,7 +217,7 @@ def before_registration(df):
   </div>
   <ul class="bullets small mt">
     <li>The logs say what went out; the donations source says what came in. No single table holds both</li>
-    <li>To compare them: the same unit, the same week, one row per branch. A small pipeline of its own</li>
+    <li>Compare in one unit, per week, one row per branch</li>
     <li>It catches a whole class of faults that leave every row plausible</li>
   </ul>
   <aside class="notes"><p>Every other branch handed out less than it received that week. The rule is coarse: stock carried over from earlier weeks could make an honest branch fail, so in production it would compare over a longer window or include opening stock. Say so: a cross-source rule encodes an assumption about the world, and the assumption belongs in the rule's description.</p></aside>
@@ -232,19 +232,8 @@ def before_registration(df):
     <tr><td>consistency: handout on or after registration</td><td>30</td><td>12 branches</td><td>the household id or the date of these handouts</td></tr>
     <tr><td>consistency across sources: handed out no more than received</td><td>1</td><td>B05</td><td>handed 20,005 kg, received 9,574 kg</td></tr>
   </table>
-  <div class="callout tip mt"><b>Ten lines in all.</b> Seven from the column rules, three from the rules you add. "Validation failed" helps nobody; a line that names the branch gets fixed.</div>
+  <div class="callout tip mt"><b>Ten lines:</b> seven from column rules, three from yours. A line that names the branch gets fixed.</div>
   <aside class="notes"><p>Without the three new rules, a week of pounds would have entered every weight total, and 30 misattributed handouts every household count, with seven failures reported and a feeling that validation had done its job.</p></aside>
-</section>
-
-<section class="slide" id="reject-or-quarantine" data-lo="LO4">
-  <div class="kicker">Recap of FN-104, as a rule of the build</div>
-  <h2>Reject the file, or set the rows aside?</h2>
-  <div class="cols cols-2">
-    <div class="card c-coral"><h4>Reject the file</h4><p class="small mb0">The fault is in how the file was made: a wrong unit, a wrong layout, a missing column. Every row of B05 is suspect. Send it back.</p></div>
-    <div class="card c-teal"><h4>Quarantine the rows</h4><p class="small mb0">The fault is in single rows: a blank key, a date before registration. Load the rest; set these aside with a reason and count them in the log.</p></div>
-  </div>
-  <p class="small mt">Either way the decision is made per rule, in advance, and the log shows it: rows in equal rows loaded plus rows set aside.</p>
-  <aside class="notes"><p>FN-104 (Lab 4.4) taught the choice on one daily file; do not teach it again, ask the room for the rule. What is new is that the decision is written per rule in the build of a joined table. This is the set-aside file of Day 2 again, now as policy. The third option, repairing silently inside the build, is the dangerous one: the reference build converts weights that are plainly in grams and records each change; ask the room whether a build should do that without telling anyone. It should tell: the change is in the log.</p></aside>
 </section>
 
 <section class="slide" id="check-cross-field" data-lo="LO4">
@@ -270,115 +259,110 @@ def before_registration(df):
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" id="minimise-first" data-lo="LO6">
-  <div class="kicker">Before any technique</div>
-  <h2>The safest field is the one that never entered the dataset</h2>
+<section class="slide" id="weekly-deliveries" data-lo="LO6">
+  <div class="kicker">From October, every week</div>
+  <h2>Load only what is new, and make a second run change nothing</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Lab 1.1 listed the fields the question needs. A name, a phone number and an ID number are not among them</li>
-      <li>They were needed for <b>one step</b>: matching the 300 walk-in records of Day 2</li>
-      <li>After that step they are dropped, and the dataset keeps a key that says "the same household" and nothing else</li>
+      <li>Branches now send their logs every week; the register is copied every night</li>
+      <li>Loading only what is new is fast, and easy to get wrong</li>
+      <li>A file arrives twice, a week comes back corrected, a scheduler re-runs a load after a time-out</li>
     </ul>
-    <div class="card c-purple"><h4>Minimise, then pseudonymise</h4><p class="small mb0">First ask whether the field is needed at all. Only for what remains: how to replace the identifier so that tables still join.</p></div>
+    <div class="card c-teal"><h4>Idempotent</h4><p class="small mb0">A load is idempotent when running it twice gives the same table as running it once: the only safe kind for a scheduler that retries.</p></div>
   </div>
-  <aside class="notes"><p>Under the Personal Data Protection Law, personal data is any data that can lead to identifying a person, directly or indirectly, and collection is limited to what the purpose needs. The purpose here was written down on Day 1: service coverage analysis for the quarter. Sources: Personal Data Protection Law.</p></aside>
+  <aside class="notes"><p>The week of B02 uploaded twice in the third quarter (380 rows in the join log) is what a non-idempotent load leaves behind. This session is the basic form of incremental loading; DS-405 takes it to scale (backfills, late data, reprocessing). Every file of Lab 4.3 is synthetic and small: 58 weekly files and a change feed of 476 events.</p></aside>
 </section>
 
-<section class="slide" id="pseudonymised-or-anonymised" data-lo="LO6">
-  <div class="kicker">Recap of FN-106</div>
-  <h2>Pseudonymised data is still personal data</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal"><h4>Pseudonymised</h4><p class="small mb0">Identifiers are replaced by codes. Linking back needs additional information, which is kept separately under its own controls. Somebody can still link back, so the data stays personal.</p></div>
-    <div class="card c-coral"><h4>Anonymised</h4><p class="small mb0">Nobody can link the data to a person any more, with any reasonable means. A much higher bar, and rarely reached by a table with one row per household.</p></div>
-  </div>
-  <p class="small mt">The national guideline names generalisation and aggregation among the techniques: age bands in place of ages, a year in place of a date. Lab 4.3 uses both.</p>
-  <aside class="notes"><p>FN-106 (Session 3 of its first day) taught the two words, the keyed hash and quasi-identifiers on guardian and student records; keep this slide to two minutes. What is new here is measured: how fast a plain hash falls to enumeration, and how much generalisation it takes to bring re-linkage down on 37,333 households. The guideline defines pseudonymisation as transforming the primary identifiers into codes so that direct identification is not feasible without additional information, which is kept separately; it states that pseudonymised data is considered personal data. Sources: Personal Data Destruction, Anonymization and Pseudonymisation Guideline.</p></aside>
-</section>
-
-<section class="slide" id="plain-hash-falls" data-lo="LO6">
-  <div class="kicker">Lab 4.3, steps 1 and 2</div>
-  <h2>"A hash cannot be reversed." Nobody needs to reverse it</h2>
+<section class="slide" id="append-twice" data-lo="LO6">
+  <div class="kicker">Lab 4.3, step 1</div>
+  <h2>An append load adds whatever it is given, and no error appears anywhere</h2>
   <div class="cols cols-2">
     <div class="stack">
-      <div class="stat"><div class="big">5,000 of 5,000</div><div class="lbl">people on a known list re-identified in a table of plain SHA-256 hashes</div></div>
+      <div class="stat"><div class="big">6,947 · 7,238 · 8,976</div><div class="lbl">rows of October: right; appended once; appended again after a re-run</div></div>
     </div>
-    <ul class="bullets">
-      <li>The same input gives the same hash, for everyone</li>
-      <li><b>List attack</b>: hash the ID numbers you hold; join</li>
-      <li><b>Enumeration</b>: an ID number has ten digits. Hash every possible one</li>
-      <li>The 2,000,000 numbers of the course range take seconds on a laptop; all ten-digit numbers take hours</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>From the Lab 4.3 run: two million candidates hashed in 6 to 12 seconds on one core, depending on the laptop, 37,333 of 37,333 households recovered; at that rate ten thousand million numbers take 8 to 17 hours, less on several cores. The ID numbers are synthetic, drawn from a range chosen so that the attack fits in the lab. Adding a fixed text to every number before hashing does not help once the text is known.</p></aside>
-</section>
-
-<section class="slide" id="keyed-hash" data-lo="LO6">
-  <div class="kicker">Lab 4.3, step 3</div>
-  <h2>A keyed hash: without the key, neither attack starts</h2>
-  <div class="cols cols-2">
-    <pre class="code" data-file="Lab 4.3 · HMAC"><code class="language-python">import hmac, hashlib, os
-
-key = os.environ["GHILAL_KEY"].encode()
-
-def pseudonym(s: str) -> str:
-    return hmac.new(key, s.encode(),
-        hashlib.sha256).hexdigest()[:16]</code></pre>
     <ul class="bullets small">
-      <li>Stable and unique: the same household has the same pseudonym in every table, so joins still work</li>
-      <li>The key is the "additional information": kept separately, never committed, never sent</li>
-      <li>A list attack without the key: 0 of 5,000</li>
-      <li>A new key gives new pseudonyms: two recipients cannot join their tables to each other</li>
+      <li>Once: B07's week 2 arrived twice and B11's week 3 sits beside its correction</li>
+      <li>After the re-run: 3,907 rows carry a log id that appears more than once</li>
+      <li>Every October count is too high, by an amount the scheduler decides</li>
     </ul>
   </div>
-  <aside class="notes"><p>HMAC is in the standard library; no package is needed. Where the key lives: an environment variable or a secrets store read at build time. The reference build falls back to a teaching key that is plainly labelled as not a secret, so that the course rebuilds without setup; a capstone repository must not do that. Sources: Python documentation, hmac; RFC 2104.</p></aside>
+  <aside class="notes"><p>From the Lab 4.3 run. Dropping exact duplicates afterwards does not repair it: the corrected week differs from its first version, so both stay. The fix belongs in the load, not after it.</p></aside>
 </section>
 
-<section class="slide" id="quasi-identifiers" data-lo="LO6">
+<section class="slide" id="partition-overwrite" data-lo="LO6">
+  <div class="kicker">Lab 4.3, step 2</div>
+  <h2>Overwrite by partition: delete the branch and week, then insert the file</h2>
+  <div class="cols cols-2">
+    <pre class="code" data-file="Lab 4.3 · overwrite"><code class="language-python">def overwrite_partition(table, path):
+    branch, week = partition_of(path)
+    keep = table[~((table.branch_id == branch)
+                   &amp; (table.week == week))]
+    return pd.concat([keep, read(path)])</code></pre>
+    <ul class="bullets small">
+      <li>A second arrival of a partition replaces the first; it never adds to it</li>
+      <li>Loaded once, twice, or with one day re-run: the same fingerprint, 6,947 rows in 56 partitions</li>
+      <li>B11's corrected week has 147 rows; a merge on log id would keep the 3 rows the branch removed</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The partition is the unit the source delivers: here a file per branch and week. Delete and insert must happen together, in one transaction in a database, or a crash between them leaves a hole. Table formats and warehouses offer the same operation as an overwrite of a partition; the idea does not depend on the tool.</p></aside>
+</section>
+
+<section class="slide" id="cdc-feed" data-lo="LO6">
+  <div class="kicker">The register, every night</div>
+  <h2>Change data capture: copy the changes, deletes included, in order</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>seq</th><th>op</th><th>row</th></tr>
+      <tr><td>1001</td><td>delete</td><td>none: consent withdrawn</td></tr>
+      <tr><td>1002</td><td>update</td><td>D23, size 1, active</td></tr>
+      <tr><td>1003</td><td>update</td><td>D17, size 6, closed</td></tr>
+      <tr><td>1004</td><td>insert</td><td>a new household</td></tr>
+      <tr><td>…</td><td>…</td><td>…</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>October: 476 events, 140 inserts, 300 updates, 36 deletes</li>
+      <li>Apply in <code>seq</code> order; the <b>watermark</b> is the last seq applied, and anything at or below it is skipped</li>
+      <li>The second file repeated 40 events, as an "at least once" feed may: skipped</li>
+      <li>The copy equals the register of 31 October: 3,104 households</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>From the Lab 4.3 run. Change data capture usually reads the database's own log of changes, so the source system does no extra work. The watermark is stored with the table and moves only after the events are applied; a run that dies halfway resumes from it. Applying the second file again leaves the copy and the watermark unchanged.</p></aside>
+</section>
+
+<section class="slide" id="updated-since-misses" data-lo="LO6">
   <div class="kicker">Lab 4.3, step 4</div>
-  <h2>The key holds, and ordinary fields still single households out</h2>
-  <div class="bars">
-    <div class="row"><span>district, exact date, exact size</span><div class="bar c-coral" style="--w:93%"></div><span class="val">92.8%</span></div>
-    <div class="row"><span>district, year, size band</span><div class="bar c-teal" style="--w:1%"></div><span class="val">0.0%</span></div>
-  </div>
-  <p class="small mt">Share of the 37,333 households whose combination of fields occurs exactly once.</p>
-  <ul class="bullets small mt-s">
-    <li>"They live in D09, registered on 14 March 2024, seven of them": a neighbour needs no key</li>
-    <li>A combination of ordinary fields that singles a person out is a <b>quasi-identifier</b></li>
-    <li>Generalised, the smallest group has 4 households; the partner can still count shared households</li>
-  </ul>
-  <aside class="notes"><p>Uniqueness is a simple measure and a pessimistic one: it assumes the attacker knows all three fields. It is still the right first number, because it costs one group-by. A smallest group of 4 is not a guarantee of anything; with a sensitive field in the table (income) even a group of 4 can reveal that all four are below the line. The table stays personal data and travels under an agreement.</p></aside>
-</section>
-
-<section class="slide" id="what-travels" data-lo="LO6">
-  <div class="kicker">Who may receive what</div>
-  <h2>The classification of the source decides the conditions of sharing</h2>
-  <div class="cols cols-3">
-    <div class="card c-coral"><h4>Stays inside</h4><p class="small mb0">Raw sources. Rows with identifiers as typed. The key.</p></div>
-    <div class="card c-purple"><h4>Under an agreement</h4><p class="small mb0">Household-level tables, pseudonymised and generalised: to named people, for one purpose, for a stated time.</p></div>
-    <div class="card c-teal"><h4>May be published</h4><p class="small mb0">Aggregates by district that single nobody out, the code, the rules, the report.</p></div>
-  </div>
-  <p class="small mt">The provenance records of Day 1 classified the register and the logs as Restricted. A table derived from them does not become Public by losing a column.</p>
-  <aside class="notes"><p>The data protection officer approves what leaves. The network applies the four national classification levels as its own policy; a charity is not a government entity, and this is a choice of the case, stated in the provenance records. Sources: Data Classification Policy; Data Sharing Policy.</p></aside>
-</section>
-
-<section class="slide" id="check-pseudonym" data-lo="LO6">
-  <div class="kicker">Checkpoint</div>
-  <h2>What must change before the table is sent?</h2>
-  <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">A table for a partner holds, per household: a keyed-hash pseudonym, the district, the exact registration date and the household size. The key is stored safely. What is the remaining risk, and the remedy?</p>
-    <div class="opts">
-      <div class="opt" data-why="Believes a keyed hash can be broken like a plain one; without the key no candidate can be tested">The pseudonym can be enumerated; use a longer hash</div>
-      <div class="opt" data-ok>Date, district and size single households out; send the year and a size band</div>
-      <div class="opt" data-why="Takes the absence of names and numbers for anonymity, and ignores what the other fields reveal together">None: without names and ID numbers the table is anonymous</div>
-      <div class="opt" data-why="Removes the one field the partner needs to count shared households, and leaves the identifying ones">The pseudonym links tables; remove it and keep the other fields</div>
+  <h2>A copy of the rows "updated since" cannot see a deleted row</h2>
+  <div class="cols cols-2">
+    <div class="stack">
+      <div class="stat"><div class="big">36 of 36</div><div class="lbl">households deleted at the source in October that stay in the copy</div></div>
     </div>
-    <div class="callout tip why"><b>Why.</b> With exact fields, 92.8% of households have a combination nobody else has. Generalising the date and the size brings that to almost none and costs the purpose nothing.</div>
+    <ul class="bullets small">
+      <li>A deleted row has no "updated" row to send</li>
+      <li>These households withdrew their consent: keeping them breaks a promise and inflates every count</li>
+      <li>Use a change feed with deletes, a delete flag at the source, or a periodic full reload compared by key</li>
+    </ul>
   </div>
-  <aside class="notes"><p>Answer: B. Option C is the belief this session exists to remove. Ask what the partner needs the table for; the answer (counting households both serve) is what decides which fields can be coarsened without loss.</p></aside>
+  <aside class="notes"><p>"Updated since" extracts are the most common incremental load, because any table with an updated_at column offers one. They are fine for inserts and updates. Write the limit into the provenance record when it is the only route, and schedule the full reload. The load log of the lab records both tables: the method, the rows, and the watermark or the last arrival.</p></aside>
+</section>
+
+<section class="slide" id="check-load" data-lo="LO6">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which change makes the load safe to re-run?</h2>
+  <div class="quiz" data-type="single" data-lo="LO6">
+    <p class="lead">A nightly job appends each branch's weekly file to the logs table. The scheduler re-ran Monday's job after a time-out, and B11 re-sent week 3 corrected, under the same file name. Which change makes the load safe?</p>
+    <div class="opts">
+      <div class="opt" data-why="Removes the re-run's copies but keeps both versions of the corrected week, whose rows differ">Drop exact duplicate rows after each load</div>
+      <div class="opt" data-ok>Delete the branch and week, then insert the file</div>
+      <div class="opt" data-why="Blocks the correction too: it arrives under a file name already seen">Load only file names not seen before</div>
+      <div class="opt" data-why="Removes the safety net instead of making a repeat harmless; someone will re-run it by hand">Stop the scheduler from retrying</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Overwriting the partition makes a second arrival replace the first, whether it is a copy or a correction, so one run and two runs give the same table.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. Ask what the deletes of the register need that this does not give: a change feed or a full reload, because a deleted household sends no file at all.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-3" data-auto="lab" data-lab="4.3">
-  <aside class="notes"><p>AI-off for the first attempt. Every ID number is synthetic. Typical problems: hashing the integer instead of its text, so the hashes do not match; writing the key into the notebook or a file; counting unique combinations instead of the share of rows in them. Enumerating two million numbers takes a few seconds on a laptop CPU; GH_QUICK=1 tries 200,000. The lab starts from the reference cleaning of the register. No model is called.</p></aside>
+  <aside class="notes"><p>AI-tutor, hinting only. Typical problems: deleting the partition from the file instead of from the table; applying events in file order instead of seq order; moving the watermark before the event is applied; comparing the copy with the register without sorting. Each check prints a fingerprint, so two runs can be compared at a glance. The lab starts from data/raw/deliveries/ and needs nothing from earlier labs.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
@@ -395,10 +379,22 @@ def pseudonym(s: str) -> str:
   </div>
   <ul class="bullets small mt">
     <li><code>uv run python build_dataset.py</code>: under a minute on a laptop for 40,000 registrations and 210,000 log rows</li>
-    <li>Nothing is edited by hand between the raw files and the outputs, so anybody can run it again</li>
+    <li>Nothing is edited by hand between raw files and outputs</li>
     <li>A rebuild is compared with the last one: the same rows, the same content</li>
   </ul>
-  <aside class="notes"><p>The reference build is what the labs of Days 2 to 4 wrote, in one file of about 300 lines. Open it and scroll once: participants recognise their own functions. A notebook is where a step is worked out; the build is where it lives afterwards. In the lab, the fingerprint of the rebuilt table equals that of the reference table.</p></aside>
+  <aside class="notes"><p>The reference build does what the labs of Days 2 to 4 practised, on the full sources, in one file of about 300 lines. Open it and scroll once: participants recognise their own functions. A notebook is where a step is worked out; the build is where it lives afterwards. In the lab, the fingerprint of the rebuilt table equals that of the reference table.</p></aside>
+</section>
+
+<section class="slide" id="keyed-hash" data-lo="LO6">
+  <div class="kicker">Applying FN-106 in the build</div>
+  <h2>Minimise, replace identifiers with a keyed pseudonym, generalise what travels</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Minimise</h4><p class="small mb0">Name, phone and ID number serve matching, then leave. The dataset keeps a household key.</p></div>
+    <div class="card c-purple"><h4>Keyed hash</h4><p class="small mb0">HMAC with a key kept outside the repository. A plain hash falls to a list of known ID numbers.</p></div>
+    <div class="card c-coral"><h4>Generalise</h4><p class="small mb0">Exact date, district and size single out most households; the year and a size band, almost none.</p></div>
+  </div>
+  <p class="small mt">Pseudonymised data is still personal data: a household table travels only under an agreement.</p>
+  <aside class="notes"><p>FN-106 taught pseudonymisation, the keyed hash and quasi-identifiers; this slide places them in the build. pseudonym() in build_dataset.py is HMAC-SHA256 with the key read from GHILAL_KEY; the reference build falls back to a teaching key plainly labelled as not a secret, which a capstone repository must not do. On the 37,333 active households, district, exact registration date and exact size are unique for more than nine in ten. Sources: Personal Data Destruction, Anonymization and Pseudonymisation Guideline; Python documentation, hmac.</p></aside>
 </section>
 
 <section class="slide" id="report-parts" data-lo="LO6">
@@ -428,7 +424,7 @@ def pseudonym(s: str) -> str:
             f"(plausible range {lo} to {hi}; "
             f"standard {facts['standard']})")</code></pre>
     <ul class="bullets small">
-      <li>The next rebuild changes the numbers. A typed number stays, and the report then describes a dataset that no longer exists</li>
+      <li>A typed number stays when the next rebuild changes the data</li>
       <li>The lab checks it: every number in your headline must occur in the facts the build wrote</li>
       <li>An AI-assistant may improve the wording after your draft exists. The numbers still come from the build</li>
     </ul>
@@ -460,7 +456,7 @@ def pseudonym(s: str) -> str:
     <tr class="hl"><td>set_aside.csv</td><td>log row, keys as typed</td><td>stays inside</td></tr>
   </table>
   <ul class="bullets small mt-s">
-    <li>The set-aside rows keep each key exactly as the desk typed it, because somebody must repair it. That makes the file useful to the branch and unfit to travel</li>
+    <li>Set-aside rows keep each key as typed, so the branch can repair it: useful inside, unfit to travel</li>
     <li>A scan for identifier patterns in every output is one more rule of the build</li>
   </ul>
   <aside class="notes"><p>The lab's scan searches each column for a household id, a ten-digit number starting with 1 and a mobile number, and finds them in one file only. In a capstone repository the set-aside rows appear as log id, branch and reason; the key as typed stays out. The classification of each output follows the provenance record of its sources (LO2).</p></aside>
@@ -508,10 +504,10 @@ def pseudonym(s: str) -> str:
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Rules run every time</h4><p class="small mb0">Written from the dictionary, named by dimension, tested on a broken copy. Some faults show only between two fields or two sources.</p></div>
-    <div class="card c-purple"><h4>A key, then generalise</h4><p class="small mb0">A plain hash falls to a list. A keyed hash holds; exact dates and sizes still single households out.</p></div>
+    <div class="card c-purple"><h4>Load twice, same table</h4><p class="small mb0">Overwrite a partition; apply a change feed in order from a watermark. An "updated since" copy cannot see a delete.</p></div>
     <div class="card c-coral"><h4>The report is built, the limits are written</h4><p class="small mb0">Numbers from the build. Limits from you: the fault, its size, what it does to the decision.</p></div>
   </div>
-  <aside class="notes"><p>Go back over the four days in one sentence each: describe the sources before touching them; repair with rules and counts; say why a value is missing and how far the answer can move; make it rebuildable and safe to share. The capstone asks for all four on data nobody has cleaned for them.</p></aside>
+  <aside class="notes"><p>Go back over the four days in one sentence each: describe the sources before touching them; repair with rules and counts; say why a value is missing and how far the answer can move; make it rebuildable, safe to re-run and safe to share. The capstone asks for all four on data nobody has cleaned for them.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Capstone">
