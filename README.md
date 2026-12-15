@@ -79,6 +79,7 @@ The brief, the three questions and the rubric are in [`labs/capstone/README.md`]
 - FN-101 Python for Data and AI Work
 - FN-104 SQL and Data Wrangling
 - FN-106 Responsible Data and AI Practice in the Kingdom
+- DS-201 Statistical Inference by Simulation
 - Writes SQL joins and group-by queries without assistance
 - Setup: a laptop CPU with uv, or Google Colab. No key, account or model is needed. Run 00_setup_check and the two-hour pre-work notebook before Day 1; see labs/README.md.
 

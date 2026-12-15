@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.3.1 (2026-12-15)
+
+- Prerequisite: DS-201 Statistical Inference by Simulation is added, because day 3 relies on its weighting by the inverse of the sampling rate. Day 3, session 1: the notes of `audit-strata` open with one recall line citing DS-201 for that weighting; the slide is unchanged.
+
 ## 2027.3.0 (2026-12-15)
 
 Day 2 and day 4 session 3 are rebuilt around extraction, parsing, golden records and incremental loads. Encodings, keys and cardinality, and pseudonymisation are taught in the prerequisites (FN-104 and FN-106) and recalled here.

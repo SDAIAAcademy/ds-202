@@ -93,7 +93,7 @@
     <tr><td>size recorded</td><td>30,629</td><td>300</td><td>1.0%</td><td>5.26</td></tr>
   </table>
   <div class="callout warn mt"><b>What goes wrong.</b> Pooling the 600 visits gives 6.24 members. Weighted by 1 ÷ rate, the mean is 5.61: half the visits come from the 18% with a blank size.</div>
-  <aside class="notes"><p>The network drew the audit this way on purpose: blank sizes are the question, so they were sampled more heavily. That is good design and bad pooling. Weighted mean: (6,704 × 7.22 + 30,629 × 5.26) ÷ 37,333 = 5.61. Within a stratum the visits are a simple random sample, so each stratum's mean is fine on its own; Lab 3.1 compares them, which is why it never needs the weights. Sources: Lohr, Sampling: Design and Analysis, chapter 3.</p></aside>
+  <aside class="notes"><p>Recall from DS-201: when groups are drawn at different rates, each row is weighted by the inverse of its sampling rate, the number of households it stands for, so that the mean answers the question about the whole population; here the same weights are applied to an audit the network received. The network drew the audit this way on purpose: blank sizes are the question, so they were sampled more heavily. That is good design and bad pooling. Weighted mean: (6,704 × 7.22 + 30,629 × 5.26) ÷ 37,333 = 5.61. Within a stratum the visits are a simple random sample, so each stratum's mean is fine on its own; Lab 3.1 compares them, which is why it never needs the weights. Sources: Lohr, Sampling: Design and Analysis, chapter 3.</p></aside>
 </section>
 
 <section class="slide" id="recorded-rates" data-lo="LO1 LO2">
