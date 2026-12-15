@@ -208,4 +208,4 @@ A rebuildable dataset for one of three synthetic questions, in a public reposito
 
 SDAIA Academy · Data Science Track · Data Acquisition, Preparation and Quality
 
-Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit df9ed5d
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit df9ed5d
