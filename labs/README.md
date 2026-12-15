@@ -55,8 +55,8 @@ Run `00_setup_check.ipynb` once, then work through `00_prework.ipynb` (about two
 | Day 1 | Session 2 · Files, APIs and databases | [`D1_2_load_logs_page.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_2_load_logs_page.ipynb) |
 | Day 1 | Session 3 · Provenance and sharing basis | [`D1_3_write_provenance_records.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_3_write_provenance_records.ipynb) |
 | Day 1 | Session 4 · Coverage and sampling frames | [`D1_4_compare_registrations_open.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D1_4_compare_registrations_open.ipynb) |
-| Day 2 | Session 1 · Paginated APIs, retries and complete extracts | [`D2_1_page_api_complete.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_page_api_complete.ipynb) |
-| Day 2 | Session 2 · Parsing traps: quoted commas, separators and leading zeros | [`D2_2_parse_intake_forms.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_parse_intake_forms.ipynb) |
+| Day 2 | Session 1 · Paging, retries and complete extracts | [`D2_1_page_api_complete.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_1_page_api_complete.ipynb) |
+| Day 2 | Session 2 · Parsing traps in forms and CSV files | [`D2_2_parse_intake_forms.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_2_parse_intake_forms.ipynb) |
 | Day 2 | Session 3 · Matching without a clean key | [`D2_3_match_300_records.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_3_match_300_records.ipynb) |
 | Day 2 | Session 4 · Golden records and survivorship rules | [`D2_4_build_golden_records.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D2_4_build_golden_records.ipynb) |
 | Day 3 | Session 1 · Why data go missing | [`D3_1_classify_six_missingness.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_1_classify_six_missingness.ipynb) |
@@ -65,7 +65,7 @@ Run `00_setup_check.ipynb` once, then work through `00_prework.ipynb` (about two
 | Day 3 | Session 4 · Measurement error and proxies | [`D3_4_simulate_self_report.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D3_4_simulate_self_report.ipynb) |
 | Day 4 | Session 1 · Quality dimensions as rules | [`D4_1_write_type_range.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_1_write_type_range.ipynb) |
 | Day 4 | Session 2 · Cross-field and cross-source checks | [`D4_2_add_three_consistency.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_2_add_three_consistency.ipynb) |
-| Day 4 | Session 3 · Incremental loads: change data capture and idempotence | [`D4_3_load_batches_idempotent.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_load_batches_idempotent.ipynb) |
+| Day 4 | Session 3 · Incremental loads and change capture | [`D4_3_load_batches_idempotent.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_3_load_batches_idempotent.ipynb) |
 | Day 4 | Session 4 · A data-quality report | [`D4_4_draft_quality_report.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-202/blob/main/labs/D4_4_draft_quality_report.ipynb) |
 | Capstone | The brief | [`capstone/README.md`](capstone/README.md) |
 | After the course | The follow-up task | [`follow_up.md`](follow_up.md) |

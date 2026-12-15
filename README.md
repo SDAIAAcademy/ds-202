@@ -31,9 +31,9 @@ Participants assemble an analysis dataset for a fictional food bank network from
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
 | Day 1 | Find and document the sources | Start from the question, not the files; Files, APIs and databases; Provenance and sharing basis; Coverage and sampling frames | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Extract, parse and reconcile | Paginated APIs, retries and complete extracts; Parsing traps: quoted commas, separators, currency text and leading zeros; Matching without a clean key; Golden records and survivorship rules | [`slides/day2.html`](slides/day2.html) |
+| Day 2 | Extract, parse and reconcile | Paging, retries and complete extracts; Parsing traps in forms and CSV files; Matching without a clean key; Golden records and survivorship rules | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Missing data and measurement | Why data go missing; Imputation and its cost; Sensitivity ranges; Measurement error and proxies | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Validate, load and report | Quality dimensions as rules; Cross-field and cross-source checks; Incremental loads: change data capture and idempotence; A data-quality report | [`slides/day4.html`](slides/day4.html) |
+| Day 4 | Validate, load and report | Quality dimensions as rules; Cross-field and cross-source checks; Incremental loads and change capture; A data-quality report | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone project presentations |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 

@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Lab 4.3 · Load it twice, get the same table
 #
-# Day 4 · Session 3 (Incremental loads: change data capture and idempotence) · 25 min.
+# Day 4 · Session 3 (Incremental loads and change capture) · 25 min.
 #
 # From October the branches send their logs every week instead of once a quarter, and the register is copied
 # every night. Rebuilding everything each time is slow; loading only what is new is fast, and easy to get wrong.

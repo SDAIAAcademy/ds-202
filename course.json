@@ -253,7 +253,7 @@
       "deck": "slides/day2.html",
       "sessions": [
         {
-          "title": "Paginated APIs, retries and complete extracts",
+          "title": "Paging, retries and complete extracts",
           "outcomes": [
             "Prove a paged extract complete with four checks",
             "Retry only what may pass, with backoff, a limit and Retry-After",
@@ -291,7 +291,7 @@
           "summary": "Four checks prove a paged extract complete; retries have a limit, and a failure stops the build loudly"
         },
         {
-          "title": "Parsing traps: quoted commas, separators, currency text and leading zeros",
+          "title": "Parsing traps in forms and CSV files",
           "outcomes": [
             "Count the fields of every row and set aside rows a comma broke",
             "Parse amounts written with three conventions and Arabic-Indic digits, tested against known values",
@@ -655,7 +655,7 @@
           "summary": "Faults that show only between two fields or two sources, reported so a branch can act"
         },
         {
-          "title": "Incremental loads: change data capture and idempotence",
+          "title": "Incremental loads and change capture",
           "outcomes": [
             "Show why an append load is not safe to re-run",
             "Overwrite a partition so that a re-run changes nothing",

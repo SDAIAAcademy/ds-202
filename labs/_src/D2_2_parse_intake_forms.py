@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Lab 2.2 · 1,300 forms, every value accounted for
 #
-# Day 2 · Session 2 (Parsing traps) · 25 min.
+# Day 2 · Session 2 (Parsing traps in forms and CSV files) · 25 min.
 #
 # In October the network ran an intake drive: 1,300 households filled in a form, on three collection systems. The
 # forms arrive as one file. Three traps sit in it, and each one runs without an error: a comma that splits a row,

@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Lab 2.1 · A complete extract, or a loud failure
 #
-# Day 2 · Session 1 (Paginated APIs, retries and complete extracts) · 25 min.
+# Day 2 · Session 1 (Paging, retries and complete extracts) · 25 min.
 #
 # The network's warehouse system lends its stock movements through an API: pages of 500 records, chained by a
 # cursor. The service is busy at times, it limits how fast you may ask, and it returns at most 2,500 records for
