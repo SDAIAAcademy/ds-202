@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.4.2"
+version: "2027.5.0"
 deck: "day1"
 day: 1
 language: "en"

@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.4.2"
+version: "2027.5.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -29,7 +29,7 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4
 
 - **Expectations and final prep**: the rubric, a rebuild from a fresh clone, then the first defences
 - **Defences**: eight minutes each with a live rebuild and one corrupted input, then four minutes of questions
-- **Exit check, review and closing**: the supervised check, the trainer's review, the follow-up task
+- **Review and closing**: the trainer's review, remaining questions, the follow-up task
 
 #### [capstone#rubric] The rubric
 

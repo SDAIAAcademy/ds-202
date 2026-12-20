@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T08:38:03Z",
-    "version": "2027.4.2",
-    "commit": "8a8bd25"
+    "at": "2026-12-20T13:20:00Z",
+    "version": "2027.5.0",
+    "commit": "60a214e"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1554,7 +1554,7 @@
       "n": 2,
       "session": 0,
       "title": "How the presentations run",
-      "text": "Capstone How the presentations run Expectations and final prep the rubric, a rebuild from a fresh clone, then the first defences Defences eight minutes each with a live rebuild and one corrupted input, then four minutes of questions Exit check, review and closing the supervised check, the trainer's review, the follow-up task",
+      "text": "Capstone How the presentations run Expectations and final prep the rubric, a rebuild from a fresh clone, then the first defences Defences eight minutes each with a live rebuild and one corrupted input, then four minutes of questions Review and closing the trainer's review, remaining questions, the follow-up task",
       "href": "../slides/capstone.html#agenda"
     },
     {

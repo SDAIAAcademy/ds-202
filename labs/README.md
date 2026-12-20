@@ -78,4 +78,4 @@ The notebooks are generated from the percent-format sources in `labs/_src/` by `
 
 ## AI assistance in the labs
 
-Each lab says which mode applies. **AI-off**: the first attempt is your own. **AI-tutor**: an assistant may explain syntax or an error and gives hints only. **AI-assistant**: allowed for a named part (the wording of the report in Lab 4.4), after your own draft. The entry quiz and the exit check are supervised and AI-off. In the capstone, assistance is allowed in full. In every mode: no personal data, synthetic or real, goes to an external assistant.
+Each lab says which mode applies. **AI-off**: the first attempt is your own. **AI-tutor**: an assistant may explain syntax or an error and gives hints only. **AI-assistant**: allowed for a named part (the wording of the report in Lab 4.4), after your own draft. In the capstone, assistance is allowed in full. In every mode: no personal data, synthetic or real, goes to an external assistant.
