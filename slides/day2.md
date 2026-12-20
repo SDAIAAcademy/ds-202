@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.4.0"
+version: "2027.4.2"
 deck: "day2"
 day: 2
 language: "en"
@@ -267,7 +267,7 @@ forms.merge(slips, on="form_no",
 | C | 318 | 14 | 38: unquoted comma |
 | All | 1,209 | 53 | 38 |
 
-1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 732 set aside + 208,888 joined.
+1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 811 set aside + 208,809 joined.
 
 #### [day2#check-parse] A conversion without an error
 
@@ -310,7 +310,7 @@ Course map: Day 2 of 4, session 3 of 4
 
 *The problem*
 
-- A satellite point of B04 and B05 in Ramadan: a name, a district, a phone for seven in ten
+- A satellite point of B04 and B05 in Ramadan: a name, a district, a phone for 78%
 - 4,937 active households of the two branches to search
 - Staff labelled 848 candidate pairs by hand: 255 true, 593 not
 
@@ -329,7 +329,7 @@ Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs s
 
 #### [day2#threshold-trade] Raise the threshold on the name score: what happens to the two errors?
 
-*On 848 labelled pairs*
+*On 367 labelled same-district pairs*
 
 | Rule | Accepted | False | False-match rate | Missed of 255 |
 | --- | --- | --- | --- | --- |
@@ -363,7 +363,7 @@ Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs s
 
 *Checkpoint*
 
-**Question:** A false match credits one family with another's parcels. On labelled pairs: name ≥ 70 accepts 331 with 102 false; name ≥ 95 accepts 125 with 5 false; name and phone accepts 173 with 0 false. Which do you automate?
+**Question:** A false match credits one family with another's parcels. On labelled same-district pairs: name ≥ 70 accepts 331 with 102 false; name ≥ 95 accepts 125 with 5 false; name and phone accepts 173 with 0 false. Which do you automate?
 
 - A. Name ≥ 70: it finds the most matches
 - B. Name ≥ 95: 4.0% false is good enough
@@ -480,7 +480,7 @@ Neither suits every field. The newest record also leaves the size blank for 228 
 
 *Checkpoint*
 
-**Question:** The register has a size for every household; the call centre for about half, newer and often counting relatives who stay for a while; home visits for a third, counted in the home. Which rule do you write for the size?
+**Question:** The register has a size for every household; the call centre for about a third, newer and often counting relatives who stay for a while; home visits for a third, counted in the home. Which rule do you write for the size?
 
 - A. Visit first, then register, then call centre, whatever the dates
 - B. The most recent value wins

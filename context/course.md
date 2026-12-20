@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.4.0"
+version: "2027.4.2"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -406,7 +406,7 @@ Anything joined to a Restricted source is at least Restricted.
 
 - A. All households registered with the network
 - B. Registrations 2021-01-03 to 2026-09-28; households that never registered are absent
-- C. 40,000 rows, 11 columns, 4.4 MB
+- C. 40,000 rows, 11 columns, 5.0 MB
 - D. Extract taken on 2026-10-04 from the register
 
 #### [day1#lab-1-3] Two provenance records
@@ -477,7 +477,7 @@ With an inner join the table has 28 tidy rows, and 2,523 households leave the an
 - A survey estimate, with no published margin of error
 - The survey's "low income" is not the network's eligibility rule
 
-> **What goes wrong.** Reading the ratio as a fact about the register: "178 fabricated households". The denominator is the uncertain part.
+> **What goes wrong.** Reading the ratio as a fact about the register: "173 fabricated households". The denominator is the uncertain part.
 
 #### [day1#missing-units] Under-coverage is whole households missing, and not by chance
 
@@ -798,7 +798,7 @@ forms.merge(slips, on="form_no",
 | C | 318 | 14 | 38: unquoted comma |
 | All | 1,209 | 53 | 38 |
 
-1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 732 set aside + 208,888 joined.
+1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 811 set aside + 208,809 joined.
 
 #### [day2#check-parse] A conversion without an error
 
@@ -841,7 +841,7 @@ Course map: Day 2 of 4, session 3 of 4
 
 *The problem*
 
-- A satellite point of B04 and B05 in Ramadan: a name, a district, a phone for seven in ten
+- A satellite point of B04 and B05 in Ramadan: a name, a district, a phone for 78%
 - 4,937 active households of the two branches to search
 - Staff labelled 848 candidate pairs by hand: 255 true, 593 not
 
@@ -860,7 +860,7 @@ Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs s
 
 #### [day2#threshold-trade] Raise the threshold on the name score: what happens to the two errors?
 
-*On 848 labelled pairs*
+*On 367 labelled same-district pairs*
 
 | Rule | Accepted | False | False-match rate | Missed of 255 |
 | --- | --- | --- | --- | --- |
@@ -894,7 +894,7 @@ Blocking: 311,703 candidate pairs instead of 1,481,100, and all 255 true pairs s
 
 *Checkpoint*
 
-**Question:** A false match credits one family with another's parcels. On labelled pairs: name ≥ 70 accepts 331 with 102 false; name ≥ 95 accepts 125 with 5 false; name and phone accepts 173 with 0 false. Which do you automate?
+**Question:** A false match credits one family with another's parcels. On labelled same-district pairs: name ≥ 70 accepts 331 with 102 false; name ≥ 95 accepts 125 with 5 false; name and phone accepts 173 with 0 false. Which do you automate?
 
 - A. Name ≥ 70: it finds the most matches
 - B. Name ≥ 95: 4.0% false is good enough
@@ -1011,7 +1011,7 @@ Neither suits every field. The newest record also leaves the size blank for 228 
 
 *Checkpoint*
 
-**Question:** The register has a size for every household; the call centre for about half, newer and often counting relatives who stay for a while; home visits for a third, counted in the home. Which rule do you write for the size?
+**Question:** The register has a size for every household; the call centre for about a third, newer and often counting relatives who stay for a while; home visits for a third, counted in the home. Which rule do you write for the size?
 
 - A. Visit first, then register, then call centre, whatever the dates
 - B. The most recent value wins
@@ -1109,7 +1109,7 @@ Course map: Day 3 of 4, session 1 of 4
 
 > **Recap.** An estimate is biased when its error leans one way, not by chance.
 
-| The blank depends on | Dropping the rows | Rubin's name (1976) |
+| The blank depends on | Dropping the rows | Its name |
 | --- | --- | --- |
 | nothing | loses precision (wider intervals), adds no bias | MCAR, missing completely at random |
 | fields you can see: a branch, a date | biased, unless you work within those fields | MAR, missing at random |
@@ -1162,7 +1162,7 @@ What a blank depends on is its mechanism: a relation to the data, not a property
 - Record for every row: stratum, households in the stratum, number drawn, weight
 - Estimate within strata, then combine with the stratum shares; never pool
 
-- **In the provenance record.** Coverage: "600 visits, 300 per stratum (size blank, size recorded)". Limits: "strata rebuilt from the register of 31 August".
+- **In the provenance record.** Coverage: "600 visits, 300 per stratum (size blank, size recorded)". Limits: "strata rebuilt from the register extract of 4 October".
 
 #### [day3#rows-not-cells] B12 sent no rows for nine days of August
 
@@ -1744,7 +1744,7 @@ Course map: Day 4 of 4, session 2 of 4
 
 - B05 sent pounds: a parcel of about 12 kg is about 26 pounds
 - One parcel in pounds: 26, **inside** 5 to 50. Passes
-- Two or three parcels in pounds: 53 or 79. Fails
+- Two or three parcels: 53 or 79. Most fail
 - The value is fine on its own. It is wrong **for its number of parcels**
 
 #### [day4#cross-field] Two rules across fields
@@ -1995,7 +1995,7 @@ def headline(facts):
 - Household size is missing for **18.1%** of the 35,665 households, and more often for large ones
 - For D09, D17 and D24 the verdict against the standard depends on the assumption: **undecided**
 - B12 sent no rows for 10 to 18 August: its districts look less served than they were
-- 811 log rows could not be tied to a household; they are set aside, not counted
+- 811 log rows are set aside, not counted: 732 match no household, 79 are dated before registration
 - D29 and D30 have no row in the open table of 2022: coverage of need cannot be stated there
 - Sizes are reported by households and not verified
 

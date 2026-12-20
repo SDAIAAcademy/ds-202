@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-15T23:55:05Z",
-    "version": "2027.4.0",
-    "commit": "da7448a"
+    "at": "2026-12-20T08:38:03Z",
+    "version": "2027.4.2",
+    "commit": "8a8bd25"
   },
   "lang": "en",
   "dir": "ltr",
@@ -303,7 +303,7 @@
       "n": 33,
       "session": 3,
       "title": "Which coverage line passes a reviewer?",
-      "text": "Checkpoint Which coverage line passes a reviewer? You are writing the coverage field of the register record. Which line lets a stranger decide what the data can answer? All households registered with the network Registrations 2021-01-03 to 2026-09-28; households that never registered are absent 40,000 rows, 11 columns, 4.4 MB Extract taken on 2026-10-04 from the register",
+      "text": "Checkpoint Which coverage line passes a reviewer? You are writing the coverage field of the register record. Which line lets a stranger decide what the data can answer? All households registered with the network Registrations 2021-01-03 to 2026-09-28; households that never registered are absent 40,000 rows, 11 columns, 5.0 MB Extract taken on 2026-10-04 from the register",
       "href": "../slides/day1.html#check-provenance"
     },
     {
@@ -357,7 +357,7 @@
       "n": 39,
       "session": 4,
       "title": "What does a coverage of 118% say about D03?",
-      "text": "A ratio above 1 What does a coverage of 118% say about D03? D03: 1,113 registered households against an estimate of 940 The frame describes 2022; the district has grown since A survey estimate, with no published margin of error The survey's \"low income\" is not the network's eligibility rule What goes wrong. Reading the ratio as a fact about the register: \"178 fabricated households\". The denominator is the uncertain part.",
+      "text": "A ratio above 1 What does a coverage of 118% say about D03? D03: 1,113 registered households against an estimate of 940 The frame describes 2022; the district has grown since A survey estimate, with no published margin of error The survey's \"low income\" is not the network's eligibility rule What goes wrong. Reading the ratio as a fact about the register: \"173 fabricated households\". The denominator is the uncertain part.",
       "href": "../slides/day1.html#over-100"
     },
     {
@@ -600,7 +600,7 @@
       "n": 21,
       "session": 2,
       "title": "The parse log: every form is on one line, with a reason",
-      "text": "The evidence of the session The parse log: every form is on one line, with a reason System Amount parsed Blank on the form Row set aside A 501 19 0 B 390 20 0 C 318 14 38: unquoted comma All 1,209 53 38 1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 732 set aside + 208,888 joined.",
+      "text": "The evidence of the session The parse log: every form is on one line, with a reason System Amount parsed Blank on the form Row set aside A 501 19 0 B 390 20 0 C 318 14 38: unquoted comma All 1,209 53 38 1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 811 set aside + 208,809 joined.",
       "href": "../slides/day2.html#parse-log"
     },
     {
@@ -636,7 +636,7 @@
       "n": 25,
       "session": 3,
       "title": "300 handouts were written on paper, with a name and no id",
-      "text": "The problem 300 handouts were written on paper, with a name and no id A satellite point of B04 and B05 in Ramadan: a name, a district, a phone for seven in ten 4,937 active households of the two branches to search Staff labelled 848 candidate pairs by hand: 255 true, 593 not Two errors, two prices Missed match: a handout stays uncounted, and you can see it. False match: one family is credited with another's parcels, and it looks like a success.",
+      "text": "The problem 300 handouts were written on paper, with a name and no id A satellite point of B04 and B05 in Ramadan: a name, a district, a phone for 78% 4,937 active households of the two branches to search Staff labelled 848 candidate pairs by hand: 255 true, 593 not Two errors, two prices Missed match: a handout stays uncounted, and you can see it. False match: one family is credited with another's parcels, and it looks like a success.",
       "href": "../slides/day2.html#no-key"
     },
     {
@@ -654,7 +654,7 @@
       "n": 27,
       "session": 3,
       "title": "Raise the threshold on the name score: what happens to the two errors?",
-      "text": "On 848 labelled pairs Raise the threshold on the name score: what happens to the two errors? Rule Accepted False False-match rate Missed of 255 name score ≥ 70 331 102 30.8% 26 name score ≥ 85 145 16 11.0% 126 name score ≥ 95 125 5 4.0% 135 No threshold gives both. Even at 95, five accepted pairs are the wrong household, and more than half of the true pairs are missed.",
+      "text": "On 367 labelled same-district pairs Raise the threshold on the name score: what happens to the two errors? Rule Accepted False False-match rate Missed of 255 name score ≥ 70 331 102 30.8% 26 name score ≥ 85 145 16 11.0% 126 name score ≥ 95 125 5 4.0% 135 No threshold gives both. Even at 95, five accepted pairs are the wrong household, and more than half of the true pairs are missed.",
       "href": "../slides/day2.html#threshold-trade"
     },
     {
@@ -681,7 +681,7 @@
       "n": 30,
       "session": 3,
       "title": "Which rule goes into the build?",
-      "text": "Checkpoint Which rule goes into the build? A false match credits one family with another's parcels. On labelled pairs: name ≥ 70 accepts 331 with 102 false; name ≥ 95 accepts 125 with 5 false; name and phone accepts 173 with 0 false. Which do you automate? Name ≥ 70: it finds the most matches Name ≥ 95: 4.0% false is good enough Name and phone, with the rest sent to review None: match all 300 by hand",
+      "text": "Checkpoint Which rule goes into the build? A false match credits one family with another's parcels. On labelled same-district pairs: name ≥ 70 accepts 331 with 102 false; name ≥ 95 accepts 125 with 5 false; name and phone accepts 173 with 0 false. Which do you automate? Name ≥ 70: it finds the most matches Name ≥ 95: 4.0% false is good enough Name and phone, with the rest sent to review None: match all 300 by hand",
       "href": "../slides/day2.html#check-threshold"
     },
     {
@@ -762,7 +762,7 @@
       "n": 39,
       "session": 4,
       "title": "Which rule for the household size?",
-      "text": "Checkpoint Which rule for the household size? The register has a size for every household; the call centre for about half, newer and often counting relatives who stay for a while; home visits for a third, counted in the home. Which rule do you write for the size? Visit first, then register, then call centre, whatever the dates The most recent value wins The register's value: it is complete The average of the sources that have a value",
+      "text": "Checkpoint Which rule for the household size? The register has a size for every household; the call centre for about a third, newer and often counting relatives who stay for a while; home visits for a third, counted in the home. Which rule do you write for the size? Visit first, then register, then call centre, whatever the dates The most recent value wins The register's value: it is complete The average of the sources that have a value",
       "href": "../slides/day2.html#check-survivorship"
     },
     {
@@ -843,7 +843,7 @@
       "n": 6,
       "session": 1,
       "title": "A blank can depend on nothing, on what you see, or on the value itself",
-      "text": "Why a value is blank A blank can depend on nothing, on what you see, or on the value itself Recap. An estimate is biased when its error leans one way, not by chance. The blank depends on Dropping the rows Rubin's name (1976) nothing loses precision (wider intervals), adds no bias MCAR, missing completely at random fields you can see: a branch, a date biased, unless you work within those fields MAR, missing at random the missing value itself biased, by an amount the recorded data cannot show MNAR, missing not at random What a blank depends on is its mechanism: a relation to the data, not a property of a column.",
+      "text": "Why a value is blank A blank can depend on nothing, on what you see, or on the value itself Recap. An estimate is biased when its error leans one way, not by chance. The blank depends on Dropping the rows Its name nothing loses precision (wider intervals), adds no bias MCAR, missing completely at random fields you can see: a branch, a date biased, unless you work within those fields MAR, missing at random the missing value itself biased, by an amount the recorded data cannot show MNAR, missing not at random What a blank depends on is its mechanism: a relation to the data, not a property of a column.",
       "href": "../slides/day3.html#three-mechanisms"
     },
     {
@@ -879,7 +879,7 @@
       "n": 10,
       "session": 1,
       "title": "A sample can be used only if each row says its stratum and its rate",
-      "text": "Keep the design with the data A sample can be used only if each row says its stratum and its rate The audit file holds 600 verified sizes but not how they were drawn: the design was rebuilt from the register Record for every row: stratum, households in the stratum, number drawn, weight Estimate within strata, then combine with the stratum shares; never pool In the provenance record Coverage: \"600 visits, 300 per stratum (size blank, size recorded)\". Limits: \"strata rebuilt from the register of 31 August\".",
+      "text": "Keep the design with the data A sample can be used only if each row says its stratum and its rate The audit file holds 600 verified sizes but not how they were drawn: the design was rebuilt from the register Record for every row: stratum, households in the stratum, number drawn, weight Estimate within strata, then combine with the stratum shares; never pool In the provenance record Coverage: \"600 visits, 300 per stratum (size blank, size recorded)\". Limits: \"strata rebuilt from the register extract of 4 October\".",
       "href": "../slides/day3.html#recorded-rates"
     },
     {
@@ -1311,7 +1311,7 @@
       "n": 15,
       "session": 2,
       "title": "What else is wrong at B05?",
-      "text": "What a column rule cannot see What else is wrong at B05? 278 · 377 rows of B05 caught by \"5 to 50 kg\", and rows of B05 that are wrong B05 sent pounds: a parcel of about 12 kg is about 26 pounds One parcel in pounds: 26, inside 5 to 50. Passes Two or three parcels in pounds: 53 or 79. Fails The value is fine on its own. It is wrong for its number of parcels",
+      "text": "What a column rule cannot see What else is wrong at B05? 278 · 377 rows of B05 caught by \"5 to 50 kg\", and rows of B05 that are wrong B05 sent pounds: a parcel of about 12 kg is about 26 pounds One parcel in pounds: 26, inside 5 to 50. Passes Two or three parcels: 53 or 79. Most fail The value is fine on its own. It is wrong for its number of parcels",
       "href": "../slides/day4.html#pounds-inside-range"
     },
     {
@@ -1482,7 +1482,7 @@
       "n": 34,
       "session": 4,
       "title": "Limits: what this dataset cannot support",
-      "text": "Part 6 Limits: what this dataset cannot support Household size is missing for 18.1% of the 35,665 households, and more often for large ones For D09, D17 and D24 the verdict against the standard depends on the assumption: undecided B12 sent no rows for 10 to 18 August: its districts look less served than they were 811 log rows could not be tied to a household; they are set aside, not counted D29 and D30 have no row in the open table of 2022: coverage of need cannot be stated there Sizes are reported by households and not verified",
+      "text": "Part 6 Limits: what this dataset cannot support Household size is missing for 18.1% of the 35,665 households, and more often for large ones For D09, D17 and D24 the verdict against the standard depends on the assumption: undecided B12 sent no rows for 10 to 18 August: its districts look less served than they were 811 log rows are set aside, not counted: 732 match no household, 79 are dated before registration D29 and D30 have no row in the open table of 2022: coverage of need cannot be stated there Sizes are reported by households and not verified",
       "href": "../slides/day4.html#limits"
     },
     {

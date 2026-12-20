@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.4.0"
+version: "2027.4.2"
 deck: "day3"
 day: 3
 language: "en"
@@ -71,7 +71,7 @@ Course map: Day 3 of 4, session 1 of 4
 
 > **Recap.** An estimate is biased when its error leans one way, not by chance.
 
-| The blank depends on | Dropping the rows | Rubin's name (1976) |
+| The blank depends on | Dropping the rows | Its name |
 | --- | --- | --- |
 | nothing | loses precision (wider intervals), adds no bias | MCAR, missing completely at random |
 | fields you can see: a branch, a date | biased, unless you work within those fields | MAR, missing at random |
@@ -124,7 +124,7 @@ What a blank depends on is its mechanism: a relation to the data, not a property
 - Record for every row: stratum, households in the stratum, number drawn, weight
 - Estimate within strata, then combine with the stratum shares; never pool
 
-- **In the provenance record.** Coverage: "600 visits, 300 per stratum (size blank, size recorded)". Limits: "strata rebuilt from the register of 31 August".
+- **In the provenance record.** Coverage: "600 visits, 300 per stratum (size blank, size recorded)". Limits: "strata rebuilt from the register extract of 4 October".
 
 #### [day3#rows-not-cells] B12 sent no rows for nine days of August
 

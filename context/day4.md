@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.4.0"
+version: "2027.4.2"
 deck: "day4"
 day: 4
 language: "en"
@@ -201,7 +201,7 @@ Course map: Day 4 of 4, session 2 of 4
 
 - B05 sent pounds: a parcel of about 12 kg is about 26 pounds
 - One parcel in pounds: 26, **inside** 5 to 50. Passes
-- Two or three parcels in pounds: 53 or 79. Fails
+- Two or three parcels: 53 or 79. Most fail
 - The value is fine on its own. It is wrong **for its number of parcels**
 
 #### [day4#cross-field] Two rules across fields
@@ -452,7 +452,7 @@ def headline(facts):
 - Household size is missing for **18.1%** of the 35,665 households, and more often for large ones
 - For D09, D17 and D24 the verdict against the standard depends on the assumption: **undecided**
 - B12 sent no rows for 10 to 18 August: its districts look less served than they were
-- 811 log rows could not be tied to a household; they are set aside, not counted
+- 811 log rows are set aside, not counted: 732 match no household, 79 are dated before registration
 - D29 and D30 have no row in the open table of 2022: coverage of need cannot be stated there
 - Sizes are reported by households and not verified
 

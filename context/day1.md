@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.4.0"
+version: "2027.4.2"
 deck: "day1"
 day: 1
 language: "en"
@@ -390,7 +390,7 @@ Anything joined to a Restricted source is at least Restricted.
 
 - A. All households registered with the network
 - B. Registrations 2021-01-03 to 2026-09-28; households that never registered are absent
-- C. 40,000 rows, 11 columns, 4.4 MB
+- C. 40,000 rows, 11 columns, 5.0 MB
 - D. Extract taken on 2026-10-04 from the register
 
 #### [day1#lab-1-3] Two provenance records
@@ -461,7 +461,7 @@ With an inner join the table has 28 tidy rows, and 2,523 households leave the an
 - A survey estimate, with no published margin of error
 - The survey's "low income" is not the network's eligibility rule
 
-> **What goes wrong.** Reading the ratio as a fact about the register: "178 fabricated households". The denominator is the uncertain part.
+> **What goes wrong.** Reading the ratio as a fact about the register: "173 fabricated households". The denominator is the uncertain part.
 
 #### [day1#missing-units] Under-coverage is whole households missing, and not by chance
 
