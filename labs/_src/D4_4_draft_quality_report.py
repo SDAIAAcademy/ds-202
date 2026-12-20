@@ -150,7 +150,8 @@ def limits(facts: dict) -> list:
         f"For {', '.join(facts['depends_on_assumption'])} the verdict against the standard changes with the assumption "
         f"about the missing sizes: report them as undecided, not as below or above.",
         f"Branch B12 sent no log rows for {facts['b12_gap']}; the figure of its districts understates what was handed out.",
-        f"{facts['set_aside']} log rows could not be tied to a household and are set aside with their reason, not counted.",
+        f"{facts['set_aside']} log rows are set aside with their reason, not counted: most match no household "
+        f"in the register, the rest are dated before the household registered.",
         f"Districts {' and '.join(facts['no_frame'])} have no row in the open table of 2022: coverage of the population "
         f"in need cannot be stated for them.",
         "Household size is reported by the household; the audit of Day 3 found sizes overstated more often than "

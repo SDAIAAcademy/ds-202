@@ -244,8 +244,8 @@ forms.merge(slips, on="form_no",
     <tr><td>C</td><td>318</td><td>14</td><td>38: unquoted comma</td></tr>
     <tr class="hl"><td>All</td><td>1,209</td><td>53</td><td>38</td></tr>
   </table>
-  <p class="small mt-s frag">1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 732 set aside + 208,888 joined.</p>
-  <aside class="notes"><p>A reference table: read one line per system, then ask whether the forms add up. Press: they do, and so does the join log of the build. In the lab every parsed amount is checked against the amount on the form, which a synthetic dataset allows. In real work the test is a sample of forms read by a person, and a handful of tricky values written into the tests. The join log of the build is supplied in labs/data/reference/join_log.csv; the 380 copies are a week of B02 uploaded twice, the kind of fault Day 4 shows how to prevent.</p></aside>
+  <p class="small mt-s frag">1,300 = 1,209 + 53 + 38. The build's join log closes the same way: 210,000 log rows = 380 copies + 811 set aside + 208,809 joined.</p>
+  <aside class="notes"><p>A reference table: read one line per system, then ask whether the forms add up. Press: they do, and so does the join log of the build. In the lab every parsed amount is checked against the amount on the form, which a synthetic dataset allows. In real work the test is a sample of forms read by a person, and a handful of tricky values written into the tests. The join log of the build is supplied in labs/data/reference/join_log.csv; the 380 copies are a week of B02 uploaded twice, the kind of fault Day 4 shows how to prevent. Of the 811 rows set aside, 732 match no household in the register and 79 are dated before the household registered; Day 4 reports the same split.</p></aside>
 </section>
 
 <section class="slide" id="check-parse" data-lo="LO4">
