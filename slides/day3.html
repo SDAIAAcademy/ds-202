@@ -41,7 +41,7 @@
   <h2>A blank can depend on nothing, on what you see, or on the value itself</h2>
   <div class="callout recap"><b>Recap.</b> An estimate is <dfn data-term="bias|biased">biased</dfn> when its error leans one way, not by chance.</div>
   <table class="t small">
-    <tr><th>The blank depends on</th><th>Dropping the rows</th><th>Rubin's name (1976)</th></tr>
+    <tr><th>The blank depends on</th><th>Dropping the rows</th><th>Its name</th></tr>
     <tr><td>nothing</td><td class="frag" data-frag="d">loses precision (wider intervals), adds no bias</td><td class="frag" data-frag="n"><dfn data-term="MCAR|missing completely at random">MCAR</dfn>, missing completely at random</td></tr>
     <tr><td>fields you can see: a branch, a date</td><td class="frag" data-frag="d">biased, unless you work within those fields</td><td class="frag" data-frag="n"><dfn data-term="MAR|missing at random">MAR</dfn>, missing at random</td></tr>
     <tr><td>the missing value itself</td><td class="frag" data-frag="d">biased, by an amount the recorded data cannot show</td><td class="frag" data-frag="n"><dfn data-term="MNAR|missing not at random">MNAR</dfn>, missing not at random</td></tr>
@@ -82,7 +82,7 @@
       <li class="frag">The value itself decided whether it was recorded: <b>MNAR</b></li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask the room to guess before the first press. Press: the two averages. Press: the share of large households. Press: the mechanism. From the Lab 3.1 run: 290 audited households with a blank size average 7.21 verified members, 289 with a recorded size average 5.26. The stretch makes the last bullet concrete: two columns with the same missing rate, one blank at random and one blank for large values, cannot be told apart from their recorded rows.</p></aside>
+  <aside class="notes"><p>Ask the room to guess before the first press. Press: the two averages. Press: the share of large households. Press: the mechanism. From the Lab 3.1 run: 290 audited households with a blank size average 7.21 verified members, 289 with a recorded size average 5.26. The stretch makes the last bullet concrete: two columns with close missing rates, one blank at random and one blank for large values, cannot be told apart from their recorded rows.</p></aside>
 </section>
 
 <section class="slide" id="audit-strata" data-lo="LO1">
@@ -107,7 +107,7 @@
       <li class="frag">Record for every row: stratum, households in the stratum, number drawn, weight</li>
       <li class="frag">Estimate within strata, then combine with the stratum shares; never pool</li>
     </ul>
-    <div class="card c-purple frag"><h4>In the provenance record</h4><p class="small mb0">Coverage: "600 visits, 300 per stratum (size blank, size recorded)". Limits: "strata rebuilt from the register of 31 August".</p></div>
+    <div class="card c-purple frag"><h4>In the provenance record</h4><p class="small mb0">Coverage: "600 visits, 300 per stratum (size blank, size recorded)". Limits: "strata rebuilt from the register extract of 4 October".</p></div>
   </div>
   <aside class="notes"><p>Press: what to record per row. Press: how to estimate with it. Press: the two lines it adds to the provenance record. A size filled in after the draw would put a household in the wrong stratum if the design were rebuilt from today's register, which is why the limit names the date. The same holds for any outside sample the network receives, such as a partner's survey: ask for the design with the file, or the file cannot be weighted.</p></aside>
 </section>

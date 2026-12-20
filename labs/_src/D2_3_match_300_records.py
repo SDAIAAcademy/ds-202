@@ -12,7 +12,7 @@
 # **AI-tutor**, hinting only. The threshold and its justification are yours.
 #
 # **Reference state.** `data/raw/match/walkin_300.csv`, `labelled_pairs.csv`, and the cleaned register of the
-# two branches (`B.clean_registry`, the reference step of Lab 2.1).
+# two branches (`B.clean_registry`, the cleaning step of the reference build).
 #
 # **Tasks**
 # - [ ] 1 · Normalise and block (5')
@@ -226,7 +226,7 @@ except NotImplementedError:
 # `artifacts/D2_3/verification.md`. Read the last line and add one of your own.
 
 # %%
-note = G.verification_note("D2_3", "the matches outside the labelled pairs: error rates were measured on 848 labelled pairs and are assumed to hold for the rest")
+note = G.verification_note("D2_3", "the matches outside the labelled pairs: error rates were measured on the 367 labelled pairs of the same district and are assumed to hold for the rest")
 
 # %% [markdown]
 # ## Checkpoint

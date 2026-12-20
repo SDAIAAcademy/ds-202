@@ -72,7 +72,7 @@ A rebuildable dataset for one of three synthetic questions, in a public reposito
 
 **Submission:** A public GitHub repository link. The repository rebuilds the analysis dataset from the raw files of the capstone extract with one command, and holds the provenance file, the rule suite and the set-aside rows (log id, branch and reason, without the household key as typed); its README reports row counts per step, rule results and the sensitivity of the estimate to missing data. No raw personal field is committed, synthetic or not. Then an eight-minute defence with a live rebuild, in which the assessor corrupts one input file and you show which rule fails and why, and four minutes of questions.
 
-The brief, the three questions and the rubric are in [`labs/capstone/README.md`](labs/capstone/README.md). The capstone extract is a second, smaller set of raw files with its faults in other places; each participant generates it with `uv run python prepare_data.py --capstone`.
+The brief, the three questions and the rubric are in [`labs/capstone/README.md`](labs/capstone/README.md). The capstone extract is a second, smaller set of raw files with most of its faults in other places; each participant generates it with `uv run python prepare_data.py --capstone`.
 
 ## Prerequisites
 

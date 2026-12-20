@@ -154,8 +154,9 @@ def limits(facts: dict) -> list:
         f"in the register, the rest are dated before the household registered.",
         f"Districts {' and '.join(facts['no_frame'])} have no row in the open table of 2022: coverage of the population "
         f"in need cannot be stated for them.",
-        "Household size is reported by the household; the audit of Day 3 found sizes overstated more often than "
-        "understated, which moves the estimate down, so the true figure is probably somewhat higher.",
+        "Household size is reported by the household; the audit of Day 3 found sizes understated more often than "
+        "overstated, but the overstated ones sit just above the eligibility line, "
+        "which moves the estimate down, so the true figure is probably somewhat higher.",
         "The register holds households that registered; it says nothing about households in need that did not.",
     ]
     # END SOLUTION

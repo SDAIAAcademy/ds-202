@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.4.2 (2026-12-20)
+
+Corrections after every figure was compared with the full run of the labs. No answer key, dataset or computation changes.
+
+- Day 1: the notes of `lawful-basis` say that public availability is one of the cases the law lists (Article 10), to be confirmed by the data protection officer; they said it is not a basis. The notes of `api-total` say that the repeats belong to eight branches, not four, and those of `text-first` quote byte 0xdd. Option C of `check-provenance` gives 5.0 MB.
+- Day 2: `threshold-trade`, `check-threshold` and Lab 2.3 say that the thresholds are counted on the 367 labelled pairs of the same district, out of 848. A phone is present in 78% of the walk-in records (`no-key`), and the call centre has a size for about a third of the households (`check-survivorship`). Lab 2.3 names the right source of the cleaned register.
+- Day 3: `recorded-rates` names the register extract of 4 October, from which the strata were rebuilt. `three-mechanisms` no longer dates all three names to Rubin's paper of 1976, which defines missing at random. The stretch of Lab 3.1 and the notes of `audit-evidence` speak of close missing rates, not equal ones.
+- Day 4: `pounds-inside-range` and Lab 4.2 say that most rows of two parcels in pounds fail the range rule, not all: 31 of 239 pass. The closing text of Lab 4.2 says what the three new rules add to the seven that already failed. The solution of Lab 4.4 says that sizes were understated more often than overstated, and why the estimate still moves down.
+- Practice questions: `q-lo4-pounds-batch` has 3,390 one-parcel rows, `q-lo6-population-period` has 1,668 registrations in the quarter, and `q-lo1-over-report` has 0.1 parcels a month.
+- Capstone brief: the audit re-survey has 300 rows, and most of the faults, not all, are in other places than in the course.
+
 ## 2027.4.1 (2026-12-20)
 
 - Trainer notes: two questions on day 2 no longer ask for what the slide, or the slide before, already shows (`retry-backoff`, `extraction-log`).

@@ -63,7 +63,7 @@
     {
       "id": "q-lo1-over-report",
       "type": "single",
-      "prompt": "Eligibility is a monthly income of at most 1,000 SAR per household member. An audit of home visits finds that a few households just above the line reported one or two members more than they have, which made them eligible on paper. In the register, these households collect 0.6 parcels a month on average, while households that are truly eligible collect 2.1. What does this error do to the figure \"parcels per eligible household\"?",
+      "prompt": "Eligibility is a monthly income of at most 1,000 SAR per household member. An audit of home visits finds that a few households just above the line reported one or two members more than they have, which made them eligible on paper. In the register, these households collect 0.1 parcels a month on average, while households that are truly eligible collect 2.1. What does this error do to the figure \"parcels per eligible household\"?",
       "options": [
         "Nothing measurable: a few wrong sizes average out over the thousands of households in the register",
         "It raises the figure, because households that report more members receive more parcels at the desk",
@@ -73,7 +73,7 @@
       "correct": [
         2
       ],
-      "explanation": "Over-reporting moves households from above the line into the denominator. They collect 0.6 parcels a month against 2.1 for truly eligible households, so the average per eligible household falls. The error goes in one direction at the threshold, so it does not cancel.",
+      "explanation": "Over-reporting moves households from above the line into the denominator. They collect 0.1 parcels a month against 2.1 for truly eligible households, so the average per eligible household falls. The error goes in one direction at the threshold, so it does not cancel.",
       "misconceptions": [
         "Expects errors to cancel, which holds for random error and not for error in one direction at a threshold",
         "Follows the reported size to the parcels, although the stem shows that these households collect fewer parcels",
@@ -904,12 +904,12 @@
     {
       "id": "q-lo6-population-period",
       "type": "single",
-      "prompt": "The programmes director asks: \"In the third quarter of 2026, what share of eligible households received at least one parcel in each of its three months, by district?\" On 30 September the register lists 39,820 households: 37,333 active and 2,487 closed before July. Of the active households, 1,410 registered during the quarter itself. Before counting anything, the analyst must define the population of the question. Which definition of the population fits the question best?",
+      "prompt": "The programmes director asks: \"In the third quarter of 2026, what share of eligible households received at least one parcel in each of its three months, by district?\" On 30 September the register lists 39,820 households: 37,333 active and 2,487 closed before July. Of the active households, 1,668 registered during the quarter itself. Before counting anything, the analyst must define the population of the question. Which definition of the population fits the question best?",
       "options": [
         "All 39,820 registered households, since every one of them could have collected a parcel",
         "Active, eligible households registered before 1 July 2026, so each had the whole quarter",
         "Active households that collected in all three months of the quarter, since those are the ones served",
-        "Active, eligible households including the 1,410 new registrations, since they are in the register now"
+        "Active, eligible households including the 1,668 new registrations, since they are in the register now"
       ],
       "correct": [
         1
@@ -919,7 +919,7 @@
         "Counts 2,487 closed households that could not collect, which pushes the share down",
         "",
         "Defines the population by the outcome, so the share served is 100% by construction",
-        "Gives 1,410 new registrations a full quarter in the denominator after only part of one"
+        "Gives 1,668 new registrations a full quarter in the denominator after only part of one"
       ],
       "lo": [
         "LO6"
@@ -1310,7 +1310,7 @@
     {
       "id": "q-lo4-pounds-batch",
       "type": "single",
-      "prompt": "A branch sends a new batch of handout rows, and the validation report for the batch reads:\nRows in the batch: 3,600;\nRule \"weight_kg between 5 and 50\": 210 rows fail;\nMedian weight per parcel at this branch: 26.5 kg; median at every other branch: 12.1 kg;\nRows with exactly one parcel: 2,040, all weighing between 24 and 29 kg.\nThe quality team must decide what happens to the batch before the nightly build. Which conclusion is best supported by these results?",
+      "prompt": "A branch sends a new batch of handout rows, and the validation report for the batch reads:\nRows in the batch: 3,600;\nRule \"weight_kg between 5 and 50\": 210 rows fail;\nMedian weight per parcel at this branch: 26.5 kg; median at every other branch: 12.1 kg;\nRows with exactly one parcel: 3,390, all weighing between 24 and 29 kg.\nThe quality team must decide what happens to the batch before the nightly build. Which conclusion is best supported by these results?",
       "options": [
         "210 rows are wrong: set them aside with a reason and load the other 3,390 rows as they are",
         "The 50 kg limit is too strict for this branch: widen it to 100 kg so that the batch passes",

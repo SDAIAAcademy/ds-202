@@ -216,7 +216,7 @@ print(f"\nscenario 1, evidence: phone blank {phone_blank.min():.1%} to {phone_bl
 # ## ✱ Stretch · Why no test on the recorded data can rule out MNAR
 #
 # Build two versions of a household-size column from the audit's verified sizes: one with blanks at random, one
-# with blanks only for sizes of 7 or more. Make the two missing rates equal. Can you tell them apart using only
+# with blanks only for sizes of 7 or more. Keep the two missing rates close. Can you tell them apart using only
 # the rows that are **not** blank and the missing rate?
 
 # %%

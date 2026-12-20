@@ -276,7 +276,7 @@ forms.merge(slips, on="form_no",
   <h2>300 handouts were written on paper, with a name and no id</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A satellite point of B04 and B05 in Ramadan: a name, a district, a phone for seven in ten</li>
+      <li>A satellite point of B04 and B05 in Ramadan: a name, a district, a phone for 78%</li>
       <li class="frag">4,937 active households of the two branches to search</li>
       <li class="frag">Staff labelled 848 candidate pairs by hand: 255 true, 593 not</li>
     </ul>
@@ -298,7 +298,7 @@ forms.merge(slips, on="form_no",
 </section>
 
 <section class="slide" id="threshold-trade" data-lo="LO3">
-  <div class="kicker">On 848 labelled pairs</div>
+  <div class="kicker">On 367 labelled same-district pairs</div>
   <h2>Raise the threshold on the name score: what happens to the two errors?</h2>
   <table class="t small">
     <tr><th>Rule</th><th>Accepted</th><th>False</th><th>False-match rate</th><th>Missed of 255</th></tr>
@@ -307,7 +307,7 @@ forms.merge(slips, on="form_no",
     <tr class="frag"><td>name score ≥ 95</td><td>125</td><td>5</td><td>4.0%</td><td>135</td></tr>
   </table>
   <div class="callout warn mt frag"><b>No threshold gives both.</b> Even at 95, five accepted pairs are the wrong household, and more than half of the true pairs are missed.</div>
-  <aside class="notes"><p>The threshold is the score at which a pair is accepted. Read the row at 70, then ask what 85 will do to each column. Press: 85, fewer false matches and more missed. Press: 95. Press: the verdict, no threshold gives both. From the Lab 2.3 run. Four of the five false matches at 95 are pairs with identical name keys: two people called the same; the fifth differs in one letter of the father's name. No amount of tuning the name score can separate the first four. Ask: which of these three would you run on the register? None is acceptable, which is the point of the next slide.</p></aside>
+  <aside class="notes"><p>The threshold is the score at which a pair is accepted. Read the row at 70, then ask what 85 will do to each column. Press: 85, fewer false matches and more missed. Press: 95. Press: the verdict, no threshold gives both. From the Lab 2.3 run. Four of the five false matches at 95 are pairs with identical name keys: two people called the same; the fifth differs in one letter of the father's name. No amount of tuning the name score can separate the first four. Staff labelled 848 pairs; the block on the district keeps 367 of them, with all 255 true pairs, and the table counts those. Ask: which of these three would you run on the register? None is acceptable, which is the point of the next slide.</p></aside>
 </section>
 
 <section class="slide" id="second-field" data-lo="LO3">
@@ -342,7 +342,7 @@ forms.merge(slips, on="form_no",
   <div class="kicker">Checkpoint</div>
   <h2>Which rule goes into the build?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A false match credits one family with another's parcels. On labelled pairs: name ≥ 70 accepts 331 with 102 false; name ≥ 95 accepts 125 with 5 false; name and phone accepts 173 with 0 false. Which do you automate?</p>
+    <p class="lead">A false match credits one family with another's parcels. On labelled same-district pairs: name ≥ 70 accepts 331 with 102 false; name ≥ 95 accepts 125 with 5 false; name and phone accepts 173 with 0 false. Which do you automate?</p>
     <div class="opts">
       <div class="opt" data-why="Counts matches found, not matches that are right: more than one in four would be wrong">Name ≥ 70: it finds the most matches</div>
       <div class="opt" data-why="Accepts a small rate of the costly error when a rule without it exists">Name ≥ 95: 4.0% false is good enough</div>
@@ -458,7 +458,7 @@ forms.merge(slips, on="form_no",
   <div class="kicker">Checkpoint</div>
   <h2>Which rule for the household size?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">The register has a size for every household; the call centre for about half, newer and often counting relatives who stay for a while; home visits for a third, counted in the home. Which rule do you write for the size?</p>
+    <p class="lead">The register has a size for every household; the call centre for about a third, newer and often counting relatives who stay for a while; home visits for a third, counted in the home. Which rule do you write for the size?</p>
     <div class="opts">
       <div class="opt" data-ok>Visit first, then register, then call centre, whatever the dates</div>
       <div class="opt" data-why="Treats every field as one that changes; the newest size is often the least accurate">The most recent value wins</div>

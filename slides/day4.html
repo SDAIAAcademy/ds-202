@@ -179,11 +179,11 @@ schema.validate(df, lazy=True)</code></pre>
     <ul class="bullets">
       <li class="frag">B05 sent pounds: a parcel of about 12 kg is about 26 pounds</li>
       <li class="frag">One parcel in pounds: 26, <b>inside</b> 5 to 50. Passes</li>
-      <li class="frag">Two or three parcels in pounds: 53 or 79. Fails</li>
+      <li class="frag">Two or three parcels: 53 or 79. Most fail</li>
       <li class="frag">The value is fine on its own. It is wrong <b>for its number of parcels</b></li>
     </ul>
   </div>
-  <aside class="notes"><p>Take the room's answers to the question of the last slide. Press: caught against wrong. Press: the cause. Press, twice: one parcel passes, two or three fail. Press: the lesson. The median weight per parcel at B05 in this batch is 26.4, against about 12 at every other branch. Tightening the range to catch 26 would reject honest two-parcel handouts of 24 kg. No range on one column separates the two cases.</p></aside>
+  <aside class="notes"><p>Take the room's answers to the question of the last slide. Press: caught against wrong. Press: the cause. Press, twice: one parcel passes, most rows of two or three fail. The 99 rows missed are 68 with one parcel and 31 with two, at 50 or a little less. Press: the lesson. The median weight per parcel at B05 in this batch is 26.4, against about 12 at every other branch. Tightening the range to catch 26 would reject honest two-parcel handouts of 24 kg. No range on one column separates the two cases.</p></aside>
 </section>
 
 <section class="slide" id="cross-field" data-lo="LO4">
@@ -476,7 +476,7 @@ def before_registration(df):
     <li class="frag" data-frag="r">During the defence the assessor corrupts one input file; you show which rule fails and why</li>
     <li class="frag" data-frag="r">No raw personal field is committed, synthetic or not</li>
   </ul>
-  <aside class="notes"><p>Press, three times: one question each. Press: what is delivered and how it is assessed. The brief is labs/capstone/README.md; the data is made by prepare_data.py --capstone with another seed, smaller volumes and its faults in other branches. Participants choose a question in the lab and may change it. The reference build may be reused as a starting point. What is assessed is what they understand, change and add: their own provenance records, the population of their question, the range of their estimate, and a suite that answers a corrupted input with a readable failure. AI assistance is allowed in full in the capstone, but no row of personal data, synthetic or real, goes to an external assistant.</p></aside>
+  <aside class="notes"><p>Press, three times: one question each. Press: what is delivered and how it is assessed. The brief is labs/capstone/README.md; the data is made by prepare_data.py --capstone with another seed, smaller volumes and most of its faults in other branches. Participants choose a question in the lab and may change it. The reference build may be reused as a starting point. What is assessed is what they understand, change and add: their own provenance records, the population of their question, the range of their estimate, and a suite that answers a corrupted input with a readable failure. AI assistance is allowed in full in the capstone, but no row of personal data, synthetic or real, goes to an external assistant.</p></aside>
 </section>
 
 <section class="slide" id="check-report" data-lo="LO6">

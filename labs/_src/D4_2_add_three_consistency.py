@@ -68,8 +68,8 @@ print((bad.weight_kg / bad.parcels.where(bad.parcels.between(1, 3))).groupby(bad
 # ## 2 · Two rules across fields (8')
 #
 # All 278 are at B05, and B05's handouts weigh about 26 "kilograms" per parcel, not 12: B05 sent pounds. Its
-# one-parcel handouts weigh about 26, **inside** the allowed range of 5 to 50, and passed. A column rule cannot
-# see them; the relation between two fields can.
+# one-parcel handouts weigh about 26, **inside** the allowed range of 5 to 50, and passed, as did
+# the lightest with two. A column rule cannot see them; the relation between two fields can.
 #
 # ✏️ **Exercise** · Write two functions, each returning the **failing rows** of a table:
 # - `not_per_parcel(df)`: `weight_kg / parcels` is recorded and outside 9 to 15 (rows whose parcels are not 1 to 3 are another
@@ -185,8 +185,8 @@ G.keep("d4_2_report", report.to_dict("records"))
 G.check(len(full) == 10 and report.whose.iloc[0].startswith("B05"), "ten failing rules in one report; the three new ones name the branch")
 
 # %% [markdown]
-# Ten lines. Three of them, the ones you wrote, would have let a week of pounds into every weight total and 30
-# misattributed handouts into the household counts, with every column rule green.
+# Ten lines. Without the three you wrote, the other seven would still have failed, but nothing would have
+# shown that 99 more handouts are in pounds and that 30 handouts have a wrong household or a wrong date.
 
 # %% [markdown]
 # ## ✱ Stretch · Reject the batch or quarantine the rows?
@@ -224,8 +224,9 @@ note = G.verification_note("D4_2", "faults that keep every relation plausible, s
 # ## Checkpoint
 #
 # 1. Why did the range rule on `weight_kg` catch only part of the B05 rows?
-#    <details><summary>Answer</summary>A one-parcel handout in pounds weighs about 26, inside 5 to 50. Only handouts
-#    of two or three parcels went over the range. The per-parcel rule compares weight with parcels and sees all.</details>
+#    <details><summary>Answer</summary>A one-parcel handout in pounds weighs about 26, inside 5 to 50, and the
+#    lightest handouts of two weigh 50 or a little less. Only the others went over the range. The per-parcel rule
+#    compares weight with parcels and sees all.</details>
 # 2. What does the cross-source rule need that the others do not?
 #    <details><summary>Answer</summary>A second source, brought to the same unit and period, and joined at the right
 #    grain: one row per branch. It is a small pipeline of its own, and it is worth it.</details>

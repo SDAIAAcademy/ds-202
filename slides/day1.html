@@ -172,7 +172,7 @@
     <li class="frag">As text, nothing is lost: 14 files, <b>210,000 rows</b>, every repair still ahead</li>
   </ul>
   <div class="callout warn mt frag"><b>What goes wrong.</b> The mark becomes part of the first column name, and <code>log_id</code> is "not found" in one file of fourteen.</div>
-  <aside class="notes"><p>Demonstrate first: G.log_bytes("B03").decode("utf-8") raises UnicodeDecodeError at byte 0xcc; G.log_bytes("B08")[:6] shows the mark. Press: B01 and B03. Press: B08 and the name of its three bytes. Press: what reading as text keeps. Press: what the mark does if nobody removes it. The opening refresher named encodings; depth is in FN-101 (text, bytes and encodings). Here the encodings are spread over fourteen files and nobody says which is which. The codec utf-8-sig removes the mark. A loader that guesses types reads 03/07/2026 as March or as July without saying which: Day 2 returns to it. Sources: Python codecs documentation.</p></aside>
+  <aside class="notes"><p>Demonstrate first: G.log_bytes("B03").decode("utf-8") raises UnicodeDecodeError at byte 0xdd; G.log_bytes("B08")[:6] shows the mark. Press: B01 and B03. Press: B08 and the name of its three bytes. Press: what reading as text keeps. Press: what the mark does if nobody removes it. The opening refresher named encodings; depth is in FN-101 (text, bytes and encodings). Here the encodings are spread over fourteen files and nobody says which is which. The codec utf-8-sig removes the mark. A loader that guesses types reads 03/07/2026 as March or as July without saying which: Day 2 returns to it. Sources: Python codecs documentation.</p></aside>
 </section>
 
 <section class="slide" id="paging" data-lo="LO6">
@@ -206,7 +206,7 @@ while url:
       <li class="frag">Explaining every gap between your count and the source's is to <dfn data-term="reconcile|reconciles|reconciled|reconciliation">reconcile</dfn>: record 5,125 and the 12 dropped</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the Lab 1.2 solution run: 5,137 received, 12 ids repeated, 5,125 distinct, equal to the total. Before the first press ask where 12 extra records could come from. Press: records arrived during the read. Press: the repeats, and the distinct count. Press: the name for explaining the difference, and what the inventory writes. The duplicates would have added whole deliveries to four branches. The lesson is the comparison, not the cause: a count from the source that disagrees with yours is the cheapest test there is.</p></aside>
+  <aside class="notes"><p>From the Lab 1.2 solution run: 5,137 received, 12 ids repeated, 5,125 distinct, equal to the total. Before the first press ask where 12 extra records could come from. Press: records arrived during the read. Press: the repeats, and the distinct count. Press: the name for explaining the difference, and what the inventory writes. The duplicates would have added whole deliveries to eight branches. The lesson is the comparison, not the cause: a count from the source that disagrees with yours is the cheapest test there is.</p></aside>
 </section>
 
 <section class="slide" id="register-sql" data-lo="LO3">
@@ -364,7 +364,7 @@ FROM registrations;</code></pre>
     </ul>
     <div class="card c-purple frag"><h4>Before the file arrives</h4><p class="small mb0">The basis and who confirmed it · a sharing agreement · the purpose · the fields, no more · retention.</p></div>
   </div>
-  <aside class="notes"><p>Ask whether the register's approval covers the list. Press: it does not. Press: what the law asks for instead, and its name. Press: what to settle before the file arrives. The opening refresher named the law; depth is in FN-106, and here it is applied to an incoming source. The data protection officer decides the basis, not the analyst; the analyst's job is to ask before the file arrives and to record the answer in the sharing-basis field. "It was public" or "they sent it" is not a basis. The partner, too, needs a basis to disclose the list. Sources: Personal Data Protection Law and its Implementing Regulation (SDAIA).</p></aside>
+  <aside class="notes"><p>Ask whether the register's approval covers the list. Press: it does not. Press: what the law asks for instead, and its name. Press: what to settle before the file arrives. The opening refresher named the law; depth is in FN-106, and here it is applied to an incoming source. The data protection officer decides the basis, not the analyst; the analyst's job is to ask before the file arrives and to record the answer in the sharing-basis field. "They sent it" is not a basis. "It was public" is one of the cases the law lists (Article 10), and the data protection officer still confirms it. The partner, too, needs a basis to disclose the list. Sources: Personal Data Protection Law and its Implementing Regulation (SDAIA).</p></aside>
 </section>
 
 <section class="slide" id="weak-record" data-lo="LO2">
@@ -385,7 +385,7 @@ FROM registrations;</code></pre>
     <div class="opts">
       <div class="opt" data-why="Describes the system and not the copy: the reader cannot tell which period the extract holds">All households registered with the network</div>
       <div class="opt" data-ok>Registrations 2021-01-03 to 2026-09-28; households that never registered are absent</div>
-      <div class="opt" data-why="Confuses the size of the file with what it covers: a row count says nothing about who is missing">40,000 rows, 11 columns, 4.4 MB</div>
+      <div class="opt" data-why="Confuses the size of the file with what it covers: a row count says nothing about who is missing">40,000 rows, 11 columns, 5.0 MB</div>
       <div class="opt" data-why="States the refresh date in the coverage field: the day of the copy is not the period it covers">Extract taken on 2026-10-04 from the register</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Coverage says which units and which period, and names who is not in it. The absent households are the most important part of the line.</div>
