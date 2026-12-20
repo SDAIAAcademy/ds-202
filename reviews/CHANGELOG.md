@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.4.1 (2026-12-20)
+
+- Trainer notes: two questions on day 2 no longer ask for what the slide, or the slide before, already shows (`retry-backoff`, `extraction-log`).
+- Corrected: day 1 `over-100` quotes 173 fabricated households, the difference between 1,113 registered and the estimate of 940; it said 178.
+- Corrected: day 4 `limits` splits the 811 log rows set aside into 732 that could not be tied to a household and 79 dated before the household registered, as in the join log of the build.
+
 ## 2027.4.0 (2026-12-16)
 
 A teaching pass: the course stands alone and introduces each idea before its name. No topic, lab, dataset, outcome or checkpoint answer changes.

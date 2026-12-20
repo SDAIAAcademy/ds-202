@@ -96,7 +96,7 @@
       <li class="frag">Five attempts and 15 seconds of waiting, then the run stops</li>
     </ul>
   </div>
-  <aside class="notes"><p>Read the table first: ask which answers deserve a second try. Press: what to retry and what never to. Press: how the wait grows, and the two names. Press: a server that says how long to wait. Press: the limit. The nightly ingestion of the stock-movements API on one night; the policy is base 1 second, factor 2, cap 8 seconds, five attempts (labs/_tools/practice_figures.py, retry_log). Lab 2.1 writes this policy, with jitter drawn between half and all of each wait. The helper of Lab 1.2 waited less, because its server was on the participant's own machine. Sources: RFC 9110 (503 and Retry-After); RFC 6585 (429).</p></aside>
+  <aside class="notes"><p>Read the table first: 503, a timeout and 429 each get another try. Ask which answers would never deserve one. Press: what to retry and what never to. Press: how the wait grows, and the two names. Press: a server that says how long to wait. Press: the limit. The nightly ingestion of the stock-movements API on one night; the policy is base 1 second, factor 2, cap 8 seconds, five attempts (labs/_tools/practice_figures.py, retry_log). Lab 2.1 writes this policy, with jitter drawn between half and all of each wait. The helper of Lab 1.2 waited less, because its server was on the participant's own machine. Sources: RFC 9110 (503 and Retry-After); RFC 6585 (429).</p></aside>
 </section>
 
 <section class="slide" id="retry-alert" data-lo="LO3">
@@ -120,7 +120,7 @@
     <tr class="hl"><td>Quarter</td><td>15</td><td>6,893</td><td>6,893</td><td>pass</td><td>7</td><td>11.7 s</td></tr>
   </table>
   <p class="small mt-s frag">On a night of outage, September answers 503 five times: the run stops, alerts the warehouse systems engineer and keeps the last good extract.</p>
-  <aside class="notes"><p>Step 4 of Lab 2.1, a reference table: read one line with the room. Then ask what the log shows on a night of outage. Press: the run stops and alerts. From the Lab 2.1 run. July waited 4 seconds twice because each 429 carried Retry-After: 4, longer than the policy's own 1 and 2 seconds. The extraction log goes into the source inventory beside Day 1's line for the donations API. A reviewer reads one line per window and can see that every window was proved, not assumed.</p></aside>
+  <aside class="notes"><p>Step 4 of Lab 2.1, a reference table: read one line with the room. Then apply the rule of the slide before to September. Press: on a night of outage the run stops, alerts and keeps the last good extract. From the Lab 2.1 run. July waited 4 seconds twice because each 429 carried Retry-After: 4, longer than the policy's own 1 and 2 seconds. The extraction log goes into the source inventory beside Day 1's line for the donations API. A reviewer reads one line per window and can see that every window was proved, not assumed.</p></aside>
 </section>
 
 <section class="slide" id="check-extract" data-lo="LO3">
