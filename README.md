@@ -85,13 +85,13 @@ The brief, the three questions and the rubric are in [`labs/capstone/README.md`]
 
 ## Before and after the teaching days
 
-- **Pre-work, about two hours:** [`labs/00_prework.ipynb`](labs/00_prework.ipynb), eight exercises on joins and dataframes with checks. A supervised, AI-off entry quiz at the start of Day 1 asks what the pre-work practises. Run [`labs/00_setup_check.ipynb`](labs/00_setup_check.ipynb) first.
+- **Pre-work, about two hours:** [`labs/00_prework.ipynb`](labs/00_prework.ipynb), eight exercises on joins and dataframes with checks, then four self-check questions. Work without an assistant; there are no marks. Run [`labs/00_setup_check.ipynb`](labs/00_setup_check.ipynb) first.
 - **Follow-up task:** a provenance file and a rule suite for one dataset from the participant's work, or one open dataset. The brief and the five checks it is reviewed against are in [`labs/follow_up.md`](labs/follow_up.md).
 
 ## Assessment and AI use
 
-- A supervised entry quiz and exit check, AI-off. Their items are not in this repository; [`assessments/bank.json`](assessments/bank.json) holds practice questions for every outcome.
 - The capstone repository, scored on the rubric of the brief, and the live defence with a rebuild from raw files.
+- [`assessments/bank.json`](assessments/bank.json) holds practice questions for every outcome, a self-check without marks.
 - In the labs: AI-off for the first attempt at each join and rule; an AI-tutor, hinting only, for regular expressions and rule syntax. In the capstone, AI assistance is allowed in full, but no personal data, synthetic or real, goes to an external assistant, and every rule is defended live.
 - No lab calls a model. Everything runs on a laptop CPU or a Colab CPU runtime, without a key or an account.
 

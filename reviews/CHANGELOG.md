@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+The course text promises only what the course has. No lab computation, data file, practice question or answer key changed.
+
+- Removed: the supervised entry quiz and exit check, which the course does not contain, from the README, the labs README, the pre-work notebook, the notes of day 1 and the agenda of the capstone day. The time of the exit check goes to questions.
+- Kept: the pre-work notebook with its exercises and four self-check questions, now described as a self-check without marks, and the follow-up task. First attempts at joins and rules stay without an assistant.
+
 ## 2027.4.2 (2026-12-20)
 
 Corrections after every figure was compared with the full run of the labs. No answer key, dataset or computation changes.

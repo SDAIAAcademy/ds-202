@@ -5,7 +5,7 @@
 #
 # The course assumes that you write joins and group-by queries without help. This notebook is the practice: eight
 # short exercises on two small tables, in pandas and in SQL, each with a check. Work **without an assistant**:
-# the entry quiz at the start of Day 1 is supervised and AI-off, and it asks what these exercises ask.
+# it is a self-check, without marks, and the labs of Day 1 build on what these exercises practise.
 #
 # The tables are made in the notebook (a few hundred rows, no personal data). They are not the data of the course.
 #
@@ -276,7 +276,7 @@ G.check(r8["matched"] + r8["blank_key"] + r8["unknown_key"] == r8["rows_in"] and
         "rows in equal rows matched plus rows not matched, each with its reason")
 
 # %% [markdown]
-# ## Check yourself before the entry quiz
+# ## Check yourself before Day 1
 #
 # 1. A left join of 600 rows to a lookup table returns 640 rows. What happened?
 #    <details><summary>Answer</summary>Some keys occur more than once in the lookup table; every left row with
