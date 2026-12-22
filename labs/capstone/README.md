@@ -62,6 +62,8 @@ A link to a **public GitHub repository** that holds:
 | Missing data and sensitivity | 20% | the mechanism is argued from evidence; complete cases, an imputation and a range are compared; a recommended figure with its reason |
 | Personal data and reproducibility | 15% | no raw personal field in the repository; a keyed pseudonym with the key outside it; a fresh clone rebuilds with one command |
 
+This rubric is 75% of the course result and the live defence is 25%. Passing needs 70% overall and at least 60% on this rubric.
+
 ## Rules on AI assistance
 
 AI assistance is allowed in full in the capstone, with one limit: **no personal data, synthetic or real, goes to an external assistant**. Describe a column to an assistant; do not paste rows of the register or the logs. Say in your README what you used an assistant for. Every rule is defended live: in the defence you explain any line the assessor points at.

@@ -90,7 +90,8 @@ The brief, the three questions and the rubric are in [`labs/capstone/README.md`]
 
 ## Assessment and AI use
 
-- The capstone repository, scored on the rubric of the brief, and the live defence with a rebuild from raw files.
+- The capstone repository, scored on the rubric of the brief (75%): provenance 15, joins and reconciliation 25, cleaning and validation 25, missing data and sensitivity 20, personal data and reproducibility 15. The live defence with a rebuild from raw files (25%).
+- Passing needs 70% overall and at least 60% on the capstone rubric.
 - [`assessments/bank.json`](assessments/bank.json) holds practice questions for every outcome, a self-check without marks.
 - In the labs: AI-off for the first attempt at each join and rule; an AI-tutor, hinting only, for regular expressions and rule syntax. In the capstone, AI assistance is allowed in full, but no personal data, synthetic or real, goes to an external assistant, and every rule is defended live.
 - No lab calls a model. Everything runs on a laptop CPU or a Colab CPU runtime, without a key or an account.
