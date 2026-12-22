@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:20:00Z",
-    "version": "2027.5.0",
-    "commit": "60a214e"
+    "at": "2026-12-22T12:40:46Z",
+    "version": "2027.6.0",
+    "commit": "1abc90a"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1563,7 +1563,7 @@
       "n": 3,
       "session": 0,
       "title": "The rubric",
-      "text": "How presentations are scored The rubric Provenance 15% Joins and reconciliation 25% Cleaning and validation 25% Missing data and sensitivity 20% Personal data and reproducibility 15% Every claim has a count. Rows in, rows out, rows set aside; rules run, rules failed; an estimate with its range.",
+      "text": "How presentations are scored The rubric Provenance 15% Joins and reconciliation 25% Cleaning and validation 25% Missing data and sensitivity 20% Personal data and reproducibility 15% Every claim has a count. Rows in, rows out, rows set aside; rules run, rules failed; an estimate with its range. How the course is assessed. This rubric is 75% of the mark and the live defence 25%. To pass: 70% overall and at least 60% on the rubric.",
       "href": "../slides/capstone.html#rubric"
     },
     {

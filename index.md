@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.5.0"
+version: "2027.6.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-202/index.html"
@@ -217,4 +217,4 @@ A rebuildable dataset for one of three synthetic questions, in a public reposito
 
 SDAIA Academy · Data Science Track · Data Acquisition, Preparation and Quality
 
-Course version 2027.5.0 · engine 1.1.2 · built 2026-12-20 · commit 60a214e
+Course version 2027.6.0 · engine 1.1.2 · built 2026-12-22 · commit 1abc90a

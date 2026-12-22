@@ -1,7 +1,7 @@
 ---
 course: "Data Acquisition, Preparation and Quality"
 code: "DS-202"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -44,6 +44,8 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4
 | Personal data and reproducibility | 15% |
 
 > **Every claim has a count.** Rows in, rows out, rows set aside; rules run, rules failed; an estimate with its range.
+
+> **How the course is assessed.** This rubric is 75% of the mark and the live defence 25%. To pass: 70% overall and at least 60% on the rubric.
 
 #### [capstone#format] Eight minutes of defence, then four minutes of questions
 
